@@ -39,7 +39,7 @@
       });
   };
 
-  // src/klangprofil/browser.ts
+  // leitstand/src/klangprofil/browser.ts
   var exports_browser = {};
   __export(exports_browser, {
     vollCode: () => vollCode,
@@ -58,7 +58,7 @@
     KP_ID_ERSATZ: () => KP_ID_ERSATZ
   });
 
-  // src/klangprofil/inhalte.ts
+  // leitstand/src/klangprofil/inhalte.ts
   var FASSUNG = 2;
   var SAEULEN = ["verorten", "ersehnen", "freilegen", "gezielt-lernen", "erklingen-lassen"];
   var AUSSAGE_ANTWORTEN = [
@@ -196,7 +196,7 @@
     kaufberatung: "https://handpan.schule/kaufberatung/",
     vonAnfangAn: "https://handpan.schule/von-anfang-an-handpan-spielen/",
     rhythmusFundament: "https://handpan.schule/rhythmus-fundament/",
-    tidycal15min: "https://tidycal.com/handpanschule/15-minuten-kennenlernen",
+    kennenlernen15min: "https://cal.com/handpanschule/15-minuten-kennenlernen",
     youtube: "https://www.youtube.com/@handpan.schule",
     datenschutz: "/datenschutz/"
   };
@@ -234,7 +234,7 @@
         "Begleitung ist dir wichtig, so hast du es angegeben.",
         "Lass uns 15 Minuten sprechen, auf Zoom und unverbindlich. Wir schauen zusammen, was zu dir passt, zum Beispiel meine Mitgliedschaft, die am 7. Januar 2027 beginnt."
       ],
-      knopf: { text: "Gespräch vereinbaren", link: LINKS.tidycal15min },
+      knopf: { text: "Gespräch vereinbaren", link: LINKS.kennenlernen15min },
       mailZeile: "Lass uns 15 Minuten sprechen, unverbindlich:"
     },
     5: {
@@ -499,7 +499,7 @@
     keins: "Dein Profil berührt alle sechs Themen ein wenig. Welches gerade dran ist, zeigt sich meist erst beim Spielen."
   };
 
-  // src/klangprofil/logik.ts
+  // leitstand/src/klangprofil/logik.ts
   var PUNKTE = { ja: 2, teils: 1, "eher-nicht": 0 };
   function punkte(code) {
     return typeof code === "string" && code in PUNKTE ? PUNKTE[code] : 0;
@@ -770,7 +770,7 @@
     return kandidaten.filter(([ja]) => ja).map(([, t]) => t).slice(0, 2);
   }
 
-  // src/klangprofil/browser.ts
+  // leitstand/src/klangprofil/browser.ts
   var KP_ID_ERSATZ = "ohne-id";
   var MINDEST_SEK = 20;
   var ZEITLIMIT_MS = 8000;
@@ -1111,7 +1111,7 @@
       const kopf = p ? KOPF_SAEULEN : KOPF;
       const em = EMPFEHLUNG[e.weg];
       const teil = (titel, text) => el("div", { class: "kp-empf-teil" }, el("h4", {}, titel), el("p", { class: "kp-text" }, text));
-      const empfehlung = el("section", { class: "kp-empfehlung", id: "kp-empfehlung", "aria-labelledby": "kp-empf-titel" }, el("p", { class: "kp-zustand", id: "kp-empf-titel" }, EMPFEHLUNG_TEXTE.titel), el("h2", { class: "kp-empf-name" }, em.name.charAt(0).toUpperCase() + em.name.slice(1)), teil(EMPFEHLUNG_TEXTE.warum, em.warum), teil(EMPFEHLUNG_TEXTE.veraendern, em.veraendern), teil(EMPFEHLUNG_TEXTE.ablauf, em.ablauf), el("p", { class: "kp-empf-knopf" }, el("a", { class: "cta", href: w.knopf.link, target: extern ? "_blank" : undefined, rel: extern ? "noopener" : undefined }, w.knopf.text)), e.weg <= 3 ? el("p", { class: "kp-empf-gespraech" }, GESPRAECH_ZEILE.vor, el("a", { href: LINKS.tidycal15min, target: "_blank", rel: "noopener" }, GESPRAECH_ZEILE.link), GESPRAECH_ZEILE.nach) : null);
+      const empfehlung = el("section", { class: "kp-empfehlung", id: "kp-empfehlung", "aria-labelledby": "kp-empf-titel" }, el("p", { class: "kp-zustand", id: "kp-empf-titel" }, EMPFEHLUNG_TEXTE.titel), el("h2", { class: "kp-empf-name" }, em.name.charAt(0).toUpperCase() + em.name.slice(1)), teil(EMPFEHLUNG_TEXTE.warum, em.warum), teil(EMPFEHLUNG_TEXTE.veraendern, em.veraendern), teil(EMPFEHLUNG_TEXTE.ablauf, em.ablauf), el("p", { class: "kp-empf-knopf" }, el("a", { class: "cta", href: w.knopf.link, target: extern ? "_blank" : undefined, rel: extern ? "noopener" : undefined }, w.knopf.text)), e.weg <= 3 ? el("p", { class: "kp-empf-gespraech" }, GESPRAECH_ZEILE.vor, el("a", { href: LINKS.kennenlernen15min, target: "_blank", rel: "noopener" }, GESPRAECH_ZEILE.link), GESPRAECH_ZEILE.nach) : null);
       const jahresweg = (pr) => {
         const themen = jahreswegThemen(pr, e.weg);
         return el("section", { class: "kp-jahresweg" }, el("h2", { class: "section-title" }, JAHRESWEG.titel), el("p", { class: "kp-text" }, JAHRESWEG.einleitung), el("div", { class: "kp-jw-stufen" }, ...[...JAHRESWEG_STUFEN].reverse().map((st) => el("div", { class: "kp-jw-stufe" }, el("p", { class: "kp-jw-stufe-name" }, st.stufe), el("ul", {}, ...st.themen.map((t) => el("li", { class: themen.includes(t.id) ? "kp-jw-an" : undefined }, t.name)))))), themen.length ? el("div", { class: "kp-jw-satz" }, el("p", { class: "kp-zustand" }, JAHRESWEG.zeileVor), ...themen.map((t) => {
