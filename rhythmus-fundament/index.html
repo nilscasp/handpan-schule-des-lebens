@@ -66,6 +66,7 @@
 
     <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
 
     <!-- Structured Data: Course + FAQPage -->
     <script type="application/ld+json">
@@ -455,18 +456,252 @@
         box-shadow: 0 0 44px rgba(212,165,116,0.09);
     }
 
-    /* Stimmen-Galerie: einheitliche Karten-Rahmen um die Screenshots */
-    #page-rhythmus-fundament [data-rhythm="stimmen"] figure {
-        background: var(--color-bg-lighter);
-        border: 1px solid rgba(212,165,116,0.18);
-        border-radius: 16px;
-        padding: 0.5rem;
+    /* === Stimmen aus dem Kurs: ein Karussell aus Videos und Nachrichten (neu 05.12.2026) ===
+       Gravur-Stil: feine Goldlinien. Alle Folien gleich hoch (9:16 wie die Videos);
+       am Rechner sind drei bis vier Folien zu sehen, am Handy eine mit angeschnittenen Nachbarn. */
+    #page-rhythmus-fundament .rf-stimmen__intro {
+        max-width: 560px;
+        margin: -0.4rem auto var(--spacing-lg);
+        text-align: center;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--color-text-muted);
     }
-    #page-rhythmus-fundament [data-rhythm="stimmen"] figure img {
-        border: none !important;
-        border-radius: 10px !important;
+    #page-rhythmus-fundament .rf-karussell { max-width: 1060px; margin: 0 auto; }
+    #page-rhythmus-fundament .rf-karussell__spur {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 4px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding: 4px 4px 0.4rem;
+        outline: none;
     }
-    #page-rhythmus-fundament [data-rhythm="stimmen"] figcaption { margin-top: 0.6rem !important; }
+    #page-rhythmus-fundament .rf-karussell__spur::-webkit-scrollbar { display: none; }
+    #page-rhythmus-fundament .rf-karussell__spur:focus-visible { box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.45); }
+    #page-rhythmus-fundament .rf-karussell__folie {
+        flex: 0 0 300px;
+        margin: 0;
+        scroll-snap-align: start;
+    }
+    #page-rhythmus-fundament .rf-karussell__bild {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        margin: 0;
+        padding: 12px;
+        font: inherit;
+        color: inherit;
+        background: radial-gradient(ellipse at 50% 35%, rgba(212, 165, 116, 0.07), rgba(212, 165, 116, 0) 70%), #05070a;
+        border: 1px solid rgba(212, 165, 116, 0.25);
+        cursor: zoom-in;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    #page-rhythmus-fundament .rf-karussell__bild img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    #page-rhythmus-fundament .rf-karussell__bild:hover,
+    #page-rhythmus-fundament .rf-karussell__bild:focus-visible {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 26px rgba(212, 165, 116, 0.2);
+        outline: none;
+    }
+    #page-rhythmus-fundament .rf-karussell__lupe {
+        position: absolute;
+        right: 0.7rem;
+        bottom: 0.7rem;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(232, 215, 190, 0.7);
+        background: rgba(10, 14, 20, 0.7);
+        color: #F5E6D3;
+    }
+    #page-rhythmus-fundament .rf-karussell__lupe svg { width: 15px; height: 15px; }
+    #page-rhythmus-fundament .rf-karussell__folie figcaption { padding-top: 1rem; text-align: center; }
+    #page-rhythmus-fundament .rf-karussell__zitat {
+        margin: 0 0 0.55rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 1.02rem;
+        line-height: 1.5;
+        color: #EAD7BE;
+    }
+    #page-rhythmus-fundament .rf-karussell__name {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.05rem;
+        color: var(--color-accent);
+    }
+    #page-rhythmus-fundament .rf-karussell__name::before { content: '— '; }
+    #page-rhythmus-fundament .rf-karussell__art {
+        margin: 0.35rem 0 0;
+        font-family: var(--font-nav);
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+    #page-rhythmus-fundament .rf-karussell__steuerung {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        margin-top: 1.6rem;
+    }
+    #page-rhythmus-fundament .rf-karussell__pfeil {
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(232, 215, 190, 0.55);
+        background: transparent;
+        color: #F5E6D3;
+        cursor: pointer;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+    #page-rhythmus-fundament .rf-karussell__pfeil svg { width: 18px; height: 18px; }
+    #page-rhythmus-fundament .rf-karussell__pfeil:hover:not(:disabled),
+    #page-rhythmus-fundament .rf-karussell__pfeil:focus-visible {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 22px rgba(212, 165, 116, 0.25);
+        outline: none;
+    }
+    #page-rhythmus-fundament .rf-karussell__pfeil:disabled { opacity: 0.28; cursor: default; }
+    #page-rhythmus-fundament .rf-karussell__punkte { display: flex; }
+    #page-rhythmus-fundament .rf-karussell__punkt {
+        width: 22px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+    }
+    #page-rhythmus-fundament .rf-karussell__punkt::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: 1px solid rgba(212, 165, 116, 0.6);
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+    #page-rhythmus-fundament .rf-karussell__punkt.ist-sichtbar::before { background: var(--color-accent); border-color: var(--color-accent); }
+    #page-rhythmus-fundament .rf-karussell__punkt:focus-visible { outline: 1px solid rgba(212, 165, 116, 0.6); outline-offset: -4px; }
+    #page-rhythmus-fundament .rf-karussell__hinweis {
+        max-width: 560px;
+        margin: 1rem auto 0;
+        text-align: center;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        color: var(--color-text-muted);
+    }
+    @media (max-width: 768px) {
+        /* bis an den Bildschirmrand, eine Folie in der Mitte, die Nachbarn angeschnitten */
+        #page-rhythmus-fundament .rf-karussell__spur {
+            gap: 1rem;
+            margin: 0 calc(50% - 50vw);
+            padding: 4px 11vw 0.4rem;
+            scroll-padding: 0 11vw;
+        }
+        #page-rhythmus-fundament .rf-karussell__folie { flex-basis: 78vw; max-width: 340px; scroll-snap-align: center; }
+        #page-rhythmus-fundament .rf-karussell__punkt { width: 19px; }
+        #page-rhythmus-fundament .rf-karussell__steuerung { gap: 0.6rem; }
+    }
+
+    /* Großansicht (eigenes <dialog>, liegt über allem; display nie setzen, sonst bleibt es offen) */
+    .rf-lightbox {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-text);
+        overflow: hidden;
+    }
+    .rf-lightbox::backdrop { background: rgba(5, 7, 10, 0.94); }
+    .rf-lightbox__buehne {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        padding: 4rem 5.5rem 2rem;
+    }
+    .rf-lightbox__bild {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(100%, 560px);
+        max-height: calc(100vh - 9rem);
+        max-height: calc(100dvh - 9rem);
+        object-fit: contain;
+        border: 1px solid rgba(212, 165, 116, 0.3);
+        border-radius: 12px;
+    }
+    .rf-lightbox__unterzeile { display: flex; align-items: baseline; gap: 0.8rem; margin: 0; }
+    .rf-lightbox__name { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--color-accent); }
+    .rf-lightbox__zahl { font-family: var(--font-nav); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--color-text-muted); }
+    .rf-lightbox__knopf {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(232, 215, 190, 0.55);
+        background: rgba(10, 14, 20, 0.55);
+        color: #F5E6D3;
+        cursor: pointer;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .rf-lightbox__knopf:hover,
+    .rf-lightbox__knopf:focus-visible { border-color: var(--color-accent); box-shadow: 0 0 22px rgba(212, 165, 116, 0.25); outline: none; }
+    .rf-lightbox__knopf svg { width: 18px; height: 18px; }
+    .rf-lightbox__zu { top: 1rem; right: 1rem; }
+    .rf-lightbox__zurueck { left: 1.4rem; top: 50%; transform: translateY(-50%); }
+    .rf-lightbox__vor { right: 1.4rem; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) {
+        .rf-lightbox__buehne { padding: 3.8rem 0.9rem 5.6rem; }
+        .rf-lightbox__bild { max-height: calc(100vh - 11.5rem); max-height: calc(100dvh - 11.5rem); }
+        .rf-lightbox__zurueck,
+        .rf-lightbox__vor { top: auto; bottom: 1.2rem; transform: none; }
+        .rf-lightbox__zurueck { left: calc(50% - 64px); }
+        .rf-lightbox__vor { right: calc(50% - 64px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #page-rhythmus-fundament .rf-karussell__bild,
+        #page-rhythmus-fundament .rf-karussell__pfeil,
+        #page-rhythmus-fundament .rf-karussell__punkt::before,
+        .rf-lightbox__knopf { transition: none; }
+    }
 
     /* Hero-Puls: zarter, wandernder Lichtimpuls über die Takt-Punkte (motion-guarded) */
     @media (prefers-reduced-motion: no-preference) {
@@ -540,10 +775,6 @@
         /* Gewohnheitskurve: SVG-Labels rendern bei voller Skalierung nur ~7,5px →
            unlesbar. font-size in User-Units anheben (skaliert auf ~11px gerendert). */
         #page-rhythmus-fundament svg[role="img"] text { font-size: 17px; }
-
-        /* Stimmen-Galerie: Karten breiter → die WhatsApp-Screenshots werden lesbar
-           (Inline-width:230px der figure muss überschrieben werden) */
-        #page-rhythmus-fundament [data-rhythm="stimmen"] figure { width: 300px !important; }
 
         /* Geld-zurück-Siegel: bei Umbruch (Kreis oben, Text darunter) Text zentrieren */
         #page-rhythmus-fundament .rf-guarantee-text { text-align: center !important; }
@@ -1056,63 +1287,164 @@
             </div>
         </section>
 
-        <!-- Stimmen aus der letzten Runde -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Stimmen aus der letzten Runde</h2>
-                <p style="text-align: center; color: var(--color-text-muted); font-style: italic; margin-top: -0.5rem; margin-bottom: var(--spacing-lg);"><strong style="color: var(--color-accent); font-weight: 700; font-style: normal; font-size: 1.2em; letter-spacing: 0.01em;">34&nbsp;Menschen</strong> sind die letzten 6,5&nbsp;Wochen mit mir gegangen — das schreiben sie mir unaufgefordert danach.</p>
+        <!-- Stimmen aus dem Kurs: ein Karussell aus Videos und Nachrichten (neu gebaut 05.12.2026, ohne Runden) -->
+        <section class="section-dark rf-stimmen" id="stimmen">
+            <div class="container">
+                <h2 class="section-title">Stimmen aus dem Kurs</h2>
+                <p class="rf-stimmen__intro">Das schreiben und erzählen mir Teilnehmende — unaufgefordert, in ihren eigenen Worten.</p>
 
-                <!-- Screenshot-Galerie: Bilddateien in /images/testimonials/ ablegen (Telefonnummern vorher schwärzen!) -->
-                <h3 style="text-align: center; color: var(--color-text); margin-top: var(--spacing-lg); margin-bottom: 0.4rem;">Echte Nachrichten aus der Kurs-Gruppe</h3>
-                <p style="text-align: center; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Original-Nachrichten — Nachnamen und Telefonnummern zum Schutz der Teilnehmer entfernt.</p>
-                <div data-rhythm="stimmen" style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; align-items: flex-start;">
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-1.webp?v=1" alt="Nachricht von Anja über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Anja</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-2.webp?v=1" alt="Nachricht von Katrin über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Katrin</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-4.webp?v=1" alt="Nachricht von Sonja über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Sonja</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-5.webp?v=1" alt="Nachricht von Franzi über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Franzi</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-6.webp?v=1" alt="Nachricht von Claudia über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Claudia</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-7.webp?v=1" alt="Nachricht von Malle über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Malle</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-3.webp?v=1" alt="Nachricht von Anja über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Anja</figcaption>
-                    </figure>
-                    <figure style="margin: 0; width: 230px; max-width: 100%;">
-                        <img src="/images/testimonials/stimme-8.webp?v=1" alt="Nachricht von Sabine über den Rhythmus-Fundament-Kurs" loading="lazy" onerror="this.parentElement.style.display='none'" style="width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(212, 165, 116, 0.25);">
-                        <figcaption style="text-align: center; color: var(--color-accent); font-size: 0.95rem; margin-top: 0.5rem;">— Sabine</figcaption>
-                    </figure>
+                <!-- Karussell: Wischen, Pfeile, Punkte oder Pfeiltasten. Videos: Klick mit Ton, Untertitel (/js/stimmen.js, /css/stimmen.css).
+                     Nachrichten: WhatsApp-Screenshots in /images/testimonials/ (Telefonnummern vorher schwärzen!), Antippen öffnet die Großansicht. -->
+                <div class="rf-karussell" data-rf-karussell role="region" aria-roledescription="Karussell" aria-label="Stimmen aus dem Kurs">
+                    <div class="rf-karussell__spur" tabindex="0" aria-label="Stimmen, mit den Pfeiltasten blättern">
+                        <figure class="rf-karussell__folie">
+                            <div class="stimme-video">
+                                <video playsinline preload="none" poster="/video/stimmen/rf-stimme-elke-poster.jpg" data-src="/video/stimmen/rf-stimme-elke.mp4" aria-label="Elke erzählt, 5:03 Minuten">
+                                    <track kind="captions" srclang="de" label="Deutsch" src="/video/stimmen/rf-stimme-elke.vtt" default>
+                                </video>
+                                <button class="stimme-video__play" type="button" aria-label="Video abspielen: Elke, 5:03"><span class="stimme-video__kreis" aria-hidden="true"></span><span class="stimme-video__dauer" aria-hidden="true">5:03</span></button>
+                            </div>
+                            <figcaption>
+                                <p class="rf-karussell__zitat">„Nach 34 Tagen täglicher Übung habe ich den Durchbruch gehabt.“</p>
+                                <p class="rf-karussell__name">Elke</p>
+                                <p class="rf-karussell__art">Video · 5:03</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Daniela" aria-label="Nachricht von Daniela groß ansehen">
+                                <img src="/images/testimonials/stimme-9.webp?v=1" alt="Nachricht von Daniela über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="538" height="1063">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Daniela</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <div class="stimme-video">
+                                <video playsinline preload="none" poster="/video/stimmen/rf-stimme-garten-poster.jpg" data-src="/video/stimmen/rf-stimme-garten.mp4" aria-label="Anja erzählt, 3:38 Minuten">
+                                    <track kind="captions" srclang="de" label="Deutsch" src="/video/stimmen/rf-stimme-garten.vtt" default>
+                                </video>
+                                <button class="stimme-video__play" type="button" aria-label="Video abspielen: Anja, 3:38"><span class="stimme-video__kreis" aria-hidden="true"></span><span class="stimme-video__dauer" aria-hidden="true">3:38</span></button>
+                            </div>
+                            <figcaption>
+                                <p class="rf-karussell__zitat">„Ich spiele nichts nach, ich spiele nur Eigenes.“</p>
+                                <p class="rf-karussell__name">Anja</p>
+                                <p class="rf-karussell__art">Video · 3:38</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Franzi" aria-label="Nachricht von Franzi groß ansehen">
+                                <img src="/images/testimonials/stimme-5.webp?v=1" alt="Nachricht von Franzi über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="962">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Franzi</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Katrin" aria-label="Nachricht von Katrin groß ansehen">
+                                <img src="/images/testimonials/stimme-2.webp?v=1" alt="Nachricht von Katrin über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="644">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Katrin</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Frauke" aria-label="Nachricht von Frauke groß ansehen">
+                                <img src="/images/testimonials/stimme-10.webp?v=1" alt="Nachricht von Frauke über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="564" height="398">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Frauke</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Sonja" aria-label="Nachricht von Sonja groß ansehen">
+                                <img src="/images/testimonials/stimme-4.webp?v=1" alt="Nachricht von Sonja über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="420">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Sonja</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Anja" aria-label="Nachricht von Anja groß ansehen">
+                                <img src="/images/testimonials/stimme-3.webp?v=1" alt="Nachricht von Anja über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="900">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Anja</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Malle" aria-label="Nachricht von Malle groß ansehen">
+                                <img src="/images/testimonials/stimme-7.webp?v=1" alt="Nachricht von Malle über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="290">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Malle</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Anja" aria-label="Nachricht von Anja groß ansehen">
+                                <img src="/images/testimonials/stimme-1.webp?v=1" alt="Nachricht von Anja über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="586" height="692">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Anja</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <button type="button" class="rf-karussell__bild" data-name="Claudia" aria-label="Nachricht von Claudia groß ansehen">
+                                <img src="/images/testimonials/stimme-6.webp?v=1" alt="Nachricht von Claudia über den Rhythmus-Fundament-Kurs" loading="lazy" decoding="async" width="600" height="229">
+                                <span class="rf-karussell__lupe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                            </button>
+                            <figcaption>
+                                <p class="rf-karussell__name">Claudia</p>
+                                <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div class="rf-karussell__steuerung">
+                        <button type="button" class="rf-karussell__pfeil rf-karussell__zurueck" aria-label="Vorherige Stimme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <div class="rf-karussell__punkte"></div>
+                        <button type="button" class="rf-karussell__pfeil rf-karussell__vor" aria-label="Nächste Stimme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                    <p class="rf-karussell__hinweis">Nachrichten zum Lesen antippen. Nachnamen und Telefonnummern sind zum Schutz der Teilnehmenden entfernt.</p>
                 </div>
 
                 <div style="display: flex; justify-content: center; margin-top: var(--spacing-lg);">
                     <a href="#kaufen" class="cta cta--primary">Jetzt anmelden</a>
                 </div>
-
             </div>
+
+            <!-- Großansicht der Nachrichten: Pfeile, Wischen, Esc -->
+            <dialog class="rf-lightbox" id="rf-lightbox" aria-label="Nachricht groß ansehen">
+                <div class="rf-lightbox__buehne">
+                    <img class="rf-lightbox__bild" alt="">
+                    <p class="rf-lightbox__unterzeile"><span class="rf-lightbox__name"></span><span class="rf-lightbox__zahl"></span></p>
+                </div>
+                <button type="button" class="rf-lightbox__knopf rf-lightbox__zurueck" aria-label="Vorherige Nachricht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button type="button" class="rf-lightbox__knopf rf-lightbox__vor" aria-label="Nächste Nachricht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                <button type="button" class="rf-lightbox__knopf rf-lightbox__zu" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </dialog>
         </section>
 
-        <!-- Deine Boni -->
+        <!-- Dein Bonus -->
         <section class="section-light">
             <div class="container-narrow">
-                <h2 class="section-title">Deine Boni</h2>
+                <h2 class="section-title">Dein Bonus</h2>
                 <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg); text-align: center;">
-                    Drei Dinge bekommst du obendrauf — einfach dazu.
+                    Das bekommst du obendrauf — einfach dazu.
                 </p>
 
                 <div class="features-grid" style="grid-template-columns: 1fr;">
@@ -1128,18 +1460,6 @@
                             <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span style="color: var(--color-text);"><strong style="color: var(--color-text);">Innere Widerstände</strong> gegen das Üben erkennen und auflösen</span></div>
                             <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span style="color: var(--color-text);">Eine <strong style="color: var(--color-text);">feste Übungsroutine</strong> etablieren, die sich leicht anfühlt und bleibt</span></div>
                         </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <span class="rf-badge">Im Preis enthalten</span>
-                        <h3><svg class="rf-ic"><use href="#rf-sliders"/></svg>Extras an den Kurstagen: Rhythmen zum Mitspielen</h3>
-                        <p>An den Kurstagen kannst du dir Rhythmen abspielen lassen. Du stellst das Tempo auf deines ein und spielst dazu.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <span class="rf-badge">Im Preis enthalten</span>
-                        <h3><svg class="rf-ic"><use href="#rf-people"/></svg>Die WhatsApp-Gruppe zum Kurs</h3>
-                        <p>Hängst du fest, holst du dir dort Hilfe. Und wenn du den Kurs gern mit jemandem zusammen machst, kannst du dir dort einen Accountability-Partner suchen.</p>
                     </div>
 
                 </div>
@@ -1164,12 +1484,10 @@
                 <div class="rf-check-list" style="text-align: left; margin-bottom: var(--spacing-lg);">
                     <p style="text-align: center; color: var(--color-text); font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: var(--spacing-sm);">Das ist alles dabei:</p>
                     <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">45-tägige Video-Übungsserie — in deinem Tempo</span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);"><strong style="color: var(--color-text);">Persönliche Begleitung mit mir per WhatsApp – 6,5 Wochen ab deinem Start</strong></span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">Digitaler Assistent der Handpan Schule: Impulse, damit du dranbleibst</span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);"><strong style="color: var(--color-text);">Bonus:</strong> Die Psychologie des Lernens — Motivation lenken, Widerstände auflösen, Routine etablieren</span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">Extras an den Kurstagen: Rhythmen in deinem Tempo abspielen</span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">WhatsApp-Gruppe für deine Fragen</span></div>
-                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">Das Rhythmus-Fundament-Begleitbuch als PDF — dauerhaft deins</span></div>
+                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);"><strong style="color: var(--color-text);">Persönliche Begleitung mit mir per WhatsApp – 6,5&nbsp;Wochen ab deinem Start:</strong> Ich garantiere dir Sicherheit und Fluss im Kurs</span></div>
+                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">Digitaler Assistent der Handpan Schule: Accountability und Zeitmanagement</span></div>
+                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);"><strong style="color: var(--color-text);">Bonus:</strong> Die Psychologie des Lernens — endlich selbstbestimmt lernen</span></div>
+                    <div class="rf-check-item"><svg class="rf-ic"><use href="#rf-check"/></svg><span class="rf-feat" style="color: var(--color-text);">Das Rhythmus-Fundament-Begleitbuch als PDF — ausdrucken und den Kurs physisch in der Hand halten</span></div>
                 </div>
 
                 <!-- Preis-Anzeige direkt vor dem Kaufbutton -->
@@ -1323,6 +1641,137 @@
     </footer>
 
     <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
+    <script>
+    // Stimmen-Karussell: Wischen, Pfeile, Punkte, Pfeiltasten. Videos außer Sicht halten an.
+    // Nachrichten antippen öffnet die Großansicht (blättern mit Pfeilen, Wischen, Tasten; Esc schließt).
+    (function () {
+        var karussell = document.querySelector('[data-rf-karussell]');
+        if (!karussell) return;
+        var spur = karussell.querySelector('.rf-karussell__spur');
+        var folien = Array.prototype.slice.call(spur.children);
+        var zurueck = karussell.querySelector('.rf-karussell__zurueck');
+        var vor = karussell.querySelector('.rf-karussell__vor');
+        var leiste = karussell.querySelector('.rf-karussell__punkte');
+        var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var erster = 0;
+        var ziel = null;   // Folie, zu der gerade geblättert wird (schnelles Mehrfach-Klicken)
+        var ruhe = 0;
+
+        var punkte = folien.map(function (f, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'rf-karussell__punkt';
+            b.setAttribute('aria-label', 'Stimme ' + (i + 1) + ' von ' + folien.length);
+            b.addEventListener('click', function () { hin(i); });
+            leiste.appendChild(b);
+            return b;
+        });
+
+        function links(i) {
+            var f = folien[i];
+            var mitte = getComputedStyle(f).scrollSnapAlign.indexOf('center') !== -1;
+            var rand = parseFloat(getComputedStyle(spur).scrollPaddingLeft) || 0;
+            return mitte ? f.offsetLeft - (spur.clientWidth - f.offsetWidth) / 2 : f.offsetLeft - rand;
+        }
+        function hin(i) {
+            i = Math.max(0, Math.min(folien.length - 1, i));
+            var max = spur.scrollWidth - spur.clientWidth;
+            var l = Math.max(0, Math.min(max, links(i)));
+            // am Ende steht nicht Folie i vorn, sondern die erste, die bei dieser Position ganz zu sehen ist
+            while (i > 0 && links(i - 1) >= l - 2) i--;
+            if (Math.abs(spur.scrollLeft - l) < 2) { ziel = null; return; }
+            ziel = i;
+            spur.scrollTo({ left: l, behavior: ruhig ? 'auto' : 'smooth' });
+        }
+
+        function stand() {
+            var r = spur.getBoundingClientRect();
+            erster = -1;
+            folien.forEach(function (f, i) {
+                var fr = f.getBoundingClientRect();
+                var sicht = Math.min(fr.right, r.right) - Math.max(fr.left, r.left);
+                var ja = sicht >= fr.width * 0.6;
+                punkte[i].classList.toggle('ist-sichtbar', ja);
+                if (ja && erster < 0) erster = i;
+                if (!ja) { var v = f.querySelector('video'); if (v && !v.paused) v.pause(); }
+            });
+            if (erster < 0) erster = 0;
+            punkte.forEach(function (p, i) { if (i === erster) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+            zurueck.disabled = spur.scrollLeft <= 2;
+            vor.disabled = spur.scrollLeft >= spur.scrollWidth - spur.clientWidth - 2;
+        }
+        var geplant = false;
+        spur.addEventListener('scroll', function () {
+            clearTimeout(ruhe);
+            ruhe = setTimeout(function () { ziel = null; stand(); }, 150);
+            if (geplant) return;
+            geplant = true;
+            requestAnimationFrame(function () { geplant = false; stand(); });
+        }, { passive: true });
+        window.addEventListener('resize', stand);
+        function basis() { return ziel !== null ? ziel : erster; }
+        zurueck.addEventListener('click', function () { hin(basis() - 1); });
+        vor.addEventListener('click', function () { hin(basis() + 1); });
+        spur.addEventListener('keydown', function (e) {
+            if (e.target !== spur) return;
+            if (e.key === 'ArrowRight') { e.preventDefault(); hin(basis() + 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); hin(basis() - 1); }
+        });
+        stand();
+
+        // Großansicht der Nachrichten
+        var box = document.getElementById('rf-lightbox');
+        if (!box || typeof box.showModal !== 'function') return;
+        var knoepfe = Array.prototype.slice.call(spur.querySelectorAll('.rf-karussell__bild'));
+        var bild = box.querySelector('.rf-lightbox__bild');
+        var name = box.querySelector('.rf-lightbox__name');
+        var zahl = box.querySelector('.rf-lightbox__zahl');
+        var aktuell = 0;
+
+        function quelle(k) { var img = k.querySelector('img'); return img.currentSrc || img.src; }
+        function zeigen(i) {
+            aktuell = (i + knoepfe.length) % knoepfe.length;
+            var k = knoepfe[aktuell];
+            bild.src = quelle(k);
+            bild.alt = k.querySelector('img').alt;
+            name.textContent = k.dataset.name;
+            zahl.textContent = (aktuell + 1) + ' / ' + knoepfe.length;
+            [1, -1].forEach(function (d) { new Image().src = quelle(knoepfe[(aktuell + d + knoepfe.length) % knoepfe.length]); });
+        }
+        knoepfe.forEach(function (k, i) {
+            k.addEventListener('click', function () {
+                zeigen(i);
+                box.showModal();
+                document.documentElement.style.overflow = 'hidden';
+            });
+        });
+        box.addEventListener('close', function () {
+            document.documentElement.style.overflow = '';
+            var k = knoepfe[aktuell];
+            hin(folien.indexOf(k.closest('.rf-karussell__folie')));
+            k.focus({ preventScroll: true });
+        });
+        box.querySelector('.rf-lightbox__zu').addEventListener('click', function () { box.close(); });
+        box.querySelector('.rf-lightbox__vor').addEventListener('click', function () { zeigen(aktuell + 1); });
+        box.querySelector('.rf-lightbox__zurueck').addEventListener('click', function () { zeigen(aktuell - 1); });
+        box.addEventListener('click', function (e) {
+            if (e.target === box || e.target.classList.contains('rf-lightbox__buehne')) box.close();
+        });
+        box.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); zeigen(aktuell + 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); zeigen(aktuell - 1); }
+        });
+        var x0 = null;
+        box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) zeigen(aktuell + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    })();
+    </script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
