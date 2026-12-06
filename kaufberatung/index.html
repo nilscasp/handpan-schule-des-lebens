@@ -60,7 +60,7 @@
     <link rel="preconnect" href="https://asset-tidycal.b-cdn.net" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
 
     <!-- Structured Data: Service + FAQPage -->
@@ -211,14 +211,48 @@
             font-size: 0.9rem;
             line-height: 1.55;
         }
-        .way-option-cta {
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--color-accent);
+        /* Karte ist kein Link mehr; der Knopf darin bucht */
+        #page-kaufberatung .way-option .way-option-cta {
+            align-self: flex-start;
+            margin-top: 0.25rem;
+            padding: 0.75rem 1.6rem;
+            min-height: 44px;
         }
+        /* Grail: Textlink statt Knopf, damit nur die Buchung ein Knopf ist */
         .way-card-cta { text-align: center; }
+        .way-textlink {
+            display: inline-block;
+            padding: 0.7rem 0.25rem;
+            min-height: 44px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            color: var(--color-accent);
+            text-decoration: underline;
+            text-decoration-color: rgba(212, 165, 116, 0.45);
+            text-underline-offset: 0.3em;
+        }
+        .way-textlink:hover { text-decoration-color: var(--color-accent); }
+        /* Erster Bildschirm: Titel, Unterzeile und die zwei Buchungsknöpfe mit Preis */
+        #main-content #page-kaufberatung .page-hero { padding-bottom: var(--spacing-md); }
+        #page-kaufberatung .page-hero .hero-subtitle { margin-bottom: var(--spacing-md); }
+        #page-kaufberatung .hero-cta-paar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            justify-content: center;
+        }
+        #page-kaufberatung .hero-cta-paar .cta { min-height: 44px; padding-left: 1.3rem; padding-right: 1.3rem; letter-spacing: 0.12em; }
+        #main-content #page-kaufberatung .detail-back { font-size: 0.75rem; min-height: 44px; margin-bottom: var(--spacing-xs); }
+        @media (max-width: 768px) {
+            #main-content #page-kaufberatung .page-hero { padding-top: 100px; }
+            #page-kaufberatung .page-hero .hero-subtitle { font-size: 1.15rem; }
+            #page-kaufberatung .hero-cta-paar { flex-direction: column; }
+            #page-kaufberatung .hero-cta-paar .cta { display: block; width: 100%; padding-top: 0.8rem; padding-bottom: 0.8rem; }
+            #page-kaufberatung .hero-cta-paar .cta-sep { display: none; }
+            #page-kaufberatung .hero-cta-paar .cta-preis { display: block; margin-top: 0.2rem; }
+            #page-kaufberatung .way-option .way-option-cta { align-self: stretch; text-align: center; }
+        }
     </style>
 </head>
 <body>
@@ -334,6 +368,10 @@
                 <a href="/instrumente/" class="detail-back">← Zurück zu den Instrumenten</a>
                 <h1>Handpan-Kaufberatung</h1>
                 <p class="hero-subtitle">Ehrliche Begleitung beim Kauf deiner (ersten) Handpan – von der Marktrealität bis zum perfekten Instrument.</p>
+                <div class="hero-cta-paar">
+                    <a href="#beratung-buchen" class="cta cta--primary">Kauf- &amp; Marktberatung<span class="cta-sep"> · </span><span class="cta-preis">20&nbsp;Min · 50&nbsp;€</span></a>
+                    <a href="#beratung-buchen" class="cta">Find your Instrument<span class="cta-sep"> · </span><span class="cta-preis">ca.&nbsp;70&nbsp;Min · 190&nbsp;€</span></a>
+                </div>
             </div>
         </section>
 
@@ -421,7 +459,7 @@
                             und verkaufe dir nichts. Wähle die Tiefe, die zu dir passt:
                         </p>
                         <div class="way-options">
-                            <a href="#beratung-buchen" class="way-option">
+                            <div class="way-option">
                                 <span class="way-option-head">
                                     <strong>Kauf- &amp; Marktberatung</strong>
                                     <span class="way-option-meta">20 Min · 50 €</span>
@@ -430,9 +468,9 @@
                                     Kompakt und informationsdicht: Was ist ein fairer Preis, was solltest du meiden,
                                     und was bekommst du für dein Geld wirklich? Der schnelle Überblick, bevor du entscheidest.
                                 </span>
-                                <span class="way-option-cta">Termin wählen →</span>
-                            </a>
-                            <a href="#beratung-buchen" class="way-option">
+                                <a href="#beratung-buchen" class="cta cta--primary way-option-cta">Termin wählen →</a>
+                            </div>
+                            <div class="way-option">
                                 <span class="way-option-head">
                                     <strong>Find your Instrument</strong>
                                     <span class="way-option-meta">ca. 70 Min · 190 €</span>
@@ -442,8 +480,8 @@
                                     Klangwünsche heraus – und finden die perfekte Handpan und den richtigen Hersteller für dich.
                                     Ausdrücklich auch für Einsteiger.
                                 </span>
-                                <span class="way-option-cta">Termin wählen →</span>
-                            </a>
+                                <a href="#beratung-buchen" class="cta cta--primary way-option-cta">Termin wählen →</a>
+                            </div>
                         </div>
                     </div>
                     <div class="way-card">
@@ -459,7 +497,7 @@
                             immer mit, welche Instrumente gerade zur Verfügung stehen oder neu im Netzwerk landen.
                         </p>
                         <div class="way-card-cta">
-                            <a href="https://grail-instruments.com" target="_blank" rel="noopener" class="cta">Zu Grail Instruments →</a>
+                            <a href="https://grail-instruments.com" target="_blank" rel="noopener" class="way-textlink">Zu Grail Instruments →</a>
                         </div>
                     </div>
                 </div>
@@ -599,7 +637,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
