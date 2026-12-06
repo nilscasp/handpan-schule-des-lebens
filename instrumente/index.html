@@ -59,8 +59,67 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <style>
+        /* Instrumente: Etiketten, Osnabrück-Hinweis als Gravur, Schlussblock */
+        #page-instrumente .inst-etikett {
+            color: var(--color-accent);
+            font-family: var(--font-nav);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin: 0 0 var(--spacing-xs);
+        }
+        #page-instrumente .feature-card .inst-nr { font-size: 0.95rem; letter-spacing: 0.2em; color: var(--color-accent); }
+        /* Drei Wege: ab 1024 px drei Karten in einer Reihe statt zwei plus eine */
+        @media (min-width: 1024px) {
+            #page-instrumente .features-grid:has(.inst-nr) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        #page-instrumente .inst-region { padding: var(--spacing-lg) 0; }
+        /* Der Hinweis trägt eigene Goldlinien: keine zusätzliche Haarlinie davor und danach */
+        #page-instrumente .inst-region::before,
+        #page-instrumente .inst-region + section::before { content: none; }
+        #page-instrumente .inst-osnabrueck {
+            border: 0;
+            border-top: 1px solid rgba(212, 165, 116, 0.35);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.35);
+            background: transparent;
+            padding: var(--spacing-md) 0;
+            text-align: center;
+        }
+        #page-instrumente .inst-osnabrueck h2 { font-size: 1.5rem; margin: 0 0 var(--spacing-sm); }
+        #page-instrumente .inst-osnabrueck-text {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin: 0 0 var(--spacing-md);
+        }
+        #page-instrumente .inst-cta-row {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        #page-instrumente .inst-nebenlink {
+            margin: var(--spacing-md) 0 0;
+            font-family: var(--font-nav);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        #page-instrumente .inst-nebenlink a {
+            display: inline-block;
+            padding: 0.75rem 0.25rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.35);
+        }
+        #page-instrumente .inst-nebenlink a:hover { border-bottom-color: var(--color-accent); }
+        @media (max-width: 768px) {
+            #page-instrumente .inst-cta-row .cta { width: 100%; text-align: center; min-height: 44px; }
+            #page-instrumente .inst-osnabrueck .cta { min-height: 44px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -196,16 +255,6 @@
 
         <section class="section-light">
             <div class="container-narrow">
-                <aside aria-label="Empfehlung für die Region Osnabrück" style="border: 1px solid rgba(212, 165, 116, 0.45); background: rgba(212, 165, 116, 0.08); padding: var(--spacing-md); margin-bottom: var(--spacing-lg); text-align: center;">
-                    <p style="color: var(--color-accent); font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 var(--spacing-xs);">Meine Herzensempfehlung</p>
-                    <h2 style="font-size: 1.5rem; margin: 0 0 var(--spacing-sm);">Du wohnst in der Nähe von Osnabrück?</h2>
-                    <p style="color: var(--color-text-muted); line-height: 1.6; margin: 0 0 var(--spacing-md);">
-                        Dann geh direkt zu <strong style="color: var(--color-text);">Simone Trame von Handpan Zauber</strong>
-                        und lass dich dort beraten. Bei ihr kommst du zu einer wirklich guten Handpan, die preislich
-                        hervorragend angelegt ist. Du findest dort alle Qualitätsklassen, für jedes Budget.
-                    </p>
-                    <a class="cta cta-primary" href="https://handpanzauber.de" target="_blank" rel="noopener">Zu Handpan Zauber →</a>
-                </aside>
                 <h2 class="section-title">Warum Qualität entscheidend ist</h2>
                 <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
                     Die Qualität einer Handpan beeinflusst weit mehr als nur den Klang. Sie beeinflusst
@@ -310,18 +359,21 @@
                 <h2 class="section-title">Drei Wege zum Instrument</h2>
                 <div class="features-grid">
                     <div class="feature-card">
-                        <h3>🎵 Leihe</h3>
+                        <p class="inst-etikett inst-nr" aria-hidden="true">1</p>
+                        <h3>Leihe</h3>
                         <p>Für die Startphase: Handpans stehen im Unterricht zur Verfügung.
                         So kannst du das Instrument kennenlernen, bevor du dich für einen Kauf entscheidest.</p>
                     </div>
                     <div class="feature-card">
-                        <h3>🧭 Orientierung</h3>
+                        <p class="inst-etikett inst-nr" aria-hidden="true">2</p>
+                        <h3>Orientierung</h3>
                         <p>Welche Stimmung passt zu dir? Welches Layout? Welcher Maker?
                         Nils hat viele hundert Instrumente in der Hand gehabt und berät dich
                         persönlich – basierend auf deinem Spielstil, deinen Vorlieben und deinen Zielen.</p>
                     </div>
                     <div class="feature-card">
-                        <h3>🏆 Kauf</h3>
+                        <p class="inst-etikett inst-nr" aria-hidden="true">3</p>
+                        <h3>Kauf</h3>
                         <p>Wenn du bereit bist, kaufst du dort, wo es für dich passt. Eine Möglichkeit ist
                         <a href="#grail-instruments" style="color: var(--color-accent);">Grail Instruments</a>,
                         mein eigenes, von der Beratung unabhängiges Angebot.</p>
@@ -358,6 +410,21 @@
                         Zur Beratung →
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <section class="section-dark inst-region">
+            <div class="container-narrow">
+                <aside class="inst-osnabrueck" aria-label="Empfehlung für die Region Osnabrück">
+                    <p class="inst-etikett">Meine Herzensempfehlung</p>
+                    <h2>Du wohnst in der Nähe von Osnabrück?</h2>
+                    <p class="inst-osnabrueck-text">
+                        Dann geh direkt zu <strong style="color: var(--color-text);">Simone Trame von Handpan Zauber</strong>
+                        und lass dich dort beraten. Bei ihr kommst du zu einer wirklich guten Handpan, die preislich
+                        hervorragend angelegt ist. Du findest dort alle Qualitätsklassen, für jedes Budget.
+                    </p>
+                    <a class="cta" href="https://handpanzauber.de" target="_blank" rel="noopener">Zu Handpan Zauber →</a>
+                </aside>
             </div>
         </section>
 
@@ -444,16 +511,14 @@
                     Unsicher, welches Instrument zu dir passt? In meiner <strong style="color: var(--color-text);">Kaufberatung</strong>
                     schaffen wir gemeinsam Durchblick – Markt, Maker, Skala &amp; Grundton – und finden, was wirklich zu dir passt.
                 </p>
-                <div style="display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
-                    <a class="cta cta-primary" href="/kaufberatung/">Zur Kaufberatung →</a>
-                    <a class="cta" href="/programm/#kennenlernen">Gespräch vereinbaren</a>
-                    <a class="cta" href="/klangprofil/?utm_source=website&amp;utm_content=instrumente">Dein Klangprofil</a>
+                <div class="inst-cta-row">
+                    <a class="cta cta--primary" href="/kaufberatung/">Zur Kaufberatung →</a>
+                    <a class="cta cta--ghost" href="/klangprofil/?utm_source=website&amp;utm_content=instrumente">Dein Klangprofil</a>
                 </div>
+                <p class="inst-nebenlink"><a href="/programm/#kennenlernen">Gespräch vereinbaren</a></p>
             </div>
         </section>
     </div>
-
-    </main>
 
     </main>
 
@@ -548,7 +613,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
