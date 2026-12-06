@@ -25,7 +25,7 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="44 Stimmen von Menschen, die bei Nils Caspar Handpan lernen: Videos, Nachrichten und Bewertungen, von den ersten Tönen bis zum eigenen Spiel.">
-    <meta name="keywords" content="Handpan lernen, Handpan Schule, Handpan Kurs München, Handpan Unterricht, Handpan online lernen, Handpan Retreat, Handpan Mentoring, Handpan Anfänger, Handpan Neuhausen, Handpan Workshop">
+    <meta name="keywords" content="Handpan lernen, Handpan Schule, Handpan Kurs München, Handpan Unterricht, Handpan online lernen, Handpan Mentoring, Handpan Anfänger, Handpan Neuhausen">
     <meta name="author" content="Nils Caspar">
     <meta name="robots" content="index, follow">
     <meta name="geo.region" content="DE-BY">
@@ -41,7 +41,7 @@
 
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:title" content="Stimmen aus der Community · Handpan Schule des Lebens">
-    <meta property="og:description" content="Handpan lernen jenseits von Pattern. Handpan Kurse, Retreats und persönliches Mentoring. Entdecke deinen eigenen Klang in der Handpan Schule des Lebens.">
+    <meta property="og:description" content="Handpan lernen jenseits von Pattern. Handpan Kurse und persönliches Mentoring. Entdecke deinen eigenen Klang in der Handpan Schule des Lebens.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://handpan.schule/stimmen/">
     <meta property="og:image" content="https://handpan.schule/og-logo.png">
@@ -54,16 +54,16 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Handpan Schule des Lebens – Handpan lernen mit Tiefe">
-    <meta name="twitter:description" content="Handpan lernen jenseits von Pattern. Kurse, Retreats und Mentoring mit Nils Caspar.">
+    <meta name="twitter:description" content="Handpan lernen jenseits von Pattern. Kurse und Mentoring mit Nils Caspar.">
     <meta name="twitter:image" content="https://handpan.schule/og-logo.png">
     <meta property="og:image:type" content="image/png">
     <meta name="theme-color" content="#0A0E14">
-    <link rel="apple-touch-icon" href="og-logo.png">
+    <link rel="apple-touch-icon" href="/og-logo.png">
 
     <!-- Structured Data: LocalBusiness + MusicSchool -->
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" href="og-logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/og-logo.png">
 
     <!-- Performance: Preconnect to external services -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
@@ -77,9 +77,22 @@
           type="image/webp"
           fetchpriority="high">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
+    <style>
+        /* Stimmen: Schlussblock, WhatsApp als Textlink unter den Knöpfen */
+        #page-stimmen .stimmen-textlink { text-align: center; margin: var(--spacing-md) auto 0; }
+        #page-stimmen .stimmen-textlink a {
+            display: inline-block;
+            padding: 0.6rem 0;
+            min-height: 44px;
+            color: var(--color-accent);
+            text-decoration: underline;
+            text-underline-offset: 0.25em;
+            text-decoration-thickness: 1px;
+        }
+    </style>
 </head>
 <body>
 
@@ -520,9 +533,10 @@
                 <h2 class="mb-lg">Lass uns sprechen</h2>
                 <p class="cta-lead">In einem kurzen Gespräch schauen wir, wo du gerade stehst und welcher Weg zu dir passt. Ohne Verpflichtung.</p>
                 <div class="hero-cta-row">
-                    <a class="cta cta--primary" href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Kennenlerngespräch vereinbaren</a>
-                    <a class="cta cta--ghost" href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener">WhatsApp schreiben</a>
+                    <a class="cta cta--primary" href="/klangprofil/?utm_source=website&amp;utm_content=stimmen">Zu meinem Klangprofil</a>
+                    <a class="cta cta--ghost" href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Kennenlerngespräch vereinbaren</a>
                 </div>
+                <p class="stimmen-textlink"><a href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener">WhatsApp schreiben</a></p>
             </div>
         </section>
     </div>
@@ -635,7 +649,7 @@
     })();
     </script>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
