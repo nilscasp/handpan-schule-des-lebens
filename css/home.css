@@ -169,16 +169,19 @@
     #page-home .hero-cta-row a.cta { max-width: 100%; white-space: normal; letter-spacing: 0.06em; font-size: 0.75rem; }
     #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 1.1rem; }
     #page-home a.journey-link { display: inline-flex; align-items: center; min-height: 44px; }
+    #page-home .feature { border-left: 0; border-top: 1px solid rgba(212, 165, 116, 0.2); padding: var(--spacing-md) 0 var(--spacing-sm); }
+    #page-home .feature:first-child { border-top-color: transparent; padding-top: 0; }
+    #page-home .social-proof-bar { padding: var(--spacing-md) 0 var(--spacing-sm); }
+    #page-home .social-proof-num { font-size: 1.5rem; }
+    /* Drei Spalten müssen ab 360 px passen: Rand und Abstand der Leiste enger, Etikett 11 px */
+    #page-home .social-proof-grid--3 { padding-left: 1rem; padding-right: 1rem; gap: 0.5rem; }
+    #page-home .social-proof-item { padding: 0 0.3rem; }
+    #page-home .social-proof-label { letter-spacing: 0.05em; font-size: clamp(0.62rem, 2.9vw, 0.69rem); }
 }
 @media (max-width: 380px) {
     /* Hauptknopf auch bei 360 px einzeilig */
     #page-home .hero-cta-row a.cta { letter-spacing: 0.03em; }
     #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 0.9rem; }
-    #page-home .feature { border-left: 0; border-top: 1px solid rgba(212, 165, 116, 0.2); padding: var(--spacing-md) 0 var(--spacing-sm); }
-    #page-home .feature:first-child { border-top-color: transparent; padding-top: 0; }
-    #page-home .social-proof-bar { padding: var(--spacing-md) 0 var(--spacing-sm); }
-    #page-home .social-proof-num { font-size: 1.5rem; }
-    #page-home .social-proof-label { letter-spacing: 0.04em; font-size: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
