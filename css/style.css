@@ -3359,15 +3359,38 @@
             color: var(--color-bg);
         }
 
+        /* Kompakt (06.12.2026): Desktop höchstens etwa 90 px, Handy etwa 130 px.
+           Beide Knöpfe gleich groß, mindestens 44 px hoch. */
+        .cookie-banner { padding: 0.75rem var(--spacing-md); }
+        .cookie-banner-text { line-height: 1.5; }
+
         @media (max-width: 768px) {
+            .cookie-banner {
+                padding: 0.6rem 0.85rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+            }
+
             .cookie-banner-inner {
                 flex-direction: column;
-                text-align: center;
+                align-items: stretch;
+                gap: 0.5rem;
+                text-align: left;
+            }
+
+            .cookie-banner-text {
+                font-size: 13px;
+                line-height: 1.4;
             }
 
             .cookie-banner-buttons {
                 width: 100%;
-                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .cookie-btn {
+                flex: 1 1 0;
+                min-height: 44px;
+                padding: 0.4rem 0.5rem;
+                font-size: 13px;
             }
         }
 
@@ -4560,7 +4583,7 @@ nav a.nav-link.active::after {
 }
 #main-content .gravur .page-hero::before,
 #main-content .gravur .page-hero::after { content: none; }
-#main-content .gravur .page-hero h1 { margin-bottom: var(--spacing-sm); hyphens: auto; overflow-wrap: break-word; }
+#main-content .gravur .page-hero h1 { margin-bottom: var(--spacing-sm); hyphens: manual; overflow-wrap: break-word; }
 #main-content .gravur .page-hero .hero-content::after {
     content: '';
     display: block;
@@ -4761,4 +4784,43 @@ nav a.nav-einloggen:focus-visible { color: var(--color-text); }
     nav ul#nav-menu a.nav-link { padding-left: 7px; padding-right: 7px; letter-spacing: 0.16em; }
     nav a.nav-einloggen, nav .nav-konto a.nav-login { letter-spacing: 0.12em; }
     nav .nav-konto a.nav-login { padding: 0.45rem 0.65rem; }
+}
+
+/* ============================================
+   HANDY: TIPPFLÄCHEN UND KLEINSTSCHRIFT (06.12.2026)
+   Gemeinsame Bausteine (Menü, Fußzeile, FAQ-Schalter) bekommen am Handy
+   mindestens 44 px hohe Tippflächen, über Polsterung statt neuer Abstände;
+   gemeinsame Etiketten nicht unter 12 px.
+   ============================================ */
+@media (max-width: 1100px) {
+    /* „Das gesamte Programm und die Konzeption →“: Pfeil nicht allein in Zeile 2 */
+    .nav-dd-all-link { text-wrap: balance; }
+}
+@media (max-width: 768px) {
+    /* Kopfleiste und aufgeklapptes Menü */
+    nav .logo { min-height: 44px; }
+    .mobile-menu-toggle { width: 44px; height: 44px; }
+    nav ul#nav-menu { gap: 0; }
+    #nav-menu a.nav-link { display: flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+    .nav-login-mobil a.nav-login,
+    .nav-login-mobil a.nav-einloggen { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-dd-heading,
+    .nav-dd-meta { font-size: 0.75rem; }
+
+    /* Fußzeile: gleiche Zeilenfolge, nur die Tippfläche wächst */
+    .footer-col li { line-height: 1.4; }
+    .footer-col li a,
+    .footer-contact-item a,
+    .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer-contact-item { margin-bottom: 0; }
+    .footer-social { gap: 0.2rem; margin-left: -12px; }
+    .footer-social a { padding: 12px; }
+
+    /* FAQ-Schalter: Polsterung, die der Außenabstand wieder aufhebt */
+    .faq-question { padding: 0.6rem 0; margin: -0.6rem 0 -0.1rem; }
+
+    /* Kleinstschrift gemeinsamer Etiketten auf 12 px */
+    #main-content .gravur .detail-back,
+    .hero-video-label,
+    .social-proof-label { font-size: 0.75rem; }
 }

@@ -8,8 +8,8 @@
         // NAV ACTIVE STATE
         // ============================================
         // Setzt das richtige Menü-Element als aktiv basierend auf der URL.
-        // Unterseiten von /programm/ (Rhythmus Fundament, Retreats, Mentoring, etc.)
-        // heben den "Programm"-Link hervor.
+        // Angebotsseiten (Kurse, Jahresweg samt Stufen, Mentoring, Kaufberatung)
+        // heben den "Angebote"-Link hervor.
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('#nav-menu .nav-link');
             if (!navLinks.length) return;
@@ -22,13 +22,11 @@
 
             // Programm-Unterseiten auf /programm/ mappen
             const programmSubpages = [
+                '/von-anfang-an-handpan-spielen/',
                 '/rhythmus-fundament/',
-                '/einsteigerkurse/',
-                '/retreats/',
-                '/mentoring/',
                 '/mitgliedschaft/',
-                '/handpan-path/',
-                '/workshopleiter/'
+                '/mentoring/',
+                '/kaufberatung/'
             ];
 
             const isProgrammSubpage = programmSubpages.some(function(p) {
