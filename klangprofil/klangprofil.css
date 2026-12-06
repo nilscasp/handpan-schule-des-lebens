@@ -44,8 +44,14 @@
     margin-top: var(--spacing-md);
 }
 #klangprofil .kp-schaut h3 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: var(--spacing-xs); color: var(--color-accent); }
-#klangprofil .kp-schaut p { font-size: 1.05rem; line-height: 1.6; }
-#klangprofil .kp-ohne { color: var(--color-text-muted); margin-top: var(--spacing-xs); }
+#klangprofil .kp-schaut .feature-card p { font-size: 1.0625rem; line-height: 1.65; color: var(--color-text); }
+#klangprofil .kp-schaut .feature-card .kp-ohne { color: var(--color-text-muted); margin-top: var(--spacing-xs); }
+@media (max-width: 768px) {
+    #klangprofil .kp-schaut .feature-card p { font-size: 1rem; }
+}
+
+/* Überschriften trennen keine Silben (am Handy sonst „ge-rade“) */
+#klangprofil h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
 
 /* ---------- Fragen ---------- */
 #klangprofil .kp-buehne {
