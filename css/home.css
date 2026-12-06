@@ -64,7 +64,7 @@
 #page-home .social-proof-bar { border: 0; padding: var(--spacing-lg) 0 var(--spacing-md); }
 #page-home .social-proof-item + .social-proof-item { border-left: 1px solid rgba(212, 165, 116, 0.18); }
 #page-home .social-proof-num { font-weight: 300; font-size: 2.1rem; }
-#page-home .social-proof-label { letter-spacing: 0.14em; font-size: 0.72rem; }
+#page-home .social-proof-label { letter-spacing: 0.14em; font-size: 0.75rem; }
 
 #page-home .feature-grid { gap: 0; }
 #page-home .feature {
@@ -91,16 +91,94 @@
 }
 #page-home .card:hover { background: transparent; border-top-color: var(--color-accent); }
 
+/* ---------- Hero: Erklärsatz und beide Knöpfe im ersten Bildschirm (06.12.2026) ----------
+   Foto und Mandala behalten Maße und Lage; nur der Textblock rückt.
+   Desktop: Erklärsatz und Knöpfe folgen direkt auf die Unterzeile, oberhalb des Doms. */
+@media (min-width: 769px) {
+    #page-home .hero-photo .hero-content { padding-top: clamp(2rem, 4vw, 4.5rem); }
+    #page-home .hero-photo .hero-subtitle { margin-bottom: 1.1rem; }
+    #page-home .hero-photo .hero-description { margin-top: 0; color: rgba(232, 230, 227, 0.86); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+    #page-home .hero-photo .hero-cta-row { margin-top: 1.6rem; }
+}
+
+/* ---------- Kleinschrift der Startseite auf mindestens 12 px ---------- */
+#page-home .journey-phase,
+#page-home .stimme__name span,
+#page-home .stimme-video__dauer,
+#page-home .stimmen-alle a { font-size: 0.75rem; }
+
+/* ---------- Wo du einsteigen kannst: drei Karten ---------- */
+#page-home .home-wege { gap: var(--spacing-lg); }
+#page-home .home-wege .card {
+    display: flex;
+    flex-direction: column;
+    border-top-color: rgba(212, 165, 116, 0.55);
+}
+#page-home .home-wege .card-subtitle { margin-bottom: var(--spacing-sm); }
+#page-home .home-wege__links {
+    list-style: none;
+    margin: 0;
+    padding: var(--spacing-sm) 0 0;
+}
+#page-home .home-klangprofil .cta { margin-top: var(--spacing-sm); }
+#page-home .home-wege__links li { margin: 0; padding: 0; }
+#page-home .home-wege__links li::before { content: none; }
+#page-home a.home-weg-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 44px;
+    padding: 0.75rem 0;
+    border-top: 1px solid rgba(212, 165, 116, 0.2);
+    text-decoration: none;
+    transition: border-color .3s ease;
+}
+#page-home .home-wege__links li:last-child a.home-weg-link { border-bottom: 1px solid rgba(212, 165, 116, 0.2); }
+#page-home .home-weg-link__titel {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    line-height: 1.3;
+}
+#page-home .home-weg-link__zeile {
+    font-family: var(--font-nav);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+}
+#page-home a.home-weg-link:hover { border-top-color: var(--color-accent); }
+#page-home a.home-weg-link:hover .home-weg-link__titel { color: #F5E6D3; }
+@media (min-width: 900px) {
+    #page-home .home-wege { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); }
+}
+
 @media (max-width: 768px) {
     #page-home .hero-cta-row { gap: 0.4rem; }
+    /* Mobil bleibt der Textblock unten auf dem Foto. Er wird so weit angehoben, dass der zweite Knopf
+       über dem Cookie-Hinweis (rund 130–145 px) endet. Heldenunterkante = 64 px Menü + 140vw Foto + Abschnittsabstand. */
+    #page-home .hero-photo .hero-content {
+        padding-bottom: max(2%, calc(64px + 140vw + var(--spacing-lg) + 150px - 100vh));
+        padding-bottom: max(2%, calc(64px + 140vw + var(--spacing-lg) + 150px - 100svh));
+    }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost { display: inline-block; min-height: 44px; }
     /* Hauptknopf darf nicht über den Rand laufen (Basisregel setzt nowrap und min-width) */
-    #page-home .hero-cta-row a.cta { max-width: 100%; white-space: normal; letter-spacing: 0.08em; font-size: 0.74rem; }
-    #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 1.4rem; }
+    #page-home .hero-cta-row a.cta { max-width: 100%; white-space: normal; letter-spacing: 0.06em; font-size: 0.75rem; }
+    #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 1.1rem; }
+    #page-home a.journey-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 380px) {
+    /* Hauptknopf auch bei 360 px einzeilig */
+    #page-home .hero-cta-row a.cta { letter-spacing: 0.03em; }
+    #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 0.9rem; }
     #page-home .feature { border-left: 0; border-top: 1px solid rgba(212, 165, 116, 0.2); padding: var(--spacing-md) 0 var(--spacing-sm); }
     #page-home .feature:first-child { border-top-color: transparent; padding-top: 0; }
     #page-home .social-proof-bar { padding: var(--spacing-md) 0 var(--spacing-sm); }
     #page-home .social-proof-num { font-size: 1.5rem; }
-    #page-home .social-proof-label { letter-spacing: 0.08em; font-size: 0.62rem; }
+    #page-home .social-proof-label { letter-spacing: 0.04em; font-size: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
