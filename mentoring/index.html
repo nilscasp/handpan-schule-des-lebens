@@ -59,8 +59,35 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <style>
+        /* Erster Bildschirm: Titel, Unterzeile, Fakten und Knopf vor dem Foto */
+        #main-content #page-mentoring .page-hero { padding-bottom: var(--spacing-md); }
+        #page-mentoring .page-hero .hero-subtitle { margin-bottom: var(--spacing-md); }
+        #page-mentoring .hero-fakten {
+            margin: 0 auto var(--spacing-md);
+            border-top: 1px solid rgba(212, 165, 116, 0.35);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.35);
+        }
+        #page-mentoring .hero-cta { margin-top: var(--spacing-sm); }
+        /* Foto rückt näher an den Kopf (Bild selbst unverändert) */
+        #main-content #page-mentoring .page-hero + section { padding-top: var(--spacing-md); }
+        #page-mentoring .hero-cta .cta { min-height: 44px; }
+        #main-content #page-mentoring .detail-back { font-size: 0.75rem; min-height: 44px; margin-bottom: var(--spacing-xs); }
+        @media (max-width: 768px) {
+            #main-content #page-mentoring .page-hero { padding-top: 100px; }
+            #main-content #page-mentoring .page-hero h1 { font-size: 2.4rem; }
+            #page-mentoring .page-hero .hero-subtitle { font-size: 1.15rem; margin-bottom: var(--spacing-sm); }
+            #page-mentoring .hero-fakten .detail-meta-item { padding-top: 0.45rem; padding-bottom: 0.45rem; font-size: 0.95rem; }
+            #page-mentoring .hero-fakten .detail-meta-item strong { font-size: 0.75rem; margin-bottom: 0.1rem; }
+            #page-mentoring .hero-cta .cta { display: block; width: 100%; }
+        }
+        /* Desktop: jede Angabe der Faktenleiste einzeilig */
+        @media (min-width: 769px) {
+            #page-mentoring .hero-fakten .detail-meta-item { flex: 1 1 auto; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+        }
+    </style>
 </head>
 <body>
 
@@ -176,6 +203,17 @@
                 <a href="/programm/" class="detail-back">← Zurück zu den Angeboten</a>
                 <h1>Mentoring</h1>
                 <p class="hero-subtitle">Werde der Ausdruck deines Innersten in der Welt</p>
+                <!-- Fakten (vorher eigener Abschnitt nach dem Foto) -->
+                <div class="detail-meta-bar hero-fakten">
+                    <div class="detail-meta-item"><strong>Dauer</strong> 1–1,5 Stunden</div>
+                    <div class="detail-meta-item"><strong>Format</strong> 1:1 Online oder vor&nbsp;Ort</div>
+                    <div class="detail-meta-item"><strong>Investition</strong> 150&nbsp;€ pro Sitzung</div>
+                    <div class="detail-meta-item"><strong>Level</strong> Alle Levels</div>
+                    <div class="detail-meta-item"><strong>Lehrer</strong> Nils Caspar</div>
+                </div>
+                <div class="hero-cta">
+                    <a class="cta cta--primary" href="/programm/#kennenlernen">Gespräch vereinbaren</a>
+                </div>
             </div>
         </section>
 
@@ -185,18 +223,7 @@
             </div>
         </section>
 
-        <!-- Section 2: Meta + Intro -->
-        <section class="section-meta">
-            <div class="container-narrow">
-                <div class="detail-meta-bar">
-                    <div class="detail-meta-item"><strong>Dauer</strong> 1–1,5 Stunden</div>
-                    <div class="detail-meta-item"><strong>Format</strong> 1:1 Online oder vor Ort</div>
-                    <div class="detail-meta-item"><strong>Investition</strong> 150 € pro Sitzung</div>
-                    <div class="detail-meta-item"><strong>Level</strong> Alle Levels</div>
-                    <div class="detail-meta-item"><strong>Lehrer</strong> Nils Caspar</div>
-                </div>
-            </div>
-        </section>
+        <!-- Section 2: Intro -->
 
         <section class="section-light">
             <div class="container-narrow">
@@ -302,12 +329,12 @@
                 </p>
                 <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg);">
                     Für kleinere, technischere Fragen und Aspekte des Spielens nutze bitte die
-                    <a href="/mitgliedschaft/" style="color: var(--color-accent);">Community-Formate</a> –
+                    <a href="/mitgliedschaft/" style="color: var(--color-accent);">Formate im Jahresweg</a> –
                     dort kann ich aus deiner Frage Mehrwert für alle schaffen.
                 </p>
                 <div class="comparison-grid">
                     <div class="comparison-column comparison-negative">
-                        <h3 style="color: #888; margin-bottom: var(--spacing-md);">Du kennst das</h3>
+                        <h3 style="color: var(--color-text-muted);margin-bottom: var(--spacing-md);">Du kennst das</h3>
                         <ul style="list-style: none; color: var(--color-text-muted);">
                             <li style="margin-bottom: 0.8rem;">Du spielst technisch gut, aber es berührt dich nicht</li>
                             <li style="margin-bottom: 0.8rem;">Etwas Inneres hält dich zurück</li>
@@ -340,7 +367,7 @@
                 </p>
                 <div style="display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
                     <a class="cta cta-primary" href="/programm/#kennenlernen">Gespräch vereinbaren</a>
-                    <a class="cta" href="/programm/#kennenlernen">Fragen stellen</a>
+                    <a class="cta cta--ghost" href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener">WhatsApp schreiben</a>
                 </div>
             </div>
         </section>
@@ -439,7 +466,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
