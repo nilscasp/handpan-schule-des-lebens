@@ -59,8 +59,41 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <style>
+        /* Nils Caspar: Foto direkt im Seitenkopf, Fließtext in Textfarbe */
+        #main-content #page-nils-caspar .page-hero {
+            padding: 130px 0 var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #page-nils-caspar .page-hero .hero-content { width: 100%; }
+        #page-nils-caspar .page-hero .portrait-round {
+            position: relative;
+            z-index: 1;
+            width: 360px;
+            max-width: 70vw;
+            height: auto;
+            object-fit: cover;
+            border: 0;
+            margin: var(--spacing-md) auto 0;
+        }
+        #page-nils-caspar .page-hero + .section-light { padding-top: var(--spacing-md); }
+        #page-nils-caspar .section-intro { color: var(--color-text); margin-bottom: 0; }
+        #page-nils-caspar .nils-cta-row {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 768px) {
+            #main-content #page-nils-caspar .page-hero { padding: 110px 0 var(--spacing-sm); }
+            #page-nils-caspar .page-hero .portrait-round { width: 70vw; height: auto; }
+            #page-nils-caspar .nils-cta-row .cta { width: 100%; text-align: center; min-height: 44px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -175,11 +208,11 @@
                 <h1>Nils Caspar</h1>
                 <p class="hero-subtitle">Gründer & Hauptlehrer der Handpan Schule des Lebens</p>
             </div>
+            <img src="/images/optimized/portrait-frontal.webp" alt="Nils Caspar – Gründer der Handpan Schule des Lebens" class="portrait-round" decoding="async" width="480" height="320">
         </section>
 
         <section class="section-light">
             <div class="container-narrow">
-                <img src="/images/optimized/portrait-frontal.webp" alt="Nils Caspar – Gründer der Handpan Schule des Lebens" class="portrait-round" loading="lazy" decoding="async" width="480" height="320">
                 <p class="section-intro" style="font-size: 1.2rem;">
                     Die Handpan Schule des Lebens wurde von Nils Caspar gegründet – Musiker, Sänger, Perkussionist und Lehrer
                     mit der tiefen Überzeugung, dass Musik und inneres Wachstum untrennbar miteinander verbunden sind.
@@ -190,7 +223,7 @@
         <section class="section-dark">
             <div class="container-narrow">
                 <h2 class="section-title">Philosophie</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Nils' Herangehensweise an Musik ist tief in der Überzeugung verwurzelt, dass Kreativität und spirituelle
                     Praxis miteinander verwoben sind. Er sieht Kunst nicht nur als Ausdrucksmittel, sondern als einen Weg,
                     sich mit etwas Größerem als sich selbst zu verbinden.
@@ -200,7 +233,7 @@
                         „Erfahre die Tiefe deiner Seele – durch Klang, durch Rhythmus, durch Verbindung."
                     </p>
                 </blockquote>
-                <p style="color: var(--color-text-muted); margin-top: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-top: var(--spacing-md);">
                     Seine Arbeit hat eine kontemplative, introspektive Qualität, die den Zuhörer zu einer Reise
                     ins Innere einlädt. Es geht nicht darum, Pattern nachzuspielen – sondern darum, die eigene
                     Stimme zu finden und die Handpan als Spiegel der Seele zu erleben.
@@ -211,14 +244,14 @@
         <section class="section-light">
             <div class="container-narrow">
                 <h2 class="section-title">Woher er kommt</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Nils' Geschichte beginnt in einer Jugend, die von tiefer Selbstablehnung geprägt war. Musik war
                     trotzdem immer da: viele Jahre Schlagzeug, dazu Gitarre und Klavier, später elektronische
                     Musikproduktion und Auflegen als DJ. Er setzte sich intensiv mit Musik auseinander und blieb doch
                     zutiefst unzufrieden mit dem, was er machte – obwohl er sich danach sehnte, sich zu zeigen und der
                     Welt mitzuteilen, was er in sich trug.
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Gleichzeitig trieb ihn eine tiefe Sehnsucht an, herauszufinden, wer er wirklich ist. Auf dieser
                     Reise hat er Wesentliches über sich und das Leben erfahren – Geschenke, die er heute mit anderen
                     teilt. Sein Studium im <strong style="color: var(--color-text);">Bachelor Expressive Arts</strong>
@@ -230,7 +263,7 @@
                         „Die Kunst öffnet das Tor nach innen. Und sie gibt uns die Kraft, das, was wir dort finden, nach außen zu tragen."
                     </p>
                 </blockquote>
-                <p style="color: var(--color-text-muted); margin-top: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-top: var(--spacing-md);">
                     Musik und Kunst sind für Nils eine bewusste Wahl. Die Geschenke seiner spirituellen Reise finden
                     dann Ausdruck, wenn sie durch eine Form getragen werden, die Menschen erreicht und die Kraft hat,
                     Gefühle und Schwingungen weiterzugeben. Die Künste leisten beides: Sie öffnen den Zugang nach
@@ -242,14 +275,14 @@
         <section class="section-dark">
             <div class="container-narrow">
                 <h2 class="section-title">Stimme &amp; Harmonie</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Über vier Jahre besuchte Nils immer wieder die Seminare von <strong style="color: var(--color-text);">Duncan Lorien</strong>,
                     einem außergewöhnlichen Musiker und Musiktheoretiker. Dort bekam er das Fundament für ein völlig
                     neues Verständnis von Musiktheorie – heute die Grundlage seiner Harmonielehre. Sie nimmt der
                     Musiktheorie ihre bisherige Schwere und öffnet einen direkten Zugang, die Instrumente der westlichen
                     Musik wirklich zu verstehen und anzuwenden.
                 </p>
-                <p style="color: var(--color-text-muted);">
+                <p style="color: var(--color-text);">
                     Als Sänger arbeitet Nils außerdem mit Stimme und Stimmbildung. Die eigene Stimme ist vielleicht der
                     direkteste Weg, den Kontakt zu sich selbst zu vertiefen und eine Ausdrucksform zu finden, die einem
                     ganz nah ist.
@@ -260,11 +293,11 @@
         <section class="section-light">
             <div class="container-narrow">
                 <h2 class="section-title">Ekstatisches Lernen</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     In der Schule haben die meisten von uns vor allem eines gelernt: zu folgen. Für eigene Ideen,
                     Impulse und Interessen war wenig Raum – und damit auch für die Fähigkeit, uns selbst wahrzunehmen.
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Nils holt mit den Menschen, die zu ihm kommen, ihren ursprünglichen Lernstil zurück. Er nennt ihn
                     <strong style="color: var(--color-text);">ekstatisches Lernen</strong>: den natürlichen Zustand des
                     Menschseins, bevor sich all die Einschränkungen angesammelt haben. Ekstatisches Lernen ist Erkunden
@@ -282,13 +315,13 @@
         <section class="section-dark">
             <div class="container-narrow">
                 <h2 class="section-title">Was ihn ausmacht</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Nils verbindet die zutiefst menschliche Ebene – die Widerstände, sich zu öffnen, und die Sehnsucht
                     danach – mit dem Handwerk: klassischer Rhythmik und Harmonielehre sowie zeitgenössischen
                     künstlerischen Ansätzen aus seinem Studium, die ganz auf die Entwicklung des eigenen Stils und der
                     eigenen Stimme setzen.
                 </p>
-                <p style="color: var(--color-text-muted);">
+                <p style="color: var(--color-text);">
                     Dazu kommen Coaching-Ansätze, die helfen, Widerstände zu überwinden und die eigenen Ziele wirklich
                     in die Hand zu nehmen, und eine spirituelle Ausrichtung: die Verbindung zur eigenen Seele,
                     Achtsamkeits- und Bewusstseinsarbeit, Meditation, Körperarbeit und die traditionellen Weisheitslehren.
@@ -299,19 +332,19 @@
         <section class="section-light">
             <div class="container-narrow">
                 <h2 class="section-title">Der Weg</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Als erfahrener Perkussionist und Handpan-Spieler hat Nils sein Wissen in unzähligen Workshops,
                     Einzelstunden und Live-Sessions weitergegeben – sowohl in München als auch online.
                     Gemeinsam mit anderen Musikern bildet er das Lehrteam der Handpan Schule des Lebens.
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Darüber hinaus bringt Nils eine einzigartige Perspektive mit: Durch 1,5 Jahre intensive Arbeit
                     im Handpan-Ökosystem beim größten Händler im DACH-Raum hat er viele hundert Instrumente
                     in der Hand gehabt, Bauprozesse studiert und ein tiefes Verständnis für Maker, Qualitätsmerkmale
                     und die Wahl des richtigen Instruments entwickelt. Diese Erfahrung fließt direkt in seine
                     <a href="/instrumente/" style="color: var(--color-accent);">Beratung zur Instrumentenwahl</a> ein.
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     Eines seiner Hauptanliegen ist es, anderen zu helfen, ihren eigenen Stil und ihre eigene Stimme
                     zu entwickeln. Er ist davon überzeugt, dass jeder Mensch etwas Wertvolles zu bieten hat – und
                     dass durch das Anzapfen der eigenen inneren Quelle der Kreativität wirklich originelle und
@@ -323,7 +356,7 @@
         <section class="section-dark">
             <div class="container-narrow">
                 <h2 class="section-title">Die Vision: Handpan Schule des Lebens</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-md);">
                     In der Handpan Schule des Lebens betrachtet Nils das Erlernen der Handpan als einen
                     alchemistischen Prozess. Es geht um weit mehr als Technik: Vom Denken zum Fühlen lernt man,
                     den analytischen Verstand dort einzusetzen, wo er hilft – und ihn dort loszulassen,
@@ -334,12 +367,12 @@
                     Gegenstand „da draußen" zu einer Erweiterung des eigenen Körpers und der emotionalen
                     Ausdrucksfähigkeit.</p>
                 </div>
-                <p style="color: var(--color-text-muted); margin-top: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-top: var(--spacing-md);">
                     Nils begleitet seine Schüler dabei, die Stufen nicht nur technisch zu erklimmen, sondern
                     sie als persönlichen Reifeprozess zu erleben – Schritt für Schritt, hin zu einem intuitiven,
                     freien Spiel.
                 </p>
-                <p style="color: var(--color-text-muted); margin-top: var(--spacing-md);">
+                <p style="color: var(--color-text); margin-top: var(--spacing-md);">
                     Seine Vision reicht über die Handpan hinaus: eine ganzheitliche Musikschule, die Menschen ermöglicht,
                     Musik und Kunst als spirituelle Praxis in ihr Leben zu holen – als Quelle von Ausrichtung, Klarheit
                     und Stabilität auf ihrem eigenen Weg. Langfristig sollen hier viele Instrumente gelehrt werden, in
@@ -351,11 +384,14 @@
         <section class="section-light">
             <div class="container-narrow text-center">
                 <h2 class="mb-lg">Unterricht mit Nils</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg);">
+                <p style="color: var(--color-text); margin-bottom: var(--spacing-lg);">
                     Entdecke die Wege, auf denen du mit Nils arbeiten kannst.
                 </p>
-                <a class="cta" href="/programm/">Alle Angebote ansehen</a>
-                <p style="color: var(--color-text-muted); margin-top: var(--spacing-xl);">
+                <div class="nils-cta-row">
+                    <a class="cta cta--primary" href="/klangprofil/?utm_source=website&amp;utm_content=nils-caspar">Zu meinem Klangprofil</a>
+                    <a class="cta cta--ghost" href="/programm/">Alle Angebote ansehen</a>
+                </div>
+                <p style="color: var(--color-text); margin-top: var(--spacing-xl);">
                     <strong>Teil des Teams werden?</strong><br>
                     Du bist Handpan-Spieler und möchtest als Lehrer mitwirken?
                     <a href="/programm/#kennenlernen" style="color: var(--color-accent);">Kontakt aufnehmen</a>
@@ -458,7 +494,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
