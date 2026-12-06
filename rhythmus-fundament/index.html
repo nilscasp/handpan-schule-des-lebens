@@ -64,7 +64,7 @@
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
 
@@ -417,7 +417,7 @@
     /* === BONI-BADGE ("im Preis enthalten") === */
     #page-rhythmus-fundament .rf-badge {
         display: inline-block;
-        font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+        font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
         color: var(--color-accent);
         border: 1px solid rgba(212,165,116,0.4); border-radius: 999px;
         padding: 0.22rem 0.7rem; margin-bottom: 0.9rem;
@@ -552,7 +552,7 @@
     #page-rhythmus-fundament .rf-karussell__art {
         margin: 0.35rem 0 0;
         font-family: var(--font-nav);
-        font-size: 0.6rem;
+        font-size: 0.75rem;
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--color-text-muted);
@@ -624,9 +624,29 @@
             scroll-padding: 0 11vw;
         }
         #page-rhythmus-fundament .rf-karussell__folie { flex-basis: 78vw; max-width: 340px; scroll-snap-align: center; }
-        #page-rhythmus-fundament .rf-karussell__punkt { width: 19px; }
+        #page-rhythmus-fundament .rf-karussell__punkt { width: 19px; height: 44px; }
         #page-rhythmus-fundament .rf-karussell__steuerung { gap: 0.6rem; }
     }
+
+    /* === Weitere Wege: schlichte Linkzeile am Ende (06.12.2026) === */
+    #page-rhythmus-fundament .rf-wege { padding-top: var(--spacing-lg); padding-bottom: var(--spacing-lg); }
+    #page-rhythmus-fundament .rf-wege__titel {
+        margin: 0 0 0.6rem;
+        font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+    #page-rhythmus-fundament .rf-wege__links {
+        margin: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.4rem;
+        font-family: var(--font-serif); font-size: 1.1rem;
+    }
+    #page-rhythmus-fundament .rf-wege__links a {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.4rem;
+        color: var(--color-accent); text-decoration: none;
+    }
+    #page-rhythmus-fundament .rf-wege__links a:hover,
+    #page-rhythmus-fundament .rf-wege__links a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; }
+    #page-rhythmus-fundament .rf-wege__links span { color: rgba(212, 165, 116, 0.45); }
 
     /* Großansicht (eigenes <dialog>, liegt über allem; display nie setzen, sonst bleibt es offen) */
     .rf-lightbox {
@@ -667,7 +687,7 @@
     }
     .rf-lightbox__unterzeile { display: flex; align-items: baseline; gap: 0.8rem; margin: 0; }
     .rf-lightbox__name { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--color-accent); }
-    .rf-lightbox__zahl { font-family: var(--font-nav); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--color-text-muted); }
+    .rf-lightbox__zahl { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--color-text-muted); }
     .rf-lightbox__knopf {
         position: absolute;
         width: 48px;
@@ -778,6 +798,10 @@
 
         /* Geld-zurück-Siegel: bei Umbruch (Kreis oben, Text darunter) Text zentrieren */
         #page-rhythmus-fundament .rf-guarantee-text { text-align: center !important; }
+    }
+    /* Fließtext im Anmeldeblock (Versprechen) am Handy mindestens 16 px; Inline-Größe 0.92rem überschreiben */
+    @media (max-width: 768px) {
+        #page-rhythmus-fundament #anmelden p[style*="font-size: 0.92rem"] { font-size: 1rem !important; }
     }
 
     /* === GRAVUR (17.10.2026): ruhige Fassung wie die Startseite ===
@@ -1088,208 +1112,6 @@
             </div>
         </section>
 
-        <!-- Warum 6,5 Wochen -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Warum 6,5 Wochen — und nicht ein Wochenend-Workshop?</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
-                    Echte Veränderung passiert nicht an einem Nachmittag.
-                    Sie passiert, wenn Praxis zur Routine wird. Wenn du jeden Tag ein bisschen tiefer eintauchst. Wenn eine Gruppe dich trägt.
-                </p>
-                <p style="color: var(--color-text-muted);">
-                    6,5 Wochen sind lang genug, um neue Gewohnheiten wirklich zu verankern — und kurz genug, um mit voller Energie dranzubleiben.
-                </p>
-                <div style="max-width: 520px; margin: var(--spacing-lg) auto 0;">
-                    <svg viewBox="0 0 520 170" style="width: 100%; height: auto; display: block;" role="img" aria-label="Aus täglicher Praxis wird über 6,5 Wochen eine verankerte Gewohnheit">
-                        <defs><linearGradient id="rf-habit-fill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#D4A574" stop-opacity="0.18"/>
-                            <stop offset="100%" stop-color="#D4A574" stop-opacity="0"/>
-                        </linearGradient></defs>
-                        <line x1="16" y1="140" x2="504" y2="140" stroke="#D4A574" stroke-opacity="0.2"/>
-                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20 L 504 140 L 16 140 Z" fill="url(#rf-habit-fill)"/>
-                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20" fill="none" stroke="#D4A574" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="504" cy="20" r="4.5" fill="#D4A574"/>
-                        <text x="16" y="159" fill="#A0A0A0" font-size="12">Woche 1</text>
-                        <text x="504" y="159" text-anchor="end" fill="#A0A0A0" font-size="12">Woche 6,5</text>
-                        <text x="498" y="14" text-anchor="end" fill="#D4A574" font-size="12.5">Gewohnheit verankert</text>
-                    </svg>
-                    <p style="text-align: center; color: var(--color-text-muted); font-size: 0.85rem; font-style: italic; margin-top: 0.6rem;">Aus täglicher Praxis wird Routine — und Routine bleibt.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Für wen -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <h2 class="section-title">Für wen ist das?</h2>
-                <p style="color: var(--color-text-muted); text-align: center; margin-bottom: var(--spacing-md);">Für dich, wenn …</p>
-                <div class="rf-check-list">
-                    <div class="rf-check-item">
-                        <svg class="rf-ic"><use href="#rf-check"/></svg>
-                        <span style="color: var(--color-text);">… du spürst: <strong style="color: var(--color-text);">Da geht mehr.</strong></span>
-                    </div>
-                    <div class="rf-check-item">
-                        <svg class="rf-ic"><use href="#rf-check"/></svg>
-                        <span style="color: var(--color-text);">… du nicht länger orientierungslos Pattern nachspielen, sondern wirklich <strong style="color: var(--color-text);">verstehen</strong> willst, was du tust.</span>
-                    </div>
-                    <div class="rf-check-item">
-                        <svg class="rf-ic"><use href="#rf-check"/></svg>
-                        <span style="color: var(--color-text);">… du bereit bist, <strong style="color: var(--color-text);">15 Minuten am Tag</strong> zu investieren — für ein Fundament, das bleibt.</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Häufige Fragen -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <h2 class="section-title">Häufige Fragen</h2>
-                <div class="faq-container">
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
-                            Schaffe ich das zeitlich?
-                        </button>
-                        <div class="faq-answer">
-                            <p>10–15 Minuten täglich — das ist die empfohlene Praxis-Zeit.
-                                Und wenn dein Tag komplett voll ist: Es gibt Mini-5-Minuten-Übungen. 5 Minuten findet jeder.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
-                            Was wenn ich unterwegs bin und keine Handpan dabei habe?
-                        </button>
-                        <div class="faq-answer">
-                            <p>Kein Problem. Ich zeige dir, wie du die Übungen auf alle möglichen Gegenstände übertragen kannst.
-                                Dein Training geht weiter — egal wo du bist, auch komplett ohne Handpan.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Warum ich das mache -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Warum ich das mache</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-sm); font-style: italic; text-align: center;">
-                    Rhythmus ist kein Talent — sondern Wiederholung und Verständnis.
-                </p>
-                <div class="highlight-box" style="text-align: center; margin-bottom: var(--spacing-md);">
-                    <p style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-text);">
-                        Ich möchte, dass du frei bist.
-                    </p>
-                </div>
-                <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: center; margin-top: var(--spacing-md);">
-                    <img src="/images/optimized/portrait-duene.webp" alt="Nils Caspar in den Dünen" loading="lazy"
-                         style="width: 300px; max-width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(212, 165, 116, 0.3); display: block;">
-                    <div style="flex: 1 1 320px; min-width: 280px;">
-                        <p style="color: var(--color-text-muted); margin-top: 0; margin-bottom: var(--spacing-md);">
-                            Ich komme ursprünglich vom Schlagzeug. Der Einstieg in die Handpan war für mich technisch kein Hindernis.
-                            Erst beim Unterrichten wurde mir klar, wie groß die Lücke ist, die viele mit sich tragen:
-                            Es fehlt nicht an Gefühl — sondern an rhythmischer Orientierung.
-                        </p>
-                        <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
-                            Dieses Format ist aus meinem Einjahres-Programm, dem Handpan Path, gewachsen — entwickelt,
-                            um genau den Bedürfnissen und Wünschen der Handpan-Lernenden zu dienen.
-                            Ein 6,5-wöchiges Rhythmus-Praxis-Programm, das genau dort ansetzt, wo Online-Kurse meist scheitern:
-                            <strong style="color: var(--color-accent);">Commitment + echte Rhythmuslehre.</strong>
-                        </p>
-                        <p style="margin-bottom: 0;">
-                            <a href="/nils-caspar/" style="color: var(--color-accent); text-decoration: none;">→ Mehr über mich</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Das Ziel -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <div class="highlight-box" data-tone="ziel-frame" style="text-align: center;">
-                    <p style="color: var(--color-text-muted); margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;">Das Ziel</p>
-                    <p style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-text); line-height: 1.7;">
-                        Ein tiefes Verständnis dafür zu entwickeln, wie Rhythmen und Pattern aufgebaut sind,
-                        wie daraus Breaks, Fill-ins und Liedstrukturen entstehen,
-                        sodass dein eigenes Spiel tragfähig, flexibel und selbstbewusst wird.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Meine Konzeption -->
-        <section class="section-dark" data-rhythm="konzeption-spine">
-            <div class="container-narrow">
-                <h2 class="section-title">Meine Konzeption ist anders</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg); text-align: center;">
-                    Auf echtem Engagement, Immersion und klassischer Rhythmuslehre aufgebaut.
-                </p>
-
-                <div class="features-grid" data-rhythm="konzeption" style="grid-template-columns: 1fr;">
-
-                    <div class="feature-card">
-                        <h3><svg class="rf-ic"><use href="#rf-waves"/></svg>Immersion</h3>
-                        <p>Vielen Tätigkeiten, die wir erlernen wollen, widmen wir nur bruchstückhaft unsere Aufmerksamkeit.
-                            Ein fundamentales Verstehen braucht jedoch eine tief gehende Auseinandersetzung —
-                            mit bruchstückhaften Übungsphasen ist es nicht möglich, in die Tiefe zu gehen.
-                            Hier setzt der Rhythmus Fundament 1.0 Kurs an: Er bietet eine intensive, sechseinhalbwöchige Auseinandersetzung mit der Materie.</p>
-                        <div class="highlight-box" style="margin-top: 1rem;">
-                            <p>Jeden Tag lernst du einen Aspekt der Rhythmuslehre durch eine 10–15-minütige Videoübungsserie. (Zu deiner Zeit)</p>
-                        </div>
-                        <div class="highlight-box">
-                            <p>Bei deinen Fragen, Herausforderungen und der Integration in dein Spiel kannst du dich jederzeit per WhatsApp bei mir melden — auch beim kreativen, intuitiven Aspekt.</p>
-                        </div>
-                        <p style="margin-top: 1rem; text-align: center; color: var(--color-text-muted); font-style: italic;">
-                            Wiederholung ist die Mutter des Erfolgs.
-                        </p>
-                        <div class="rf-stats">
-                            <div class="rf-stat"><span class="rf-stat-num">45</span><span class="rf-stat-label">Tage</span></div>
-                            <span class="rf-stat-arrow">→</span>
-                            <div class="rf-stat"><span class="rf-stat-num">540</span><span class="rf-stat-label">Minuten</span></div>
-                            <span class="rf-stat-arrow">→</span>
-                            <div class="rf-stat rf-stat--accent"><span class="rf-stat-num">9 <small>Std</small></span><span class="rf-stat-label">reine Spielzeit</span></div>
-                        </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3><svg class="rf-ic"><use href="#rf-people"/></svg>Engagement</h3>
-                        <p><strong style="color: var(--color-accent);">Problematik:</strong> Nur wer jeden Tag dabei ist, hat den maximalen Nutzen aus der Übungsserie.</p>
-                        <p style="margin-top: 0.8rem;"><strong style="color: var(--color-accent);">Lösung:</strong> Du bleibst damit nicht allein. Schaltest du den digitalen Assistenten ein, schickt er dir Impulse und Inspiration, damit du dranbleibst. Hängst du fest, holst du dir in der WhatsApp-Gruppe Hilfe.</p>
-                        <div class="highlight-box" style="margin-top: 1rem;">
-                            <p>Wenn du den Kurs gern mit jemandem zusammen machst, kannst du dir in der Gruppe einen Accountability-Partner suchen.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3><svg class="rf-ic"><use href="#rf-note"/></svg>Klassische Rhythmuslehre</h3>
-                        <p>Ich führe euch Schritt für Schritt in die Grundlagen der klassischen Rhythmuslehre ein.
-                            Die tägliche Übungsserie ist so gestaltet, dass ihr jeden Tag neue theoretische Inhalte kennenlernt
-                            und diese direkt in der Praxis anwendet. So entwickelt ihr nach und nach ein tiefes Verständnis für rhythmische Zusammenhänge.</p>
-                        <p style="margin-top: 0.8rem; color: var(--color-text-muted);">
-                            Das Schöne für mich als Lehrer ist zu sehen, wie die Basisstrukturen in einfacher, logischer Weise zu immer komplexeren Strukturen führen.
-                            Mit den passenden Übungen wandern sie ins Unterbewusstsein — bis dann Rhythmus, Übergänge, Fill-ins/Breaks und Liedstrukturen ganz natürlich aus dir entstehen.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Was du zusätzlich lernst -->
-        <section class="section-light">
-            <div class="container-narrow" data-rhythm="subdivision">
-                <h2 class="section-title">Was du zusätzlich lernst</h2>
-                <div class="highlight-box">
-                    <p><strong style="color: var(--color-accent);">Rhythmen zählen und variieren:</strong> Jeden Rhythmus mit etwas Zeit und Geduld zählen, spielen und variieren — egal welches Stück du hörst.</p>
-                </div>
-                <div class="highlight-box">
-                    <p><strong style="color: var(--color-accent);">Wechsel zwischen Timings:</strong> Sicher zwischen verschiedenen Timings wechseln.</p>
-                </div>
-                <div class="highlight-box">
-                    <p><strong style="color: var(--color-accent);">Subdivision & Subdivision-Wechsel:</strong> Die gleichmäßige Aufteilung eines Grundpulses in kleinere Zeiteinheiten (z. B. Viertel → Achtel → Sechzehntel), wobei alle Unterteilungen derselben Zeitordnung folgen.</p>
-                </div>
-            </div>
-        </section>
-
         <!-- Stimmen aus dem Kurs: ein Karussell aus Videos und Nachrichten (neu gebaut 05.12.2026, ohne Runden) -->
         <section class="section-dark rf-stimmen" id="stimmen">
             <div class="container">
@@ -1442,6 +1264,181 @@
             </dialog>
         </section>
 
+        <!-- Warum 6,5 Wochen -->
+        <section class="section-light">
+            <div class="container-narrow">
+                <h2 class="section-title">Warum 6,5 Wochen — und nicht ein Wochenend-Workshop?</h2>
+                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                    Echte Veränderung passiert nicht an einem Nachmittag.
+                    Sie passiert, wenn Praxis zur Routine wird. Wenn du jeden Tag ein bisschen tiefer eintauchst. Wenn eine Gruppe dich trägt.
+                </p>
+                <p style="color: var(--color-text-muted);">
+                    6,5 Wochen sind lang genug, um neue Gewohnheiten wirklich zu verankern — und kurz genug, um mit voller Energie dranzubleiben.
+                </p>
+                <div style="max-width: 520px; margin: var(--spacing-lg) auto 0;">
+                    <svg viewBox="0 0 520 170" style="width: 100%; height: auto; display: block;" role="img" aria-label="Aus täglicher Praxis wird über 6,5 Wochen eine verankerte Gewohnheit">
+                        <defs><linearGradient id="rf-habit-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#D4A574" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#D4A574" stop-opacity="0"/>
+                        </linearGradient></defs>
+                        <line x1="16" y1="140" x2="504" y2="140" stroke="#D4A574" stroke-opacity="0.2"/>
+                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20 L 504 140 L 16 140 Z" fill="url(#rf-habit-fill)"/>
+                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20" fill="none" stroke="#D4A574" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="504" cy="20" r="4.5" fill="#D4A574"/>
+                        <text x="16" y="159" fill="#A0A0A0" font-size="12">Woche 1</text>
+                        <text x="504" y="159" text-anchor="end" fill="#A0A0A0" font-size="12">Woche 6,5</text>
+                        <text x="498" y="14" text-anchor="end" fill="#D4A574" font-size="12.5">Gewohnheit verankert</text>
+                    </svg>
+                    <p style="text-align: center; color: var(--color-text-muted); font-size: 0.85rem; font-style: italic; margin-top: 0.6rem;">Aus täglicher Praxis wird Routine — und Routine bleibt.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Für wen -->
+        <section class="section-dark">
+            <div class="container-narrow">
+                <h2 class="section-title">Für wen ist das?</h2>
+                <p style="color: var(--color-text-muted); text-align: center; margin-bottom: var(--spacing-md);">Für dich, wenn …</p>
+                <div class="rf-check-list">
+                    <div class="rf-check-item">
+                        <svg class="rf-ic"><use href="#rf-check"/></svg>
+                        <span style="color: var(--color-text);">… du spürst: <strong style="color: var(--color-text);">Da geht mehr.</strong></span>
+                    </div>
+                    <div class="rf-check-item">
+                        <svg class="rf-ic"><use href="#rf-check"/></svg>
+                        <span style="color: var(--color-text);">… du nicht länger orientierungslos Pattern nachspielen, sondern wirklich <strong style="color: var(--color-text);">verstehen</strong> willst, was du tust.</span>
+                    </div>
+                    <div class="rf-check-item">
+                        <svg class="rf-ic"><use href="#rf-check"/></svg>
+                        <span style="color: var(--color-text);">… du bereit bist, <strong style="color: var(--color-text);">15 Minuten am Tag</strong> zu investieren — für ein Fundament, das bleibt.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warum ich das mache -->
+        <section class="section-light">
+            <div class="container-narrow">
+                <h2 class="section-title">Warum ich das mache</h2>
+                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-sm); font-style: italic; text-align: center;">
+                    Rhythmus ist kein Talent — sondern Wiederholung und Verständnis.
+                </p>
+                <div class="highlight-box" style="text-align: center; margin-bottom: var(--spacing-md);">
+                    <p style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-text);">
+                        Ich möchte, dass du frei bist.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: center; margin-top: var(--spacing-md);">
+                    <img src="/images/optimized/portrait-duene.webp" alt="Nils Caspar in den Dünen" loading="lazy"
+                         style="width: 300px; max-width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(212, 165, 116, 0.3); display: block;">
+                    <div style="flex: 1 1 320px; min-width: 280px;">
+                        <p style="color: var(--color-text-muted); margin-top: 0; margin-bottom: var(--spacing-md);">
+                            Ich komme ursprünglich vom Schlagzeug. Der Einstieg in die Handpan war für mich technisch kein Hindernis.
+                            Erst beim Unterrichten wurde mir klar, wie groß die Lücke ist, die viele mit sich tragen:
+                            Es fehlt nicht an Gefühl — sondern an rhythmischer Orientierung.
+                        </p>
+                        <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                            Dieses Format ist aus meinem Einjahres-Programm, dem Handpan Path, gewachsen — entwickelt,
+                            um genau den Bedürfnissen und Wünschen der Handpan-Lernenden zu dienen.
+                            Ein 6,5-wöchiges Rhythmus-Praxis-Programm, das genau dort ansetzt, wo Online-Kurse meist scheitern:
+                            <strong style="color: var(--color-accent);">Commitment + echte Rhythmuslehre.</strong>
+                        </p>
+                        <p style="margin-bottom: 0;">
+                            <a href="/nils-caspar/" style="color: var(--color-accent); text-decoration: none;">→ Mehr über mich</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Das Ziel -->
+        <section class="section-dark">
+            <div class="container-narrow">
+                <div class="highlight-box" data-tone="ziel-frame" style="text-align: center;">
+                    <p style="color: var(--color-text-muted); margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;">Das Ziel</p>
+                    <p style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-text); line-height: 1.7;">
+                        Ein tiefes Verständnis dafür zu entwickeln, wie Rhythmen und Pattern aufgebaut sind,
+                        wie daraus Breaks, Fill-ins und Liedstrukturen entstehen,
+                        sodass dein eigenes Spiel tragfähig, flexibel und selbstbewusst wird.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meine Konzeption -->
+        <section class="section-light" data-rhythm="konzeption-spine">
+            <div class="container-narrow">
+                <h2 class="section-title">Meine Konzeption ist anders</h2>
+                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg); text-align: center;">
+                    Auf echtem Engagement, Immersion und klassischer Rhythmuslehre aufgebaut.
+                </p>
+
+                <div class="features-grid" data-rhythm="konzeption" style="grid-template-columns: 1fr;">
+
+                    <div class="feature-card">
+                        <h3><svg class="rf-ic"><use href="#rf-waves"/></svg>Immersion</h3>
+                        <p>Vielen Tätigkeiten, die wir erlernen wollen, widmen wir nur bruchstückhaft unsere Aufmerksamkeit.
+                            Ein fundamentales Verstehen braucht jedoch eine tief gehende Auseinandersetzung —
+                            mit bruchstückhaften Übungsphasen ist es nicht möglich, in die Tiefe zu gehen.
+                            Hier setzt der Rhythmus Fundament 1.0 Kurs an: Er bietet eine intensive, sechseinhalbwöchige Auseinandersetzung mit der Materie.</p>
+                        <div class="highlight-box" style="margin-top: 1rem;">
+                            <p>Jeden Tag lernst du einen Aspekt der Rhythmuslehre durch eine 10–15-minütige Videoübungsserie. (Zu deiner Zeit)</p>
+                        </div>
+                        <div class="highlight-box">
+                            <p>Bei deinen Fragen, Herausforderungen und der Integration in dein Spiel kannst du dich jederzeit per WhatsApp bei mir melden — auch beim kreativen, intuitiven Aspekt.</p>
+                        </div>
+                        <p style="margin-top: 1rem; text-align: center; color: var(--color-text-muted); font-style: italic;">
+                            Wiederholung ist die Mutter des Erfolgs.
+                        </p>
+                        <div class="rf-stats">
+                            <div class="rf-stat"><span class="rf-stat-num">45</span><span class="rf-stat-label">Tage</span></div>
+                            <span class="rf-stat-arrow">→</span>
+                            <div class="rf-stat"><span class="rf-stat-num">540</span><span class="rf-stat-label">Minuten</span></div>
+                            <span class="rf-stat-arrow">→</span>
+                            <div class="rf-stat rf-stat--accent"><span class="rf-stat-num">9 <small>Std</small></span><span class="rf-stat-label">reine Spielzeit</span></div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3><svg class="rf-ic"><use href="#rf-people"/></svg>Engagement</h3>
+                        <p><strong style="color: var(--color-accent);">Problematik:</strong> Nur wer jeden Tag dabei ist, hat den maximalen Nutzen aus der Übungsserie.</p>
+                        <p style="margin-top: 0.8rem;"><strong style="color: var(--color-accent);">Lösung:</strong> Du bleibst damit nicht allein. Schaltest du den digitalen Assistenten ein, schickt er dir Impulse und Inspiration, damit du dranbleibst. Hängst du fest, holst du dir in der WhatsApp-Gruppe Hilfe.</p>
+                        <div class="highlight-box" style="margin-top: 1rem;">
+                            <p>Wenn du den Kurs gern mit jemandem zusammen machst, kannst du dir in der Gruppe einen Accountability-Partner suchen.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3><svg class="rf-ic"><use href="#rf-note"/></svg>Klassische Rhythmuslehre</h3>
+                        <p>Ich führe euch Schritt für Schritt in die Grundlagen der klassischen Rhythmuslehre ein.
+                            Die tägliche Übungsserie ist so gestaltet, dass ihr jeden Tag neue theoretische Inhalte kennenlernt
+                            und diese direkt in der Praxis anwendet. So entwickelt ihr nach und nach ein tiefes Verständnis für rhythmische Zusammenhänge.</p>
+                        <p style="margin-top: 0.8rem; color: var(--color-text-muted);">
+                            Das Schöne für mich als Lehrer ist zu sehen, wie die Basisstrukturen in einfacher, logischer Weise zu immer komplexeren Strukturen führen.
+                            Mit den passenden Übungen wandern sie ins Unterbewusstsein — bis dann Rhythmus, Übergänge, Fill-ins/Breaks und Liedstrukturen ganz natürlich aus dir entstehen.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Was du zusätzlich lernst -->
+        <section class="section-dark">
+            <div class="container-narrow" data-rhythm="subdivision">
+                <h2 class="section-title">Was du zusätzlich lernst</h2>
+                <div class="highlight-box">
+                    <p><strong style="color: var(--color-accent);">Rhythmen zählen und variieren:</strong> Jeden Rhythmus mit etwas Zeit und Geduld zählen, spielen und variieren — egal welches Stück du hörst.</p>
+                </div>
+                <div class="highlight-box">
+                    <p><strong style="color: var(--color-accent);">Wechsel zwischen Timings:</strong> Sicher zwischen verschiedenen Timings wechseln.</p>
+                </div>
+                <div class="highlight-box">
+                    <p><strong style="color: var(--color-accent);">Subdivision & Subdivision-Wechsel:</strong> Die gleichmäßige Aufteilung eines Grundpulses in kleinere Zeiteinheiten (z. B. Viertel → Achtel → Sechzehntel), wobei alle Unterteilungen derselben Zeitordnung folgen.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Dein Bonus -->
         <section class="section-light">
             <div class="container-narrow">
@@ -1529,21 +1526,56 @@
                             <span style="position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(212,165,116,0.55); box-shadow: 0 0 16px rgba(212,165,116,0.22);"></span>
                             <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;">
                                 <svg class="rf-ic" style="width: 1.85rem; height: 1.85rem; color: var(--color-accent);"><use href="#rf-shield"/></svg>
-                                <span style="font-size: 0.72rem; letter-spacing: 0.08em; color: var(--color-accent); font-weight: 700;">100&nbsp;%</span>
+                                <span style="font-size: 0.75rem; letter-spacing: 0.08em; color: var(--color-accent); font-weight: 700;">100&nbsp;%</span>
                             </span>
                         </div>
                         <div class="rf-guarantee-text" style="flex: 1 1 260px; min-width: 240px; text-align: left;">
-                            <p style="margin: 0 0 0.2rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);">Mein Versprechen</p>
+                            <p style="margin: 0 0 0.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);">Mein Versprechen</p>
                             <p style="margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: 1.2rem; color: var(--color-accent);">Das Risiko trage ich – nicht du.</p>
                             <p style="margin: 0; color: var(--color-text); font-size: 0.92rem; line-height: 1.55;">Ich treibe es bewusst auf die Spitze: Geh die 6,5&nbsp;Wochen mit mir, mach die Übungen, sei dabei. Hat dir dieser Kurs am Ende <strong style="color: var(--color-text);">kein tragfähiges rhythmisches Fundament</strong> gegeben – hat sich dein Spiel und deine Wahrnehmung beim Spielen <strong style="color: var(--color-text);">nicht spürbar gewandelt</strong> – bekommst du <strong style="color: var(--color-text);">100&nbsp;% deines Geldes zurück.</strong> Ohne Diskussion, ohne Kleingedrucktes.</p>
                         </div>
                     </div>
                     <!-- Dein Teil der Abmachung -->
                     <div style="margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid rgba(212,165,116,0.18);">
-                        <p style="margin: 0 0 0.35rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);">Dein Teil der Abmachung</p>
+                        <p style="margin: 0 0 0.35rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);">Dein Teil der Abmachung</p>
                         <p style="margin: 0; color: var(--color-text); font-size: 0.92rem; line-height: 1.55;">Damit dieses Versprechen tragen kann, braucht es dich – ganz. Du bringst dich voll ein: Du arbeitest jedes Video durch und nimmst meine persönliche Begleitung an – meine Empfehlungen, mein Feedback, die Korrekturen, die ich dir gebe. Ich gehe mit dir den ganzen Weg; gehen musst du ihn selbst. Wenn du dazu bereit bist, stehe ich mit meinem ganzen Versprechen hinter dir.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Häufige Fragen -->
+        <section class="section-light">
+            <div class="container-narrow">
+                <h2 class="section-title">Häufige Fragen</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+                            Schaffe ich das zeitlich?
+                        </button>
+                        <div class="faq-answer">
+                            <p>10–15 Minuten täglich — das ist die empfohlene Praxis-Zeit.
+                                Und wenn dein Tag komplett voll ist: Es gibt Mini-5-Minuten-Übungen. 5 Minuten findet jeder.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+                            Was wenn ich unterwegs bin und keine Handpan dabei habe?
+                        </button>
+                        <div class="faq-answer">
+                            <p>Kein Problem. Ich zeige dir, wie du die Übungen auf alle möglichen Gegenstände übertragen kannst.
+                                Dein Training geht weiter — egal wo du bist, auch komplett ohne Handpan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weitere Wege: schlichte Linkzeile am Ende -->
+        <section class="section-dark rf-wege" aria-label="Weitere Wege">
+            <div class="container-narrow text-center">
+                <p class="rf-wege__titel">Weitere Wege</p>
+                <p class="rf-wege__links"><a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a><span aria-hidden="true">·</span><a href="/mitgliedschaft/">Der Jahresweg</a><span aria-hidden="true">·</span><a href="/mentoring/">Mentoring</a></p>
             </div>
         </section>
 
@@ -1645,7 +1677,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
     <script>
     // Stimmen-Karussell: Wischen, Pfeile, Punkte, Pfeiltasten. Videos außer Sicht halten an.
