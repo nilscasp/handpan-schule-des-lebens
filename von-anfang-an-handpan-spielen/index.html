@@ -57,7 +57,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/og-logo.png">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
 
     <!-- Structured Data: Course + FAQPage -->
@@ -493,6 +493,56 @@
 
     /* === GRAVUR (17.10.2026): ruhige Fassung wie die Startseite — keine gezeichnete Linie im Kopf === */
     #page-von-anfang-an.gravur .vaa-hero-art { display: none; }
+
+    /* === Kopf (06.12.2026): Knopf, Preis und Termin im ersten Bildschirm ===
+       Handy/Tablet: eine Spalte, Knopf und Terminzeile direkt unter dem Video.
+       Desktop ab 1024 px: Text links, Video rechts daneben. */
+    #main-content #page-von-anfang-an .page-hero { padding-top: 112px; }
+    #page-von-anfang-an .vaa-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        grid-template-areas: "back" "h1" "video" "cta" "termin" "sub" "text";
+    }
+    /* Tippfläche des Zurück-Links mind. 44 px, ohne dass sich etwas verschiebt */
+    #page-von-anfang-an .vaa-hero > .detail-back { grid-area: back; padding: 0.85rem 0; margin: -0.85rem 0 calc(var(--spacing-md) - 0.85rem); }
+    #page-von-anfang-an .vaa-hero > h1 { grid-area: h1; }
+    #page-von-anfang-an .vaa-hero > .hero-video { grid-area: video; justify-self: stretch; width: auto; margin-bottom: 0; }
+    #page-von-anfang-an .vaa-hero > .vaa-hero-cta { grid-area: cta; margin-top: var(--spacing-md); }
+    #page-von-anfang-an .vaa-hero > .vaa-hero-termin { grid-area: termin; margin: 0.8rem 0 0; color: var(--color-text-muted); font-size: 0.9rem; }
+    #page-von-anfang-an .vaa-hero > .hero-subtitle { grid-area: sub; margin: var(--spacing-md) 0 0; font-size: min(clamp(1.2rem, 2.5vw, 1.8rem), 4.6vw); }
+    #page-von-anfang-an .vaa-hero > .vaa-hero-satz { grid-area: text; margin: var(--spacing-sm) auto 0; max-width: 600px; color: var(--color-text-muted); font-size: 1.1rem; }
+    #page-von-anfang-an .vaa-hero::after { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+        #main-content #page-von-anfang-an .page-hero { padding-top: 96px; }
+    }
+    @media (min-width: 1024px) {
+        #main-content #page-von-anfang-an .page-hero { padding-top: 118px; }
+        #page-von-anfang-an .vaa-hero {
+            max-width: 1180px;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            grid-template-rows: 1fr auto auto auto auto auto auto 1fr;
+            grid-template-areas:
+                ".      video"
+                "back   video"
+                "h1     video"
+                "sub    video"
+                "text   video"
+                "cta    video"
+                "termin video"
+                ".      video";
+            column-gap: clamp(2rem, 4vw, 4rem);
+            justify-items: start;
+            text-align: left;
+        }
+        #page-von-anfang-an .vaa-hero > h1 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: 1.08; }
+        #page-von-anfang-an .vaa-hero > .hero-video { align-self: center; max-width: none; }
+        #page-von-anfang-an .vaa-hero > .hero-subtitle { margin-top: 0.4rem; font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
+        #page-von-anfang-an .vaa-hero > .vaa-hero-satz { margin: 0.9rem 0 0; }
+        #page-von-anfang-an .vaa-hero > .vaa-hero-cta { margin-top: 1.4rem; }
+        /* Zweispaltiger, linksbündiger Kopf: mittige Goldlinie unter dem Kopf entfällt hier */
+        #main-content #page-von-anfang-an .page-hero .vaa-hero::after { display: none; }
+    }
     </style>
     <noscript><style>.scroll-reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
@@ -594,7 +644,7 @@
                     </g>
                 </svg>
             </div>
-            <div class="hero-content container-narrow">
+            <div class="hero-content container-narrow vaa-hero">
                 <a href="/programm/" class="detail-back">← Zurück zu den Angeboten</a>
                 <h1>Von Anfang an spielen</h1>
                 <div class="hero-video" data-hero-video data-name="Von Anfang an spielen">
@@ -606,14 +656,14 @@
                         <span class="hero-video-label">Nils erklärt das Programm · 2 Min</span>
                     </button>
                 </div>
-                <p class="hero-subtitle" style="font-size: min(clamp(1.2rem, 2.5vw, 1.8rem), 4.6vw);"><span style="white-space: nowrap;">Frei und losgelöst spielen lernen —</span><br><span style="white-space: nowrap;">von der ersten Berührung an.</span></p>
-                <p style="color: var(--color-text-muted); font-size: 1.1rem; margin-top: var(--spacing-md); max-width: 600px; margin-left: auto; margin-right: auto;">
+                <p class="hero-subtitle"><span style="white-space: nowrap;">Frei und losgelöst spielen lernen —</span><br><span style="white-space: nowrap;">von der ersten Berührung an.</span></p>
+                <p class="vaa-hero-satz">
                     <span class="vaa-satz">Du glaubst, du bist einfach nicht musikalisch?</span><br>
                     <span class="vaa-satz">Die Musik ist längst in dir.</span> <span class="vaa-satz">Wir wecken sie.</span>
                 </p>
-                <a class="cta cta-primary" href="https://buy.stripe.com/aFaaEW81I1Vf5XXbDh1ZS0a" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:505.00,currency:'EUR',content_name:'Von Anfang an spielen'});}" style="margin-top: var(--spacing-md); display: inline-block;">Platz sichern</a>
-                <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 0.8rem;">
-                    <span class="vaa-nw">Start Samstag, 30.&nbsp;Januar 2027, 10:00&nbsp;Uhr</span> · <span class="vaa-nw">Anmeldung bis Donnerstag, 28.&nbsp;Januar</span> · <span class="vaa-nw">höchstens 13&nbsp;Plätze</span>
+                <a class="cta cta-primary vaa-hero-cta" href="https://buy.stripe.com/aFaaEW81I1Vf5XXbDh1ZS0a" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:505.00,currency:'EUR',content_name:'Von Anfang an spielen'});}" style="display: inline-block;">Platz sichern</a>
+                <p class="vaa-hero-termin">
+                    <span class="vaa-nw">505&nbsp;€</span> · <span class="vaa-nw">Start Samstag, 30.&nbsp;Januar 2027, 10:00&nbsp;Uhr</span> · <span class="vaa-nw">Anmeldung bis Donnerstag, 28.&nbsp;Januar</span> · <span class="vaa-nw">höchstens 13&nbsp;Plätze</span>
                 </p>
             </div>
         </section>
@@ -1037,7 +1087,7 @@
                 <div class="footer-col">
                     <p class="footer-brand-name">Handpan Schule des Lebens</p>
                     <p class="footer-tagline">Handpan lernen mit Tiefe<br>und Bewusstsein</p>
-                    <p class="footer-brand-credit">Nils Caspar<br>Musiker &amp; Künstler</p>
+                    <p class="footer-brand-credit">Nils Caspar<br>BA Expressive Arts &amp; Musiker</p>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/nilscasparpoesie" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -1097,7 +1147,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Floating-CTA erst zeigen, wenn der Hero (mit eigenem CTA) aus dem Bild ist -->
     <script>
