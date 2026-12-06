@@ -56,7 +56,7 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
@@ -178,7 +178,8 @@
         .ms-jk-traeger-titel { text-align: center; font-family: var(--font-serif); font-weight: 300; font-size: 1.5rem; color: var(--color-text); margin: 0 0 var(--spacing-md); }
         /* Für wen */
         .ms-fuer-wen { text-align: center; color: var(--color-text); line-height: 1.7; max-width: 600px; margin: 0 auto var(--spacing-md); font-size: 1.1rem; }
-        .ms-nicht { color: var(--color-text-muted); line-height: 1.7; max-width: 600px; margin: 0 auto; }
+        .ms-nicht { color: var(--color-text-muted); line-height: 1.7; max-width: 600px; margin: 0 auto; text-align: center; }
+@media (max-width: 768px) { .ms-stimme p, .ms-thema p { font-size: 1rem; } }
         .ms-nicht strong { color: var(--color-accent); font-weight: 400; }
         .ms-wahl-hinweis { text-align: center; color: var(--color-text-muted); margin-top: var(--spacing-md); }
         /* Wer dich begleitet */
@@ -219,6 +220,14 @@
             .ms-von-kurz li { font-size: 1.15rem; }
             .ms-zu-satz { font-size: 1.6rem; }
             .ms-betrag { font-size: 2.5rem; }
+        }
+        /* H1: „Stufe 1 ·“ bleibt zusammen, der Name bricht als Ganzes in die nächste Zeile */
+        .ms-h1-stufe { white-space: nowrap; }
+        /* Etiketten nicht unter 12 px */
+        .ms-kicker, .ms-label, .ms-fakten, .ms-tab, .ms-thema-nr, .ms-thema-unter, .ms-stimme footer span, .ms-fazit-schluss footer span { font-size: 0.75rem; }
+        @media (max-width: 768px) {
+            .ms-mehr a, a.ms-mehr-link { display: inline-flex; align-items: center; min-height: 44px; }
+            .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
         }
     </style>
 </head>
@@ -333,11 +342,20 @@
         <section class="page-hero">
             <div class="hero-content container-narrow">
                 <p class="ms-kicker">Der Jahresweg · das Fundament · Start am 7. Januar 2027</p>
-                <h1>Stufe 1 · <em class="ms-gold">Persönlichkeit</em></h1>
+                <h1><span class="ms-h1-stufe">Stufe 1 ·</span> <em class="ms-gold">Persönlichkeit</em></h1>
                 <p class="ms-slogan">Klingen, wie du bist.</p>
                 <p class="hero-subtitle">Regelmäßigkeit, Ausrichtung und Freude am Spielen. Für alle, die wahllos üben und eine Struktur suchen.</p>
                 <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>725&nbsp;€</span></p>
                 <a class="cta cta--primary" href="https://buy.stripe.com/dRm4gy1DkbvP865azd1ZS0c" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:725.00,currency:'EUR',content_name:'Stufe 1 Persönlichkeit'});}">Stufe 1 buchen</a>
+            </div>
+        </section>
+        <!-- 1b · Für wen (direkt nach dem Hero, damit du sofort weißt, ob die Stufe zu dir passt) -->
+        <section class="section-dark">
+            <div class="container-narrow">
+                <h2 class="section-title">Für wen</h2>
+                <p class="ms-fuer-wen">Stufe 1 ist für dich, wenn du dich an die Handpan setzt und nicht recht weißt, was du üben sollst, und eine eigene Praxis daraus noch nicht entstanden ist.</p>
+                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> ist Stufe 1, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Wenn du ganz am Anfang stehst, ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg. Und wenn du schon vieles verinnerlicht hast und spürst, dass dein eigener Ausdruck fehlt, schau dir <a href="/mitgliedschaft/seele/">Stufe 2</a> an.</p>
+                <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
             </div>
         </section>
         <!-- 2 · Kennst du das? VON in Nils' Worten, dann Stimmen -->
@@ -593,15 +611,6 @@
             })();
             </script>
         </section>
-        <!-- 6 · Für wen -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Für wen</h2>
-                <p class="ms-fuer-wen">Stufe 1 ist für dich, wenn du dich an die Handpan setzt und nicht recht weißt, was du üben sollst, und eine eigene Praxis daraus noch nicht entstanden ist.</p>
-                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> ist Stufe 1, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Wenn du ganz am Anfang stehst, ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg. Und wenn du schon vieles verinnerlicht hast und spürst, dass dein eigener Ausdruck fehlt, schau dir <a href="/mitgliedschaft/seele/">Stufe 2</a> an.</p>
-                <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
-            </div>
-        </section>
         <!-- 7 · Wer dich begleitet -->
         <section class="section-dark">
             <div class="container-narrow">
@@ -761,7 +770,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>

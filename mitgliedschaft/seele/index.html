@@ -56,7 +56,7 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
@@ -193,7 +193,8 @@
         .ms-jk-traeger-titel { text-align: center; font-family: var(--font-serif); font-weight: 300; font-size: 1.5rem; color: var(--color-text); margin: 0 0 var(--spacing-md); }
         /* Für wen */
         .ms-fuer-wen { text-align: center; color: var(--color-text); line-height: 1.7; max-width: 600px; margin: 0 auto var(--spacing-md); font-size: 1.1rem; }
-        .ms-nicht { color: var(--color-text-muted); line-height: 1.7; max-width: 600px; margin: 0 auto; }
+        .ms-nicht { color: var(--color-text-muted); line-height: 1.7; max-width: 600px; margin: 0 auto; text-align: center; }
+@media (max-width: 768px) { .ms-stimme p, .ms-thema p { font-size: 1rem; } }
         .ms-nicht strong { color: var(--color-accent); font-weight: 400; }
         .ms-wahl-hinweis { text-align: center; color: var(--color-text-muted); margin-top: var(--spacing-md); }
         /* Wer dich begleitet */
@@ -234,6 +235,17 @@
             .ms-von-kurz li { font-size: 1.15rem; }
             .ms-zu-satz { font-size: 1.6rem; }
             .ms-betrag { font-size: 2.5rem; }
+        }
+        /* H1: „Stufe 2 ·“ bleibt zusammen */
+        .ms-h1-stufe { white-space: nowrap; }
+        /* „Stufe 1 enthalten“ im Hero in Gold; der Satz dazu steht jetzt vor den Themen */
+        .ms-kopf .ms-fakten .ms-fakten-enthalten { color: var(--color-accent); }
+        .ms-enthalten { color: var(--color-text); font-size: 1.1rem; margin: -0.4rem auto var(--spacing-lg); }
+        /* Etiketten nicht unter 12 px */
+        .ms-kicker, .ms-label, .ms-fakten, .ms-tab, .ms-thema-nr, .ms-thema-unter, .ms-stimme footer span, .ms-fazit-schluss footer span { font-size: 0.75rem; }
+        @media (max-width: 768px) {
+            .ms-mehr a, a.ms-mehr-link { display: inline-flex; align-items: center; min-height: 44px; }
+            .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
         }
     </style>
 </head>
@@ -362,11 +374,20 @@
             <div class="bg-overlay"></div>
             <div class="page-hero-photo__content container-narrow">
                 <p class="ms-kicker">Der Jahresweg · die Entfaltung · Start am 7. Januar 2027</p>
-                <h1>Stufe 2 · <em class="ms-gold">Seele</em></h1>
+                <h1><span class="ms-h1-stufe">Stufe 2 ·</span> <em class="ms-gold">Seele</em></h1>
                 <p class="ms-slogan">In meinem Klang zuhause.</p>
                 <p class="hero-subtitle">Für alle, die spüren, dass eine Kraft in ihrem Herzen wohnt, für die es sich lohnt, einen Ausdruck zu finden.</p>
-                <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>1.525&nbsp;€</span></p>
+                <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span class="ms-fakten-enthalten">Stufe 1 enthalten</span> · <span>1.525&nbsp;€</span></p>
                 <a class="cta cta--primary" href="https://buy.stripe.com/4gMdR80zgbvP4TTcHl1ZS0d" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:1525.00,currency:'EUR',content_name:'Stufe 2 Seele'});}">Stufe 2 buchen</a>
+            </div>
+        </section>
+        <!-- 1b · Für wen (direkt nach dem Hero, wie auf Stufe 1) -->
+        <section class="section-dark">
+            <div class="container-narrow">
+                <h2 class="section-title">Für wen</h2>
+                <p class="ms-fuer-wen">Stufe 2 ist für dich, wenn du schon vieles verinnerlicht hast, Patterns, Rhythmen, vielleicht spielst du schon meditativ, und spürst, dass dein eigener Ausdruck noch fehlt.</p>
+                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> ist Stufe 2, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Und wenn eine feste Praxis noch fehlt, beginne mit <a href="/mitgliedschaft/persoenlichkeit/">Stufe 1</a>: Stufe 2 baut auf diesem Fundament auf.</p>
+                <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
             </div>
         </section>
         <!-- 2 · Erkennst du dich? VON in Nils' Worten (26.11.), danach die Themen, dann die Stimmen -->
@@ -391,6 +412,7 @@
         <section class="section-dark ms-themen-section">
             <div class="container">
                 <h2 class="section-title">Deine drei Themen</h2>
+                <p class="ms-enthalten">Stufe 2 beinhaltet Stufe 1: Regelmäßigkeit, Ausrichtung und Freude am Spielen sind mit dabei.</p>
                 <div class="ms-themen-grid">
                     <article class="ms-thema">
                         <p class="ms-thema-nr">Thema 4</p>
@@ -429,7 +451,6 @@
                         </ul>
                     </article>
                 </div>
-                <p class="ms-enthalten">Stufe 2 beinhaltet Stufe 1: Regelmäßigkeit, Ausrichtung und Freude am Spielen sind mit dabei.</p>
             </div>
         </section>
         <!-- 3b · Stimmen (nach den Themen, Nils 26.11.) -->
@@ -630,15 +651,6 @@
             })();
             </script>
         </section>
-        <!-- 6 · Für wen -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Für wen</h2>
-                <p class="ms-fuer-wen">Stufe 2 ist für dich, wenn du schon vieles verinnerlicht hast, Patterns, Rhythmen, vielleicht spielst du schon meditativ, und spürst, dass dein eigener Ausdruck noch fehlt.</p>
-                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> ist Stufe 2, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Und wenn eine feste Praxis noch fehlt, beginne mit <a href="/mitgliedschaft/persoenlichkeit/">Stufe 1</a>: Stufe 2 baut auf diesem Fundament auf.</p>
-                <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
-            </div>
-        </section>
         <!-- 7 · Wer dich begleitet -->
         <section class="section-dark">
             <div class="container-narrow">
@@ -798,7 +810,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
