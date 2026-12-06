@@ -24,7 +24,7 @@
     <title>Angebote · Handpan-Wege vom ersten Klang bis zur Meisterschaft</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Einsteigen, vertiefen, meistern: Workshops, Kurse, Mentoring und Retreats. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
+    <meta name="description" content="Einsteigen, vertiefen, meistern: Kurse, der Jahresweg und Mentoring. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
     <meta name="author" content="Nils Caspar">
     <meta name="robots" content="index, follow">
     <meta name="geo.region" content="DE-BY">
@@ -34,7 +34,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Angebote · Handpan-Wege vom ersten Klang bis zur Meisterschaft">
-    <meta property="og:description" content="Einsteigen, vertiefen, meistern: Workshops, Kurse, Mentoring und Retreats. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
+    <meta property="og:description" content="Einsteigen, vertiefen, meistern: Kurse, der Jahresweg und Mentoring. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://handpan.schule/programm/">
     <meta property="og:image" content="https://handpan.schule/og-logo.png">
@@ -47,7 +47,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Angebote · Handpan-Wege vom ersten Klang bis zur Meisterschaft">
-    <meta name="twitter:description" content="Einsteigen, vertiefen, meistern: Workshops, Kurse, Mentoring und Retreats. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
+    <meta name="twitter:description" content="Einsteigen, vertiefen, meistern: Kurse, der Jahresweg und Mentoring. Finde den Handpan-Weg, der zu deiner Lebenssituation passt — in München oder online.">
     <meta name="twitter:image" content="https://handpan.schule/og-logo.png">
     <meta name="theme-color" content="#0A0E14">
     <link rel="apple-touch-icon" href="/og-logo.png">
@@ -59,7 +59,7 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-19-newsletter">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-06-ueberarbeitung">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
 
     <!-- Structured Data: FAQPage zur Programm-Wahl -->
@@ -78,10 +78,10 @@
         },
         {
           "@type": "Question",
-          "name": "Was ist der Unterschied zwischen Kurs, Mentoring und Retreat?",
+          "name": "Was ist der Unterschied zwischen Kurs und Mentoring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kurse geben dir Struktur und eine Community über mehrere Wochen. Mentoring ist flexibel und 1:1 — auf deine Fragen. Retreats sind intensive Tiefen-Immersionen über 3–4 Tage in natürlicher Umgebung."
+            "text": "Kurse geben dir Struktur und eine Community über mehrere Wochen. Mentoring ist flexibel und 1:1 — auf deine Fragen."
           }
         },
         {
@@ -89,7 +89,7 @@
           "name": "Kann ich online lernen oder muss ich nach München kommen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Beides ist möglich. Die Kurse und das Mentoring laufen live online oder in München-Neuhausen. Retreats und Workshops finden an wechselnden Orten statt."
+            "text": "Beides ist möglich. Die Kurse und das Mentoring laufen live online oder in München-Neuhausen."
           }
         },
         {
@@ -97,7 +97,7 @@
           "name": "Was kosten die Programme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rhythmus Fundament 1.0 (279 €), Mentoring 150 € pro Session. Preise für Retreats findest du auf der jeweiligen Seite."
+            "text": "Rhythmus Fundament 1.0 (279 €), Mentoring 150 € pro Session."
           }
         }
       ]
@@ -114,20 +114,21 @@
             font-style: italic;
             font-size: clamp(1.15rem, 2.4vw, 1.45rem);
             color: var(--color-text);
-            max-width: 560px;
-            margin: 0 auto var(--spacing-md);
+            max-width: 660px;
+            margin: 0 auto 0.8rem;
             line-height: 1.5;
         }
-        .orb { margin: 0 auto var(--spacing-md); max-width: 640px; }
+        /* Hero gestrafft (06.12.2026): Titel, Satz und ganzes Rad im ersten Bildschirm */
+        #page-programm .page-hero { padding-top: 100px; padding-bottom: var(--spacing-md); }
+        #page-programm .page-hero h1 { margin-bottom: 0.6rem; }
+        .orb { margin: 0 auto; max-width: clamp(520px, calc(100svh - 370px), 640px); }
         .orb-caption {
             font-family: var(--font-nav);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--color-accent-dark);
             margin: 0;
-            opacity: 0;
-            animation: orbFade 1.2s ease 0.2s forwards;
         }
         .orb-stage {
             position: relative;
@@ -184,7 +185,7 @@
         .orb-center:hover, .orb-center:focus-visible { transform: translate(-50%, -50%) scale(1.05); }
         .orb-center:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 6px; }
         .orb-center-kicker {
-            font-family: var(--font-nav); font-size: clamp(0.55rem, 1.6vw, 0.68rem);
+            font-family: var(--font-nav); font-size: 0.75rem;
             letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent-dark);
         }
         .orb-center-title {
@@ -192,7 +193,7 @@
             line-height: 1.15; margin: 0.15em 0;
         }
         .orb-center-meta {
-            font-family: var(--font-nav); font-size: clamp(0.6rem, 1.7vw, 0.78rem);
+            font-family: var(--font-nav); font-size: clamp(0.75rem, 1.7vw, 0.82rem);
             color: var(--color-accent); letter-spacing: 0.03em;
         }
 
@@ -200,9 +201,6 @@
             position: absolute; left: var(--x); top: var(--y);
             width: 0; height: 0;
             text-decoration: none; color: var(--color-text);
-            opacity: 0;
-            animation: orbFade 0.9s ease forwards;
-            animation-delay: calc(0.9s + var(--i) * 0.45s);
         }
         /* Tonfeld: ovale Mulde mit Dimple, radial zum Ding ausgerichtet */
         .orb-dot {
@@ -242,7 +240,7 @@
             transition: color 0.3s ease;
         }
         .orb-meta {
-            font-family: var(--font-nav); font-size: clamp(0.62rem, 1.6vw, 0.76rem);
+            font-family: var(--font-nav); font-size: clamp(0.75rem, 1.6vw, 0.8rem);
             color: var(--color-text-muted); letter-spacing: 0.02em; margin-top: 0.2em;
         }
         .orb-node:hover .orb-dot, .orb-node:focus-visible .orb-dot,
@@ -254,14 +252,13 @@
         .orb-solo-item:hover .orb-title, .orb-solo-item:focus-visible .orb-title { color: var(--color-accent); }
         .orb-node:focus-visible, .orb-solo-item:focus-visible { outline: none; }
 
-        .orb-bowl { display: block; width: 70%; height: 28px; margin: 0.4rem auto 0; overflow: visible; opacity: 0; animation: orbFade 1.2s ease 2.4s forwards; }
+        .orb-bowl { display: block; width: 70%; height: 28px; margin: 0.4rem auto 0; overflow: visible; }
         .orb-bowl path { fill: none; stroke: #D4A574; stroke-width: 1; stroke-opacity: 0.28; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
-        .orb-caption--solo { margin-top: 0.6rem; animation-delay: 2.6s; }
+        .orb-caption--solo { margin-top: 0.4rem; }
         .orb-solo {
             display: flex; align-items: flex-start; justify-content: center;
             gap: clamp(1rem, 4vw, 2rem);
-            margin-top: 1.4rem;
-            opacity: 0; animation: orbFade 1s ease 2.8s forwards;
+            margin-top: 1rem;
         }
         .orb-solo-item {
             position: relative; display: flex; flex-direction: column; align-items: center;
@@ -272,14 +269,12 @@
         .orb-dot--solo { --fw: 24px; --fh: 24px; animation-name: none; }
         .orb-dot--solo::after { animation-name: none; }
         .orb-solo-item .orb-label { position: static; transform: none; max-width: none; }
-        .orb-caption--teach { margin-top: 2.2rem; animation-delay: 3s; }
-        .orb-solo--teach { animation-delay: 3.2s; }
         .orb-solo-line {
             flex: 0 0 clamp(2rem, 10vw, 5rem); height: 1px; margin-top: 5px;
             background: linear-gradient(90deg, transparent, rgba(212,165,116,0.4), transparent);
         }
 
-        /* Übergang zur Arbeitsweise: Wurzel-Linie wächst beim Hereinscrollen */
+        /* Übergang zur Arbeitsweise: Wurzel-Linie (immer sichtbar, seit 06.12.2026 ohne Einblend-Versteck) */
         .orb-bridge { max-width: 560px; margin: var(--spacing-md) auto 0; text-align: center; }
         .orb-bridge-line {
             display: block; width: 1px; height: clamp(70px, 12vw, 120px); margin: 0 auto 1.2rem;
@@ -306,16 +301,31 @@
             border: 1px solid rgba(240,200,150,0.8);
             animation: orbRing 2.6s ease-out infinite;
         }
-        /* nur mit JS: erst verborgen, dann beim Sichtbarwerden entfalten */
-        .orb-bridge.is-armed .orb-bridge-line { transform: scaleY(0); transition: transform 1.4s cubic-bezier(.6,.1,.3,1); }
-        .orb-bridge.is-armed > *:not(.orb-bridge-line) { opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1s ease; }
-        .orb-bridge.is-armed.is-in .orb-bridge-line { transform: scaleY(1); }
-        .orb-bridge.is-armed.is-in > *:not(.orb-bridge-line) { opacity: 1; transform: none; }
-        .orb-bridge.is-armed.is-in .orb-bridge-kicker { transition-delay: 1.0s; }
-        .orb-bridge.is-armed.is-in .orb-bridge-title { transition-delay: 1.25s; }
-        .orb-bridge.is-armed.is-in .orb-bridge-text { transition-delay: 1.5s; }
-        .orb-bridge.is-armed.is-in .orb-bridge-cta { transition-delay: 1.8s; }
         @keyframes orbSink { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+
+        /* ===== Wegweiser nach Stand (06.12.2026) — gehört zur <section id="wegweiser">, zusammen herausnehmbar ===== */
+        #wegweiser { padding: var(--spacing-lg) 0; }
+        #wegweiser .section-title { margin-bottom: var(--spacing-md); }
+        .ww-list { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; border-bottom: 1px solid rgba(212,165,116,0.28); }
+        .ww-list li { border-top: 1px solid rgba(212,165,116,0.28); }
+        .ww-row {
+            display: grid; grid-template-columns: 1.1fr 1fr 1.3fr; gap: 1.6rem; align-items: baseline;
+            padding: 1.1rem 0.2rem; min-height: 56px; text-decoration: none; color: var(--color-text);
+        }
+        .ww-stand { font-family: var(--font-sans); color: var(--color-text-muted); font-size: 1rem; line-height: 1.45; }
+        .ww-angebot { font-family: var(--font-serif); font-weight: 300; font-size: 1.35rem; line-height: 1.25; transition: color 0.3s ease; }
+        .ww-fakten { font-family: var(--font-nav); font-size: 0.85rem; letter-spacing: 0.02em; color: var(--color-accent-dark); line-height: 1.5; text-align: right; }
+        .ww-row:hover .ww-angebot, .ww-row:focus-visible .ww-angebot { color: var(--color-accent); }
+        .ww-row:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 2px; }
+        .ww-unsicher { max-width: 640px; margin: var(--spacing-md) auto 0; text-align: center; color: var(--color-text-muted); }
+        .ww-unsicher a { color: var(--color-accent); text-decoration: none; border-bottom: 1px solid rgba(212,165,116,0.35); display: inline-block; padding: 0.6rem 0; line-height: 1.2; }
+        .ww-unsicher a:hover { border-bottom-color: var(--color-accent); }
+        @media (max-width: 760px) {
+            .ww-row { grid-template-columns: 1fr; gap: 0.25rem; padding: 1rem 0.1rem; }
+            .ww-fakten { text-align: left; font-size: 0.8rem; }
+        }
+        /* ===== Ende Wegweiser ===== */
 
         /* === Unterer Teil: „Wie ich arbeite“ im Stil des Angebots-Kreises === */
         .wk-section { position: relative; }
@@ -338,7 +348,7 @@
             margin: var(--spacing-lg) auto 0; max-width: 640px; text-align: left;
         }
         .wk-compare-line { width: 1px; align-self: stretch; background: linear-gradient(180deg, transparent, rgba(212,165,116,0.5), transparent); }
-        .wk-compare-head { font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 1rem; }
+        .wk-compare-head { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 1rem; }
         .wk-compare-col--off .wk-compare-head { color: var(--color-text-muted); }
         .wk-compare-col--on .wk-compare-head { color: var(--color-accent); }
         .wk-compare ul { list-style: none; margin: 0; padding: 0; }
@@ -368,7 +378,7 @@
             font-family: var(--font-nav); font-size: 0.8rem; color: var(--color-accent); position: relative; z-index: 1;
         }
         .wk-key-title { font-size: clamp(1.25rem, 2.6vw, 1.55rem); margin: 0 0 0.4rem; }
-        .wk-key-title span { display: block; font-family: var(--font-nav); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-dark); margin-top: 0.35rem; }
+        .wk-key-title span { display: block; font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-dark); margin-top: 0.35rem; }
         .wk-key-quote { font-family: var(--font-serif); font-style: italic; color: var(--color-accent); margin: 0.6rem 0; line-height: 1.5; }
         .wk-key-body > p:last-child { color: var(--color-text-muted); margin: 0; }
 
@@ -378,7 +388,7 @@
         .wk-stat-num { font-family: var(--font-serif); font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; color: var(--color-accent); text-shadow: 0 0 30px rgba(212,165,116,0.35); }
         .wk-stat-item--off .wk-stat-num { color: var(--color-text-muted); text-shadow: none; opacity: 0.7; }
         .wk-stat-label { font-size: 0.95rem; color: var(--color-text-muted); margin-top: 0.6rem; line-height: 1.45; max-width: 220px; }
-        .wk-stat-source { font-size: 0.72rem; color: var(--color-text-muted); opacity: 0.6; line-height: 1.4; margin: 1.4rem auto 0; max-width: 480px; }
+        .wk-stat-source { font-size: 0.75rem; color: var(--color-text-muted); opacity: 0.6; line-height: 1.4; margin: 1.4rem auto 0; max-width: 480px; }
 
         /* Kennenlernen: kleiner Ding mit Klangwellen als Echo des Kreises oben */
         .wk-ding { position: relative; width: 64px; height: 64px; margin: var(--spacing-lg) auto 2.6rem; }
@@ -439,19 +449,20 @@
         @keyframes orbTwinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
 
         @media (max-width: 600px) {
-            .orb-label { max-width: 30vw; }
-            .orb-stage { margin-top: 3.4rem; }
-            .orb-center-meta { white-space: nowrap; font-size: 0.56rem; }
+            .orb-label { max-width: 36vw; }
+            #page-programm .page-hero { padding-top: 104px; }
+            .orb-stage { margin-top: 3rem; }
+            .orb-center-meta { font-size: 0.75rem; line-height: 1.25; }
+            .orb-center-kicker { letter-spacing: 0.1em; }
             .orb-node { --fw: 20px; --fh: 28px; }
             .orb-node--h { --fw: 28px; --fh: 20px; }
             .orb-node--below .orb-label { top: 18px; }
             .orb-node--above .orb-label { bottom: 18px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .orb *, .orb-caption, .orb-solo, .orb-node { animation: none !important; opacity: 1 !important; }
+            .orb * { animation: none !important; }
             .orb-ring { stroke-dashoffset: 0; }
             .orb-pulse, .orb-wave { display: none; }
-            .orb-bridge.is-armed .orb-bridge-line, .orb-bridge.is-armed > * { transform: none !important; opacity: 1 !important; transition: none !important; }
         }
     </style>
 </head>
@@ -614,20 +625,20 @@
                         <a href="/klangprofil/?utm_source=website&amp;utm_content=programm" class="orb-center">
                             <span class="orb-center-kicker">Beginnen</span>
                             <span class="orb-center-title">Klangprofil</span>
-                            <span class="orb-center-meta">kostenlos · 5 Minuten</span>
+                            <span class="orb-center-meta">kostenlos · 5&nbsp;Minuten</span>
                         </a>
 
                         <a href="/von-anfang-an-handpan-spielen/" class="orb-node orb-node--above" style="--x:50%; --y:17%; --i:0">
                             <span class="orb-dot"></span>
-                            <span class="orb-label"><span class="orb-title">Von Anfang an spielen</span><span class="orb-meta">10 Wochen · Anfänger</span></span>
+                            <span class="orb-label"><span class="orb-title">Von Anfang an spielen</span><span class="orb-meta">10&nbsp;Wochen · Anfänger</span></span>
                         </a>
                         <a href="/rhythmus-fundament/" class="orb-node orb-node--below orb-node--se" style="--x:78.6%; --y:66.5%; --i:1">
                             <span class="orb-dot"></span>
-                            <span class="orb-label"><span class="orb-title">Rhythmus Fundament 1.0</span><span class="orb-meta">6,5 Wochen · Fundament</span></span>
+                            <span class="orb-label"><span class="orb-title">Rhythmus Fundament 1.0</span><span class="orb-meta">Videokurs · 6,5&nbsp;Wochen</span></span>
                         </a>
                         <a href="/mitgliedschaft/" class="orb-node orb-node--below orb-node--sw" style="--x:21.4%; --y:66.5%; --i:2">
                             <span class="orb-dot"></span>
-                            <span class="orb-label"><span class="orb-title">Die zwei Stufen</span><span class="orb-meta">ein Jahr mit mir</span></span>
+                            <span class="orb-label"><span class="orb-title">Der Jahresweg</span><span class="orb-meta">zwei Stufen · ein&nbsp;Jahr&nbsp;mit&nbsp;mir</span></span>
                         </a>
                     </div>
 
@@ -661,6 +672,23 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===== Wegweiser nach Stand (06.12.2026) — ein Block: diese <section> und die CSS-Regeln „ww-“ im <style> zusammen herausnehmen ===== -->
+        <section id="wegweiser" class="section-dark ww-section">
+            <div class="container">
+                <h2 class="section-title">Wo du einsteigen kannst</h2>
+                <ul class="ww-list">
+                    <li><a class="ww-row" href="/klangprofil/?utm_source=website&amp;utm_content=programm-wegweiser"><span class="ww-stand">Du weißt noch nicht, wo du stehst</span><span class="ww-angebot">Dein Klangprofil</span><span class="ww-fakten">Selbsttest · etwa fünf Minuten · kostenlos</span></a></li>
+                    <li><a class="ww-row" href="/kaufberatung/"><span class="ww-stand">Du hast noch keine Handpan</span><span class="ww-angebot">Kaufberatung</span><span class="ww-fakten">20&nbsp;Min · 50&nbsp;€ oder ca. 70&nbsp;Min · 190&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/von-anfang-an-handpan-spielen/"><span class="ww-stand">Du fängst bei null an</span><span class="ww-angebot">Von Anfang an spielen</span><span class="ww-fakten">10 Wochen live online · Start 30. Januar 2027 · 505&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/rhythmus-fundament/"><span class="ww-stand">Du spielst schon und willst sicher im Rhythmus werden</span><span class="ww-angebot">Rhythmus Fundament 1.0</span><span class="ww-fakten">Videokurs · jederzeit · 279&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/mitgliedschaft/"><span class="ww-stand">Du willst dranbleiben und deinen eigenen Ausdruck finden</span><span class="ww-angebot">Der Jahresweg</span><span class="ww-fakten">zwei Stufen · Beginn 7. Januar 2027 · 725&nbsp;€ oder 1.525&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/mentoring/"><span class="ww-stand">Du willst einzeln begleitet werden</span><span class="ww-angebot">Mentoring</span><span class="ww-fakten">1:1 · 150&nbsp;€ pro Sitzung</span></a></li>
+                </ul>
+                <p class="ww-unsicher">Unsicher? In einem kurzen Gespräch schauen wir, wo du gerade stehst und welcher Weg zu dir passt. <a href="#kennenlernen" onclick="scrollToSection('kennenlernen', event)">Kennenlerngespräch vereinbaren</a></p>
+            </div>
+        </section>
+        <!-- ===== Ende Wegweiser ===== -->
 
         <!-- Immersion statt Konsum -->
         <section id="unser-ansatz" class="section-dark wk-section">
@@ -697,7 +725,7 @@
                         <p class="wk-compare-head">Meine Immersions-Programme</p>
                         <ul>
                             <li>Gemeinsam wachsen</li>
-                            <li>Wöchentliche Live-Calls</li>
+                            <li>Live-Calls oder Begleitung per WhatsApp, je nach Angebot</li>
                             <li>Unterstützende Community</li>
                             <li>Direktes Feedback von mir</li>
                             <li>Praxis wird zur Routine</li>
@@ -798,6 +826,7 @@
                 </p>
             </div>
         </section>
+
     </div>
 
     <!-- ============================================
@@ -896,7 +925,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-10-16-termine"></script>
+    <script src="/js/main.js?v=2026-12-06-ueberarbeitung"></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
@@ -954,16 +983,6 @@
             flipper.classList.add('flipped');
         }, 30000);
     })();
-    </script>
-    <script>
-        (function () {
-            var b = document.getElementById('orb-bridge');
-            if (!b || !('IntersectionObserver' in window)) return;
-            b.classList.add('is-armed');
-            new IntersectionObserver(function (entries, io) {
-                if (entries[0].isIntersecting) { b.classList.add('is-in'); io.disconnect(); }
-            }, { threshold: 0.35 }).observe(b);
-        })();
     </script>
 </body>
 </html>
