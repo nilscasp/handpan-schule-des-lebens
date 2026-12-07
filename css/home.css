@@ -158,13 +158,25 @@
 
 @media (max-width: 768px) {
     #page-home .hero-cta-row { gap: 0.4rem; }
-    /* Mobil bleibt der Textblock unten auf dem Foto. Er wird so weit angehoben, dass der zweite Knopf
-       über dem Cookie-Hinweis (rund 130–145 px) endet. Heldenunterkante = 64 px Menü + 140vw Foto + Abschnittsabstand. */
+    /* Mobil: Die zwei Sätze stehen direkt unter der Unterzeile im dunklen oberen Bildteil. Die Mitte des Fotos
+       (der Regenbogen) lässt die Seite bewusst hell, dort steht kein Text. Die Knöpfe stehen darunter und werden so
+       weit angehoben, dass der zweite über dem Cookie-Hinweis (rund 130–145 px) endet.
+       Heldenunterkante = 64 px Menü + 140vw Foto + Abschnittsabstand. */
     #page-home .hero-photo .hero-content {
         padding-bottom: max(2%, calc(64px + 140vw + var(--spacing-lg) + 150px - 100vh));
         padding-bottom: max(2%, calc(64px + 140vw + var(--spacing-lg) + 150px - 100svh));
     }
-    #page-home .hero-photo .hero-cta-row a.cta--ghost { display: inline-block; min-height: 44px; }
+    #page-home .hero-photo .hero-description { margin-top: 0; color: rgba(232, 230, 227, 0.86); text-wrap: balance; }
+    #page-home .hero-photo .hero-cta-row { margin-top: auto; }
+    /* Die Knöpfe liegen über hellen Bildteilen (Hand, Rand des Regenbogens). Darum trägt auch die Knopfschrift den
+       Schatten der Sätze, hinter dem Hauptknopf liegt eine leichte dunkle Fläche, und der zweite Weg steht in voller
+       Textfarbe. Gemessen gegen die Bildpunkte des Fotos an neun Handygrößen
+       (Schul-OS, Projekte/website-ueberarbeitung/messung/kontrast-foto.ts). */
+    #page-home .hero-photo .hero-cta-row a.cta { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.6); }
+    #page-home .hero-photo .hero-cta-row a.cta--primary,
+    #page-home .hero-photo .hero-cta-row a.cta--primary:hover { background: rgba(10, 14, 20, 0.4); }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost { display: inline-block; min-height: 44px; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost:not(:hover) { color: var(--color-text); }
     /* Hauptknopf darf nicht über den Rand laufen (Basisregel setzt nowrap und min-width) */
     #page-home .hero-cta-row a.cta { max-width: 100%; white-space: normal; letter-spacing: 0.06em; font-size: 0.75rem; }
     #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 1.1rem; }
@@ -182,6 +194,26 @@
     /* Hauptknopf auch bei 360 px einzeilig */
     #page-home .hero-cta-row a.cta { letter-spacing: 0.03em; }
     #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 0.9rem; }
+}
+@media (max-width: 370px) {
+    /* Die zwei Sätze bleiben auch bei 360 px zweizeilig und damit über der hellen Bildmitte */
+    #page-home .hero-photo .hero-description { font-size: 0.9rem; }
+}
+/* Wo für zwei Knöpfe kein lesbarer Platz unter dem Regenbogen ist, steht wie bisher unter 769 px nur der
+   Hauptknopf, direkt unter den Sätzen; das Klangprofil folgt weiter unten auf der Seite.
+   1. Sehr niedrige Handys (iPhone SE, Querformat): zwischen den Sätzen und dem Cookie-Hinweis ist zu wenig Höhe. */
+@media (max-width: 768px) and (max-height: 600px) {
+    #page-home .hero-photo .hero-cta-row { margin-top: 0.6rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost { display: none; }
+    /* Der Knopf liegt hier über der hellsten Stelle des Fotos, darum deckt die Fläche etwas stärker */
+    #page-home .hero-photo .hero-cta-row a.cta--primary,
+    #page-home .hero-photo .hero-cta-row a.cta--primary:hover { background: rgba(10, 14, 20, 0.55); }
+}
+/* 2. Falt-Handys und kleine Tablets (500 bis 768 px): das Foto ist so hoch, dass angehobene Knöpfe mitten im Bild
+      landen, der zweite je nach Höhe auf dem Regenbogen oder einer hellen Stelle. */
+@media (min-width: 500px) and (max-width: 768px) {
+    #page-home .hero-photo .hero-cta-row { margin-top: 1.2rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
