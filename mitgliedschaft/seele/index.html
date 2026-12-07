@@ -247,6 +247,13 @@
             .ms-mehr a, a.ms-mehr-link { display: inline-flex; align-items: center; min-height: 44px; }
             .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
         }
+        /* Handy: Der Knopf im Kopf endet über den schwebenden Knöpfen (Sprache, Termine), auch bei iPhone-Höhe (rund 664 px).
+           Nötig, seit die Faktenzeile mit „Stufe 1 enthalten“ zweizeilig läuft. Foto unverändert. */
+        @media (max-width: 480px) {
+            #main-content #page-stufe-2 .page-hero-photo.ms-kopf { padding-top: 84px; }
+            #main-content #page-stufe-2 .ms-kopf .ms-slogan { margin-bottom: 1.5rem; }
+            #main-content #page-stufe-2 .ms-kopf .hero-subtitle { margin-bottom: 1.5rem; }
+        }
     </style>
 </head>
 <body>

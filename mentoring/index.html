@@ -83,6 +83,12 @@
             #page-mentoring .hero-fakten .detail-meta-item strong { font-size: 0.75rem; margin-bottom: 0.1rem; }
             #page-mentoring .hero-cta .cta { display: block; width: 100%; }
         }
+        /* Handy: Der Knopf im Kopf endet über den schwebenden Knöpfen (Sprache, Termine), auch bei iPhone-Höhe (rund 664 px) */
+        @media (max-width: 480px) {
+            #main-content #page-mentoring .page-hero { padding-top: 88px; }
+            #page-mentoring .hero-fakten { margin-bottom: var(--spacing-sm); }
+            #page-mentoring .hero-cta { margin-top: var(--spacing-xs); }
+        }
         /* Desktop: jede Angabe der Faktenleiste einzeilig */
         @media (min-width: 769px) {
             #page-mentoring .hero-fakten .detail-meta-item { flex: 1 1 auto; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
