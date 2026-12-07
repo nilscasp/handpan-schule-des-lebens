@@ -856,6 +856,12 @@
     #page-rhythmus-fundament.gravur .rf-badge { background: transparent; border-radius: 2px; }
     #page-rhythmus-fundament.gravur .rf-stat-num { font-family: var(--font-serif); font-weight: 300; }
     #page-rhythmus-fundament.gravur .rf-stat--accent .rf-stat-num { text-shadow: none; }
+    /* Handy: Der Knopf im Kopf steht ganz im ersten Bildschirm und über der Sprachwahl, auch bei iPhone-Höhe (rund 660 px) */
+    @media (max-width: 480px) {
+        #main-content #page-rhythmus-fundament .page-hero { padding-top: 84px; }
+        #main-content #page-rhythmus-fundament .page-hero .detail-back { margin-bottom: var(--spacing-sm); }
+        #main-content #page-rhythmus-fundament .page-hero .hero-subtitle { margin-bottom: 1.5rem; }
+    }
     </style>
 </head>
 <body>
@@ -1874,6 +1880,26 @@
         setTimeout(function() {
             flipper.classList.add('flipped');
         }, 30000);
+    })();
+    </script>
+
+    <!-- Am Handy: schwebende Knöpfe erst zeigen, wenn der Kopf (mit eigenem Knopf) aus dem Bild ist.
+         Dort lagen sie auf Faktenzeile und Knopf. Gleiche Regel wie auf /von-anfang-an-handpan-spielen/; am Desktop unverändert. -->
+    <script>
+    (function(){
+        var fab = document.querySelector('.floating-actions');
+        var hero = document.querySelector('.page-hero');
+        if (!fab || !hero || !window.matchMedia) return;
+        var schmal = window.matchMedia('(max-width: 768px)');
+        fab.style.transition = 'opacity 0.3s ease';
+        function updateFab() {
+            var zeigen = !schmal.matches || window.scrollY > hero.offsetHeight * 0.75;
+            fab.style.opacity = zeigen ? '1' : '0';
+            fab.style.pointerEvents = zeigen ? 'auto' : 'none';
+        }
+        window.addEventListener('scroll', updateFab, { passive: true });
+        window.addEventListener('resize', updateFab);
+        updateFab();
     })();
     </script>
 <script>
