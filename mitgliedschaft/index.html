@@ -209,6 +209,12 @@
         .ms-kicker, .ms-label, .ms-fakten, .ms-tab, .ms-mini, .ms-runde-zeit, .ms-stimme footer span, .ms-fazit-schluss footer span { font-size: 0.75rem; }
         /* Sprungziel des Knopfs „Wo stehst du gerade?“: Überschrift landet unter der festen Menüleiste, nicht dahinter */
         #stufen { scroll-margin-top: 2rem; }
+        /* Handy: Kopf etwas enger, damit der Knopf auch auf kleinen Geräten über Sprachwahl und „Termine“ endet */
+        @media (max-width: 480px) {
+            #main-content .gravur .page-hero-photo.ms-kopf { padding-top: 104px; }
+            /* Faktenzeile: bei 12 px Schrift etwas enger gesperrt, damit sie ab 390 px Breite wie bisher in einer Zeile steht */
+            .ms-kopf .ms-fakten { margin-bottom: 1.25rem; letter-spacing: 0.12em; }
+        }
     </style>
 </head>
 <body>
