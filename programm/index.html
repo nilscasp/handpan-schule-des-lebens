@@ -315,15 +315,13 @@
         }
         .ww-stand { font-family: var(--font-sans); color: var(--color-text-muted); font-size: 1rem; line-height: 1.45; }
         .ww-angebot { font-family: var(--font-serif); font-weight: 300; font-size: 1.35rem; line-height: 1.25; transition: color 0.3s ease; }
-        .ww-fakten { font-family: var(--font-nav); font-size: 0.85rem; letter-spacing: 0.02em; color: var(--color-accent-dark); line-height: 1.5; text-align: right; }
+        /* Preis und Format: die Angabe, nach der gesucht wird — hell und mindestens 14 px */
+        .ww-fakten { font-family: var(--font-nav); font-size: 0.95rem; letter-spacing: 0.02em; color: var(--color-accent); line-height: 1.5; text-align: right; }
         .ww-row:hover .ww-angebot, .ww-row:focus-visible .ww-angebot { color: var(--color-accent); }
         .ww-row:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 2px; }
-        .ww-unsicher { max-width: 640px; margin: var(--spacing-md) auto 0; text-align: center; color: var(--color-text-muted); }
-        .ww-unsicher a { color: var(--color-accent); text-decoration: none; border-bottom: 1px solid rgba(212,165,116,0.35); display: inline-block; padding: 0.6rem 0; line-height: 1.2; }
-        .ww-unsicher a:hover { border-bottom-color: var(--color-accent); }
         @media (max-width: 760px) {
             .ww-row { grid-template-columns: 1fr; gap: 0.25rem; padding: 1rem 0.1rem; }
-            .ww-fakten { text-align: left; font-size: 0.8rem; }
+            .ww-fakten { text-align: left; font-size: 0.9rem; }
         }
         /* ===== Ende Wegweiser ===== */
 
@@ -673,23 +671,6 @@
             </div>
         </section>
 
-        <!-- ===== Wegweiser nach Stand (06.12.2026) — ein Block: diese <section> und die CSS-Regeln „ww-“ im <style> zusammen herausnehmen ===== -->
-        <section id="wegweiser" class="section-dark ww-section">
-            <div class="container">
-                <h2 class="section-title">Wo du einsteigen kannst</h2>
-                <ul class="ww-list">
-                    <li><a class="ww-row" href="/klangprofil/?utm_source=website&amp;utm_content=programm-wegweiser"><span class="ww-stand">Du weißt noch nicht, wo du stehst</span><span class="ww-angebot">Dein Klangprofil</span><span class="ww-fakten">Selbsttest · etwa fünf Minuten · kostenlos</span></a></li>
-                    <li><a class="ww-row" href="/kaufberatung/"><span class="ww-stand">Du hast noch keine Handpan</span><span class="ww-angebot">Kaufberatung</span><span class="ww-fakten">20&nbsp;Min · 50&nbsp;€ oder ca. 70&nbsp;Min · 190&nbsp;€</span></a></li>
-                    <li><a class="ww-row" href="/von-anfang-an-handpan-spielen/"><span class="ww-stand">Du fängst bei null an</span><span class="ww-angebot">Von Anfang an spielen</span><span class="ww-fakten">10 Wochen live online · Start 30. Januar 2027 · 505&nbsp;€</span></a></li>
-                    <li><a class="ww-row" href="/rhythmus-fundament/"><span class="ww-stand">Du spielst schon und willst sicher im Rhythmus werden</span><span class="ww-angebot">Rhythmus Fundament 1.0</span><span class="ww-fakten">Videokurs · jederzeit · 279&nbsp;€</span></a></li>
-                    <li><a class="ww-row" href="/mitgliedschaft/"><span class="ww-stand">Du willst dranbleiben und deinen eigenen Ausdruck finden</span><span class="ww-angebot">Der Jahresweg</span><span class="ww-fakten">zwei Stufen · Beginn 7. Januar 2027 · 725&nbsp;€ oder 1.525&nbsp;€</span></a></li>
-                    <li><a class="ww-row" href="/mentoring/"><span class="ww-stand">Du willst einzeln begleitet werden</span><span class="ww-angebot">Mentoring</span><span class="ww-fakten">1:1 · 150&nbsp;€ pro Sitzung</span></a></li>
-                </ul>
-                <p class="ww-unsicher">Unsicher? In einem kurzen Gespräch schauen wir, wo du gerade stehst und welcher Weg zu dir passt. <a href="#kennenlernen" onclick="scrollToSection('kennenlernen', event)">Kennenlerngespräch vereinbaren</a></p>
-            </div>
-        </section>
-        <!-- ===== Ende Wegweiser ===== -->
-
         <!-- Immersion statt Konsum -->
         <section id="unser-ansatz" class="section-dark wk-section">
             <div class="container-narrow wk-center">
@@ -796,6 +777,23 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===== Wegweiser nach Stand (06.12.2026) — ein Block: diese <section> und die CSS-Regeln „ww-“ im <style> zusammen herausnehmen.
+             Steht nach „Wie ich arbeite“ und direkt vor dem Gespräch: Überblick mit Preisen, danach „Welcher Weg passt zu dir?“. Termine stehen nur auf den Angebotsseiten. ===== -->
+        <section id="wegweiser" class="section-dark ww-section">
+            <div class="container">
+                <h2 class="section-title">Wo du einsteigen kannst</h2>
+                <ul class="ww-list">
+                    <li><a class="ww-row" href="/klangprofil/?utm_source=website&amp;utm_content=programm-wegweiser"><span class="ww-stand">Du weißt noch nicht, wo du stehst</span><span class="ww-angebot">Dein Klangprofil</span><span class="ww-fakten">Selbsttest · etwa fünf Minuten · kostenlos</span></a></li>
+                    <li><a class="ww-row" href="/kaufberatung/"><span class="ww-stand">Du hast noch keine Handpan</span><span class="ww-angebot">Kaufberatung</span><span class="ww-fakten">20&nbsp;Min · 50&nbsp;€ oder ca. 70&nbsp;Min · 190&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/von-anfang-an-handpan-spielen/"><span class="ww-stand">Du fängst bei null an</span><span class="ww-angebot">Von Anfang an spielen</span><span class="ww-fakten">10 Wochen live online · 505&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/rhythmus-fundament/"><span class="ww-stand">Du spielst schon und willst sicher im Rhythmus werden</span><span class="ww-angebot">Rhythmus Fundament 1.0</span><span class="ww-fakten">Videokurs · jederzeit · 279&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/mitgliedschaft/"><span class="ww-stand">Du willst dranbleiben und deinen eigenen Ausdruck finden</span><span class="ww-angebot">Der Jahresweg</span><span class="ww-fakten">zwei Stufen · 725&nbsp;€ oder 1.525&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/mentoring/"><span class="ww-stand">Du willst einzeln begleitet werden</span><span class="ww-angebot">Mentoring</span><span class="ww-fakten">1:1 · 150&nbsp;€ pro Sitzung</span></a></li>
+                </ul>
+            </div>
+        </section>
+        <!-- ===== Ende Wegweiser ===== -->
 
         <!-- Kennenlerngespräch: der eine nächste Schritt -->
         <section id="kennenlernen" class="section-dark wk-section wk-call">
