@@ -627,6 +627,10 @@
         #page-rhythmus-fundament .rf-karussell__punkt { width: 19px; height: 44px; }
         #page-rhythmus-fundament .rf-karussell__steuerung { gap: 0.6rem; }
     }
+    /* Sehr schmal (320 px): Pfeile und Punkte passen nur mit engerem Abstand in eine Zeile */
+    @media (max-width: 340px) {
+        #page-rhythmus-fundament .rf-karussell__steuerung { gap: 0.2rem; }
+    }
 
     /* === Weitere Wege: schlichte Linkzeile am Ende (06.12.2026) === */
     #page-rhythmus-fundament .rf-wege { padding-top: var(--spacing-lg); padding-bottom: var(--spacing-lg); }
@@ -647,6 +651,11 @@
     #page-rhythmus-fundament .rf-wege__links a:hover,
     #page-rhythmus-fundament .rf-wege__links a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; }
     #page-rhythmus-fundament .rf-wege__links span { color: rgba(212, 165, 116, 0.45); }
+    /* Schmal: untereinander, ohne Trennpunkte (sonst hängt ein Punkt am Zeilenende) */
+    @media (max-width: 600px) {
+        #page-rhythmus-fundament .rf-wege__links { flex-direction: column; }
+        #page-rhythmus-fundament .rf-wege__links span { display: none; }
+    }
 
     /* Großansicht (eigenes <dialog>, liegt über allem; display nie setzen, sonst bleibt es offen) */
     .rf-lightbox {

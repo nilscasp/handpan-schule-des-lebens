@@ -100,6 +100,12 @@
         @media (max-width: 768px) {
             #page-instrumente .inst-cta-row .cta { width: 100%; text-align: center; min-height: 44px; }
         }
+        /* Sprungziel des Links „Grail Instruments“: Überschrift landet unter der festen Menüleiste, nicht dahinter */
+        #grail-instruments { scroll-margin-top: 2rem; }
+        /* Sehr schmal (320 px): die Überschrift „Instrumente“ passt nur mit schmalerem Seitenrand ins Bild */
+        @media (max-width: 360px) {
+            #page-instrumente .page-hero-photo__content { padding: 0 1rem; }
+        }
     </style>
 </head>
 <body>
