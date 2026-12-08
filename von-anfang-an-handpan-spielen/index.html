@@ -1221,6 +1221,40 @@
         }
     });
     </script>
+
+    <!-- Am Handy: Sprachwahl ausblenden, solange sie auf der Terminzeile im Kopf liegt.
+         Nach wenigen Pixeln Scrollen ist sie wieder da. Art wie „Platz sichern“; am Desktop unverändert. -->
+    <script>
+    (function(){
+        var sw = document.getElementById('lang-switcher');
+        var badge = sw && sw.querySelector('.lang-badge');
+        var zeile = document.querySelector('.vaa-hero-termin');
+        if (!sw || !badge || !zeile || !window.matchMedia || !document.createRange) return;
+        var schmal = window.matchMedia('(max-width: 768px)');
+        var text = document.createRange();
+        text.selectNodeContents(zeile);
+        sw.style.transition = 'opacity 0.3s ease';
+        var geplant = false;
+        function liegtAuf() {
+            var b = badge.getBoundingClientRect(), r = text.getClientRects();
+            for (var i = 0; i < r.length; i++) {
+                if (r[i].width > 0 && r[i].left < b.right && b.left < r[i].right && r[i].top < b.bottom && b.top < r[i].bottom) return true;
+            }
+            return false;
+        }
+        function update() {
+            geplant = false;
+            var aus = schmal.matches && !sw.classList.contains('open') && liegtAuf();
+            sw.style.opacity = aus ? '0' : '';
+            sw.style.pointerEvents = aus ? 'none' : '';
+        }
+        function bald() { if (!geplant) { geplant = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', bald, { passive: true });
+        window.addEventListener('resize', bald);
+        window.addEventListener('load', bald);
+        update();
+    })();
+    </script>
 <script>
     // Hero-Video: Click-to-Play. Quelle je nach Viewport (540p ≤ 640px), lädt erst beim Klick.
     (function () {
