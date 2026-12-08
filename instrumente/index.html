@@ -102,8 +102,9 @@
         }
         /* Sprungziel des Links „Grail Instruments“: Überschrift landet unter der festen Menüleiste, nicht dahinter */
         #grail-instruments { scroll-margin-top: 2rem; }
-        /* Sehr schmal (320 px): die Überschrift „Instrumente“ passt nur mit schmalerem Seitenrand ins Bild */
-        @media (max-width: 360px) {
+        /* Sehr schmal (unter 360 px, etwa 320 px): die Überschrift „Instrumente“ passt nur mit schmalerem Seitenrand ins Bild;
+           ab 360 px bleiben Rand und Umbruch wie bisher */
+        @media (max-width: 359px) {
             #page-instrumente .page-hero-photo__content { padding: 0 1rem; }
         }
     </style>
