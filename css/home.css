@@ -93,12 +93,13 @@
 
 /* ---------- Hero: Erklärsatz und beide Knöpfe im ersten Bildschirm (06.12.2026) ----------
    Foto und Mandala behalten Maße und Lage; nur der Textblock rückt.
-   Desktop: Erklärsatz und Knöpfe folgen direkt auf die Unterzeile, oberhalb des Doms. */
+   Desktop: Der Erklärsatz folgt direkt auf die Unterzeile, oberhalb des Doms. Die Knöpfe stehen wie auf main
+   am unteren Rand des Kopfes, unter dem Mandala, damit kein Knopf auf der Gravur liegt (Nils, 08.12.2026). */
 @media (min-width: 769px) {
     #page-home .hero-photo .hero-content { padding-top: clamp(2rem, 4vw, 4.5rem); }
     #page-home .hero-photo .hero-subtitle { margin-bottom: 1.1rem; }
     #page-home .hero-photo .hero-description { margin-top: 0; color: rgba(232, 230, 227, 0.86); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
-    #page-home .hero-photo .hero-cta-row { margin-top: 1.6rem; }
+    #page-home .hero-photo .hero-cta-row { margin-top: auto; }
 }
 
 /* ---------- Kleinschrift der Startseite auf mindestens 12 px ---------- */
@@ -195,10 +196,9 @@
     #page-home .hero-cta-row a.cta { letter-spacing: 0.03em; }
     #page-home .hero-cta-row a.cta--primary { padding: 0.8rem 0.9rem; }
 }
-@media (max-width: 370px) {
-    /* Die zwei Sätze bleiben auch bei 360 px zweizeilig und damit über der hellen Bildmitte.
-       Die Schrift bleibt so groß wie zuvor (15,2 px); der Absatz darf dafür je Seite 8 px weiter nach außen laufen. */
-    #page-home .hero-photo .hero-description { margin-left: -0.5rem; margin-right: -0.5rem; }
+@media (max-width: 440px) {
+    /* Damit jeder Satz bei 15,2 px Schrift ab 360 px auf einer Zeile bleibt (mit Luft für Safari), reicht der Absatz bis 12 px an den Fensterrand. */
+    #page-home .hero-photo .hero-description { align-self: stretch; margin-left: -1.25rem; margin-right: -1.25rem; }
 }
 /* Wo für zwei Knöpfe kein lesbarer Platz unter dem Regenbogen ist, steht wie bisher unter 769 px nur der
    Hauptknopf, direkt unter den Sätzen; das Klangprofil folgt weiter unten auf der Seite.
