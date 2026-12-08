@@ -223,7 +223,7 @@
       titel: "Du spielst, und beim Rhythmus bist du noch unsicher",
       absaetze: [
         "So hast du es bei der Frage zum Rhythmus angegeben.",
-        "Das Rhythmus Fundament ist mein Kurs für den Rhythmus: etwa 15 Minuten am Tag und Live-Trainings mit mir. Ein Termin für die nächste Runde steht noch nicht fest. Auf der Seite kannst du dich eintragen, dann erfährst du ihn zuerst."
+        "Das Rhythmus Fundament ist mein Kurs für den Rhythmus: ein Videokurs, etwa 15 Minuten am Tag, mit Begleitung per WhatsApp. Du kannst ihn jederzeit buchen."
       ],
       knopf: { text: "Rhythmus Fundament ansehen", link: LINKS.rhythmusFundament },
       mailZeile: "Für den Rhythmus gibt es das Rhythmus Fundament. Für die nächste Runde kannst du dich eintragen:"
@@ -469,7 +469,7 @@
       name: "das Rhythmus Fundament",
       warum: "Du spielst schon, und beim Rhythmus bist du noch unsicher, so hast du es angegeben. Ein unsicherer Rhythmus bremst alles andere, denn wer mit dem Takt kämpft, kann nicht frei spielen.",
       veraendern: "Du bekommst einen stabilen Groove und verstehst, wie Rhythmus aufgebaut ist, statt Muster nachzuspielen. So kannst du eigene Grooves entwickeln, und dein Spiel wird freier.",
-      ablauf: "6,5 Wochen, täglich 15 bis 30 Minuten Praxis und einmal pro Woche eine Live-Session von etwa 90 Minuten. Alles wird aufgezeichnet. Ein Termin für die nächste Runde steht noch nicht fest. Auf der Seite kannst du dich eintragen, dann erfährst du ihn zuerst."
+      ablauf: "Eine Video-Übungsserie mit persönlicher Begleitung per WhatsApp für 6,5 Wochen ab deinem Start, dazu die WhatsApp-Gruppe zum Kurs, das Begleitbuch und das Übungsmaterial. Empfohlen sind 10 bis 15 Minuten Praxis am Tag. Du kannst den Kurs jederzeit buchen."
     },
     4: {
       name: "ein Gespräch mit mir",
