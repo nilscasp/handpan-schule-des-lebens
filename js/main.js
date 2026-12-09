@@ -961,7 +961,7 @@
         // ============================================
         // KLANGPROFIL-HINWEIS (Pop-up, Zusatztexte T5, Regeln E10)
         // Frühestens nach 30 s oder halber Seite, höchstens einmal in 30 Tagen,
-        // erst nach der Cookie-Wahl, nicht auf Klangprofil-, Rechts-, Kauf- und fremdsprachigen Seiten.
+        // erst nach der Cookie-Wahl und bei geschlossenem Menü, nicht auf Klangprofil-, Rechts-, Kauf- und fremdsprachigen Seiten.
         // localStorage merkt sich nur den Zeitpunkt (technisch notwendig, kein Tracking).
         // ============================================
         (function() {
@@ -986,6 +986,10 @@
             function cookieWahlGetroffen() {
                 try { return !!localStorage.getItem('cookie-consent'); } catch (e) { return false; }
             }
+            function menueOffen() {
+                var menue = document.getElementById('nav-menu');
+                return !!(menue && menue.classList.contains('active')) || !!document.querySelector('.has-dropdown.open');
+            }
             if (Date.now() - lesen() < PAUSE_MS) return;
 
             var gezeigt = false;
@@ -993,8 +997,8 @@
 
             function zeigen() {
                 if (gezeigt) return;
-                // Nicht über dem Cookie-Banner: erst nach der Wahl, sonst später nochmal prüfen.
-                if (!cookieWahlGetroffen()) { clearTimeout(zeitgeber); zeitgeber = setTimeout(zeigen, 5000); return; }
+                // Nicht über dem Cookie-Banner und nicht über dem offenen Menü: erst danach, sonst später nochmal prüfen.
+                if (!cookieWahlGetroffen() || menueOffen()) { clearTimeout(zeitgeber); zeitgeber = setTimeout(zeigen, 5000); return; }
                 gezeigt = true;
                 window.removeEventListener('scroll', beimScrollen);
                 merken();
