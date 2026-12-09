@@ -226,7 +226,7 @@
         "Das Rhythmus Fundament ist mein Kurs für den Rhythmus: ein Videokurs, etwa 15 Minuten am Tag, mit Begleitung per WhatsApp. Du kannst ihn jederzeit buchen."
       ],
       knopf: { text: "Rhythmus Fundament ansehen", link: LINKS.rhythmusFundament },
-      mailZeile: "Für den Rhythmus gibt es das Rhythmus Fundament. Für die nächste Runde kannst du dich eintragen:"
+      mailZeile: "Für den Rhythmus gibt es das Rhythmus Fundament. Du kannst den Kurs jederzeit buchen:"
     },
     4: {
       titel: "Du spielst schon und möchtest nicht allein weitergehen",
