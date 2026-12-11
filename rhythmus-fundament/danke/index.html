@@ -27,8 +27,9 @@ fbq('track', 'PageView');
   if (!sid) return;
   var key = 'hps_purchase_' + sid;
   try { if (localStorage.getItem(key)) return; } catch(e) {}
-  var bundle = new URLSearchParams(window.location.search).get('angebot') === 'bundle';
-  fbq('track', 'Purchase', {value: bundle ? 379.00 : 279.00, currency: 'EUR', content_name: bundle ? 'Rhythmus Fundament Bundle' : 'Rhythmus Fundament'}, {eventID: sid});
+  var angebot = new URLSearchParams(window.location.search).get('angebot');
+  var bundle = angebot === 'bundle', live = angebot === 'live';
+  fbq('track', 'Purchase', {value: bundle ? 379.00 : (live ? 399.00 : 279.00), currency: 'EUR', content_name: bundle ? 'Rhythmus Fundament Bundle' : (live ? 'Rhythmus Fundament Live' : 'Rhythmus Fundament')}, {eventID: sid});
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
@@ -256,6 +257,13 @@ footer a:hover { text-decoration: underline; }
     per Mail kommt. Von mir bekommst du außerdem eine E-Mail mit allem Weiteren.
   </p>
 
+  <!-- Live-Gruppe (Nils, 09.–11.12.2026): nur sichtbar mit ?angebot=live. Datum nach jedem Start nachziehen. -->
+  <p class="note" id="live-hinweis" hidden>
+    <strong>Du bist in der Live-Gruppe.</strong> Die nächste Runde startet am <strong>9. Januar 2027</strong>.
+    Bis dahin musst du nicht warten: Du kannst den Kurs sofort beginnen und den Weg mit der Gruppe dann noch einmal gehen.
+    Die Termine der vier Live-Calls und den Zugang schicke ich dir per E-Mail.
+  </p>
+  <script>if(new URLSearchParams(location.search).get('angebot')==='live'){document.getElementById('live-hinweis').hidden=false;}</script>
   <p style="text-align: center; margin: 0 0 2rem;">
     <a href="https://lernen.handpan.schule/auth/login" class="btn btn-primary">Zur Anmeldung</a>
   </p>
