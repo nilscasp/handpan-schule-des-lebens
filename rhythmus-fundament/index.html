@@ -681,6 +681,18 @@
     #page-rhythmus-fundament .rf-bundle__betrag { margin: 0.1rem 0 0; font-family: var(--font-serif); font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--color-accent); }
     #page-rhythmus-fundament .rf-bundle__knopf { margin-top: 0.8rem; background: transparent; color: var(--color-accent); padding: 0.8rem 1rem; }
     #page-rhythmus-fundament .rf-bundle__knopf:hover { background: var(--color-accent); color: var(--color-bg); }
+    #page-rhythmus-fundament .rf-addon { display: flex; gap: 0.75rem; align-items: flex-start; margin: 0 0 1rem; padding: 0.85rem 1rem; border: 1px dashed rgba(212,165,116,0.45); border-radius: 12px; background: rgba(212,165,116,0.05); cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    #page-rhythmus-fundament .rf-addon:hover { background: rgba(212,165,116,0.09); }
+    #page-rhythmus-fundament .rf-addon input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    #page-rhythmus-fundament .rf-addon__box { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-top: 0.12rem; border: 1.5px solid var(--color-accent); border-radius: 5px; position: relative; }
+    #page-rhythmus-fundament .rf-addon input:checked + .rf-addon__box { background: var(--color-accent); }
+    #page-rhythmus-fundament .rf-addon input:checked + .rf-addon__box::after { content: ""; position: absolute; left: 0.38rem; top: 0.12rem; width: 0.3rem; height: 0.62rem; border: solid var(--color-bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    #page-rhythmus-fundament .rf-addon input:focus-visible + .rf-addon__box { outline: 2px solid var(--color-text); outline-offset: 2px; }
+    #page-rhythmus-fundament .rf-addon:has(input:checked) { border-style: solid; border-color: var(--color-accent); background: rgba(212,165,116,0.1); }
+    #page-rhythmus-fundament .rf-addon__text { color: var(--color-text); font-size: 0.95rem; line-height: 1.45; }
+    #page-rhythmus-fundament .rf-addon__text strong { color: var(--color-text); }
+    #page-rhythmus-fundament .rf-addon__info { display: block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.88rem; }
+    #page-rhythmus-fundament .rf-kauf__hinweis { margin: var(--spacing-md) auto 0; max-width: 36rem; color: var(--color-text-muted); font-size: 0.9rem; scroll-margin-top: 100px; }
     @media (max-width: 760px) {
         #page-rhythmus-fundament .rf-kauf__grid { grid-template-columns: 1fr; gap: 2.2rem; }
         #page-rhythmus-fundament .rf-plan--live { order: -1; }
@@ -1570,17 +1582,18 @@
                 <div id="kaufen" class="rf-kauf__grid">
 
                     <!-- Weg 1: Sofort starten -->
-                    <article class="rf-plan" aria-labelledby="rf-plan-sofort">
+                    <article class="rf-plan" aria-labelledby="rf-plan-sofort" data-plan data-name="Sofort starten" data-name-plus="Sofort starten mit 1.5" data-basis-preis="279" data-plus-preis="379" data-basis-spaeter="349" data-plus-spaeter="459" data-basis-href="https://buy.stripe.com/cNi5kC6XE8jDcml9v91ZS0f" data-plus-href="https://buy.stripe.com/8x28wO4PwgQ90DD4aP1ZS0g" data-basis-pixel="Rhythmus Fundament" data-plus-pixel="Rhythmus Fundament Bundle">
                         <h3 class="rf-plan__name" id="rf-plan-sofort">Sofort starten</h3>
                         <p class="rf-plan__fuer">Für dich, wenn du gern für dich übst und dich meldest, wenn du etwas brauchst.</p>
                         <div class="rf-plan__preis">
-                            <p class="rf-plan__spaeter" data-preisfrist>Preis ab 1.&nbsp;Januar 2027: 349&nbsp;€</p>
+                            <p class="rf-plan__spaeter" data-preisfrist>Preis ab 1.&nbsp;Januar 2027: <span data-spaeter>349</span>&nbsp;€</p>
                             <p class="rf-plan__jetzt" data-preisfrist>Dein Preis bis 31.&nbsp;Dezember</p>
-                            <p class="rf-plan__betrag">279&nbsp;€</p>
-                            <p class="rf-plan__art">einmalig · gilt ein Jahr ab Kauf</p>
+                            <p class="rf-plan__betrag"><span data-betrag>279</span>&nbsp;€</p>
+                            <p class="rf-plan__art">einmalig · <span data-art>gilt ein Jahr ab Kauf</span></p>
                         </div>
+                        <label class="rf-addon"><input type="checkbox" data-addon><span class="rf-addon__box" aria-hidden="true"></span><span class="rf-addon__text"><strong>Rhythmus Fundament 1.5 dazu: +100&nbsp;€</strong><span class="rf-addon__info">Das 22-tägige Programm, das die letzten zwei Zyklen von 1.0 aufgreift und vertieft.</span></span></label>
                         <div data-rhythm="ziel">
-                            <a href="https://buy.stripe.com/cNi5kC6XE8jDcml9v91ZS0f" class="rf-plan__knopf" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:279.00,currency:'EUR',content_name:'Rhythmus Fundament'});}">Sofort starten · 279&nbsp;€</a>
+                            <a href="https://buy.stripe.com/cNi5kC6XE8jDcml9v91ZS0f" class="rf-plan__knopf" data-knopf>Sofort starten · 279&nbsp;€</a>
                         </div>
                         <p class="rf-plan__mikro">Nach der Zahlung sofort freigeschaltet</p>
                         <p class="rf-plan__liste-titel">Das ist dabei</p>
@@ -1594,18 +1607,20 @@
                     </article>
 
                     <!-- Weg 2: Mit Live-Gruppe (hervorgehoben) -->
-                    <article class="rf-plan rf-plan--live" aria-labelledby="rf-plan-live">
+                    <article class="rf-plan rf-plan--live" aria-labelledby="rf-plan-live" data-plan data-name="Live-Gruppe buchen" data-name-plus="Live-Gruppe mit 1.5 buchen" data-basis-preis="399" data-plus-preis="499" data-basis-spaeter="495" data-plus-spaeter="605" data-basis-href="https://buy.stripe.com/cNi00i95MgQ9aed36L1ZS0h" data-plus-href="https://buy.stripe.com/cNiaEWeq69nH5XXdLp1ZS0j" data-basis-pixel="Rhythmus Fundament Live" data-plus-pixel="Rhythmus Fundament Live Bundle">
                         <p class="rf-plan__band">Nächster Start: 9.&nbsp;Januar 2027</p>
                         <h3 class="rf-plan__name" id="rf-plan-live">Mit Live-Gruppe</h3>
                         <p class="rf-plan__fuer">Für dich, wenn du Menschen sehen willst, die denselben Weg gehen, und mich live erleben möchtest.</p>
                         <div class="rf-plan__preis">
-                            <p class="rf-plan__spaeter" data-preisfrist>Preis ab 1.&nbsp;Januar 2027: 495&nbsp;€</p>
+                            <p class="rf-plan__spaeter" data-preisfrist>Preis ab 1.&nbsp;Januar 2027: <span data-spaeter>495</span>&nbsp;€</p>
                             <p class="rf-plan__jetzt" data-preisfrist>Dein Preis bis 31.&nbsp;Dezember</p>
-                            <p class="rf-plan__betrag">399&nbsp;€</p>
-                            <p class="rf-plan__art">einmalig · gilt ein Jahr ab Kauf</p>
+                            <p class="rf-plan__betrag"><span data-betrag>399</span>&nbsp;€</p>
+                            <p class="rf-plan__art">einmalig · <span data-art>gilt ein Jahr ab Kauf</span></p>
                         </div>
+                        <label class="rf-addon"><input type="checkbox" data-addon><span class="rf-addon__box" aria-hidden="true"></span><span class="rf-addon__text"><strong>Rhythmus Fundament 1.5 dazu: +100&nbsp;€</strong><span class="rf-addon__info">Das 22-tägige Programm, das die letzten zwei Zyklen von 1.0 aufgreift und vertieft.</span></span></label>
+                        <!-- Live+1.5: plink_1UlZW2AEDyfR18n4R49eYoe3, Produkt prod_Vn9pspxIR9yjqI, 499 € -->
                         <!-- Live-Gruppe: plink_1UlVx0AEDyfR18n4Vkdo1Lly, Produkt prod_Vn69ilFzfA9qcH, 399 € (ab 1.1.2027 neuer Preis 495 € nötig) -->
-                        <a href="https://buy.stripe.com/cNi00i95MgQ9aed36L1ZS0h" class="rf-plan__knopf" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:399.00,currency:'EUR',content_name:'Rhythmus Fundament Live'});}">Live-Gruppe buchen · 399&nbsp;€</a>
+                        <a href="https://buy.stripe.com/cNi00i95MgQ9aed36L1ZS0h" class="rf-plan__knopf" data-knopf>Live-Gruppe buchen · 399&nbsp;€</a>
                         <p class="rf-plan__mikro">Sofort freigeschaltet, du musst nicht bis zum Start warten</p>
                         <p class="rf-plan__liste-titel">Alles aus „Sofort starten“, dazu</p>
                         <ul class="rf-plan__liste">
@@ -1626,20 +1641,7 @@
                     <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-voice"/></svg><span>Fragen vor dem Kauf? <a href="mailto:kontakt@handpan.schule">Schreib mir</a></span></li>
                 </ul>
 
-                <!-- Bundle 1.0 + 1.5 (Nils, 27.11.2026): bewusst leiser als die zwei Wege -->
-                <div id="bundle" class="rf-bundle">
-                    <div class="rf-bundle__text">
-                        <p class="rf-bundle__titel">Mehr Tiefe: zusammen mit Rhythmus Fundament 1.5</p>
-                        <p class="rf-bundle__info">1.5 ist ein 22-tägiges Programm, das die letzten zwei Zyklen von 1.0 aufgreift und vertieft. Es gibt 1.5 nur im Bundle; wenn du 1.0 schon hast, buchst du 1.5 in der Lern-App.</p>
-                    </div>
-                    <div class="rf-bundle__preis">
-                        <p class="rf-plan__spaeter" data-preisfrist>Preis ab 1.&nbsp;Januar 2027: 459&nbsp;€</p>
-                        <p class="rf-plan__jetzt" data-preisfrist>Dein Preis bis 31.&nbsp;Dezember</p>
-                        <p class="rf-bundle__betrag">379&nbsp;€</p>
-                        <p class="rf-plan__art">einmalig für beide Kurse, jeder gilt ein Jahr ab Kauf</p>
-                        <a href="https://buy.stripe.com/8x28wO4PwgQ90DD4aP1ZS0g" class="rf-bundle__knopf" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:379.00,currency:'EUR',content_name:'Rhythmus Fundament Bundle'});}">1.0 + 1.5 buchen</a>
-                    </div>
-                </div>
+                <p id="bundle" class="rf-kauf__hinweis">Rhythmus Fundament 1.5 gibt es nur zusammen mit 1.0. Wenn du 1.0 schon hast, buchst du 1.5 in der Lern-App.</p>
 
                 <!-- Ergebnis-Garantie: Mein Versprechen + Dein Teil der Abmachung -->
                 <div id="garantie" style="max-width: 600px; margin: var(--spacing-lg) auto 0; padding: 1.6rem 1.7rem; border: 1px solid rgba(212,165,116,0.3); border-radius: 16px; background: rgba(212,165,116,0.04); scroll-margin-top: 100px;">
@@ -2053,6 +2055,18 @@
         });
     })();
     </script>
+    <script>/* Kaufbereich: Häkchen „1.5 dazu“ tauscht Link, Preis und Knopftext; Pixel-Ereignis beim Klick */
+    document.querySelectorAll('#page-rhythmus-fundament [data-plan]').forEach(function(k){
+      var cb=k.querySelector('[data-addon]'),a=k.querySelector('[data-knopf]'),d=k.dataset;
+      function set(){var p=cb&&cb.checked;
+        a.href=p?d.plusHref:d.basisHref;
+        k.querySelector('[data-betrag]').textContent=p?d.plusPreis:d.basisPreis;
+        var sp=k.querySelector('[data-spaeter]'); if(sp) sp.textContent=p?d.plusSpaeter:d.basisSpaeter;
+        var art=k.querySelector('[data-art]'); if(art) art.textContent=p?'beide Kurse gelten ein Jahr ab Kauf':'gilt ein Jahr ab Kauf';
+        a.innerHTML=(p?d.namePlus:d.name)+' · '+(p?d.plusPreis:d.basisPreis)+'&nbsp;€';}
+      if(cb){cb.addEventListener('change',set);set();}
+      a.addEventListener('click',function(){var p=cb&&cb.checked;if(window.fbq){fbq('track','InitiateCheckout',{value:+(p?d.plusPreis:d.basisPreis),currency:'EUR',content_name:p?d.plusPixel:d.basisPixel});}});
+    });</script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>
 </body>
 </html>
