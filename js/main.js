@@ -8,7 +8,7 @@
         // NAV ACTIVE STATE
         // ============================================
         // Setzt das richtige Menü-Element als aktiv basierend auf der URL.
-        // Angebotsseiten (Kurse, Jahresweg samt Stufen, Mentoring, Kaufberatung)
+        // Angebotsseiten (Kurse, Jahresweg samt Stufen, Mentoring, Kaufberatung, Retreats)
         // heben den "Angebote"-Link hervor.
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('#nav-menu .nav-link');
@@ -26,7 +26,8 @@
                 '/rhythmus-fundament/',
                 '/mitgliedschaft/',
                 '/mentoring/',
-                '/kaufberatung/'
+                '/kaufberatung/',
+                '/retreats/'
             ];
 
             const isProgrammSubpage = programmSubpages.some(function(p) {
