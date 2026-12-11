@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find your Instrument · Termin wählen · handpan.schule</title>
+<meta name="description" content="Danke für deine Buchung von Find your Instrument. Hier wählst du deinen Termin.">
+<meta name="theme-color" content="#0A0E14">
+<!-- Nur nach dem Kauf über Stripe erreichbar, daher nicht indexieren. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Schriften: identisch zur Website (Fraunces für Headlines, Spectral für Fließtext). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Spectral:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS  — exakt aus css/style.css der Website übernommen
+   ============================================================ */
+:root {
+  --color-bg:        #0A0E14;
+  --color-bg-lighter:#141922;
+  --color-text:      #E8E6E3;
+  --color-text-muted:#A0A0A0;
+  --color-accent:    #D4A574;
+  --color-accent-dark:#B8956C;
+  --line:  rgba(212, 165, 116, 0.12);
+  --line-soft: rgba(212, 165, 116, 0.06);
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans:  'Spectral', Georgia, serif;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 9vh, 7rem) var(--spacing-md) var(--spacing-lg);
+  text-align: center;
+}
+
+/* ============================================================
+   LOGO  (Gravur: ruhig, ohne Glühen)
+   ============================================================ */
+.logo-mandala {
+  width: 88px; height: 88px;
+  margin: 0 auto var(--spacing-md);
+  display: block;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* Bestätigung über der Headline: gesperrte Zeile, kein Kasten */
+.confirm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: var(--spacing-md);
+}
+.confirm-pill svg { width: 14px; height: 14px; }
+
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--spacing-sm);
+}
+h1 em { font-style: italic; color: var(--color-accent); }
+
+.lead {
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  color: var(--color-text);
+  max-width: 56ch;
+  margin: 0 auto var(--spacing-md);
+}
+
+.note {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  margin: 0 auto var(--spacing-lg);
+}
+
+/* ============================================================
+   COMMUNITY-EINLADUNG
+   ============================================================ */
+/* Gravur: eine feine Goldlinie statt getönter Fläche */
+.community {
+  border-top: 1px solid rgba(212, 165, 116, 0.35);
+  padding: var(--spacing-lg) 0 0;
+  margin-top: var(--spacing-md);
+}
+.community .kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: var(--spacing-sm);
+}
+.community h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+.community p {
+  color: var(--color-text-muted);
+  max-width: 50ch;
+  margin: 0 auto var(--spacing-md);
+}
+.community .free-hint {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-sm);
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   BUTTONS  (Gravur: Goldrahmen statt Goldfläche, wie css/style.css .gravur .cta)
+   ============================================================ */
+.btn-row { display: flex; gap: var(--spacing-sm); flex-wrap: wrap; justify-content: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 2.1rem;
+  border-radius: 2px;
+  background: transparent;
+  color: #EAD7BE;
+  border: 1px solid rgba(212, 165, 116, 0.6);
+  transition: border-color .4s ease, box-shadow .4s ease, color .4s ease;
+  cursor: pointer;
+}
+.btn:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 4px; }
+.btn:hover {
+  color: #F5E6D3;
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 28px rgba(212, 165, 116, 0.16), 0 0 24px rgba(212, 165, 116, 0.10);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--spacing-md);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--line-soft);
+}
+footer a { color: var(--color-accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .community { padding: var(--spacing-md) 0 0; }
+  .btn { width: 100%; justify-content: center; letter-spacing: 0.12em; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <img class="logo-mandala" src="/images/logo-mandala.svg" alt="Handpan Schule des Lebens">
+
+  <span class="confirm-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    Buchung bestätigt
+  </span>
+
+  <h1>Schön, dass du <em>dabei</em> bist.</h1>
+
+  <p class="lead">
+    Danke für deine Buchung von <strong>Find your Instrument</strong>.
+    Jetzt fehlt nur noch der Termin. Wähle unten einen freien Platz, online per Video-Call oder vor Ort in Wasserburg am Inn.
+  </p>
+
+  <p class="note">
+    Nimm für die Buchung am besten dieselbe E-Mail-Adresse wie beim Bezahlen. Findest du keinen passenden Termin,
+    schreib mir an <a href="mailto:kontakt@handpan.schule?subject=Find%20your%20Instrument">kontakt@handpan.schule</a>.
+  </p>
+</main>
+
+<div style="max-width: 900px; margin: 0 auto 3rem; padding: 0 1rem;">
+  <div class="cal-embed" data-cal-link="handpanschule/find-your-instrument" style="width: 100%; min-height: 600px; overflow: auto;"></div>
+</div>
+<script src="/js/cal-embed.js?v=2026-11-29" defer></script>
+
+<footer>
+  Handpan Schule des Lebens · Nils Caspar &nbsp;·&nbsp;
+  <a href="https://handpan.schule/">handpan.schule</a>
+</footer>
+
+</body>
+</html>
