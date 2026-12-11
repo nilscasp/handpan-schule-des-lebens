@@ -28,8 +28,8 @@ fbq('track', 'PageView');
   var key = 'hps_purchase_' + sid;
   try { if (localStorage.getItem(key)) return; } catch(e) {}
   var angebot = new URLSearchParams(window.location.search).get('angebot');
-  var bundle = angebot === 'bundle', live = angebot === 'live';
-  fbq('track', 'Purchase', {value: bundle ? 379.00 : (live ? 399.00 : 279.00), currency: 'EUR', content_name: bundle ? 'Rhythmus Fundament Bundle' : (live ? 'Rhythmus Fundament Live' : 'Rhythmus Fundament')}, {eventID: sid});
+  var bundle = angebot === 'bundle', live = angebot === 'live', liveBundle = angebot === 'live-bundle';
+  fbq('track', 'Purchase', {value: liveBundle ? 499.00 : (bundle ? 379.00 : (live ? 399.00 : 279.00)), currency: 'EUR', content_name: liveBundle ? 'Rhythmus Fundament Live Bundle' : (bundle ? 'Rhythmus Fundament Bundle' : (live ? 'Rhythmus Fundament Live' : 'Rhythmus Fundament'))}, {eventID: sid});
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
@@ -263,7 +263,7 @@ footer a:hover { text-decoration: underline; }
     Bis dahin musst du nicht warten: Du kannst den Kurs sofort beginnen und den Weg mit der Gruppe dann noch einmal gehen.
     Die Termine der vier Live-Calls, deinen Accountability-Partner und den Zugang bekommst du von mir per E-Mail.
   </p>
-  <script>if(new URLSearchParams(location.search).get('angebot')==='live'){document.getElementById('live-hinweis').hidden=false;}</script>
+  <script>if(['live','live-bundle'].indexOf(new URLSearchParams(location.search).get('angebot'))>-1){document.getElementById('live-hinweis').hidden=false;}</script>
   <p style="text-align: center; margin: 0 0 2rem;">
     <a href="https://lernen.handpan.schule/auth/login" class="btn btn-primary">Zur Anmeldung</a>
   </p>
