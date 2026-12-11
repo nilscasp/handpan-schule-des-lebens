@@ -637,6 +637,7 @@
                 <h2 class="section-title">Das Tor</h2>
                 <p class="ms-betrag">725&nbsp;€ <small>im Jahr</small></p>
                 <p class="ms-raten">Einmal zahlen, ein Jahr dabei. Es verlängert sich nicht von selbst.</p>
+                <p class="preisfrist" data-preisfrist style="color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; margin: 0.8rem auto 0; max-width: 34rem;">Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 7.&nbsp;Januar beginnen. Ab 1.&nbsp;Januar 2027 werden alle Angebote der Schule 20&nbsp;% teurer.</p>
                 <div class="ms-tor-knoepfe">
                     <a href="https://buy.stripe.com/dRm4gy1DkbvP865azd1ZS0c" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:725.00,currency:'EUR',content_name:'Stufe 1 Persönlichkeit'});}" class="cta cta--primary">Stufe 1 buchen</a>
                     <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta ms-cta-gespraech">Persönlich sprechen</a>
@@ -856,5 +857,6 @@
         });
     })();
     </script>
+    <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});}</script>
 </body>
 </html>

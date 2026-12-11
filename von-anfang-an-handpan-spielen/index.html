@@ -924,6 +924,7 @@
                     <p style="color: var(--color-text-muted); font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase;">Kurspreis</p>
                     <p class="vaa-price-main">505&nbsp;€</p>
                     <p class="vaa-price-note">oder 2&nbsp;×&nbsp;252,50&nbsp;€ <span class="vaa-nw">per Überweisung</span></p>
+                <p class="preisfrist" data-preisfrist style="color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; margin: 0.8rem auto 0; max-width: 34rem;">Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 30.&nbsp;Januar beginnen. Ab 1.&nbsp;Januar 2027 werden alle Angebote der Schule 20&nbsp;% teurer.</p>
                     <ul class="vaa-price-includes">
                         <li>10 Live-Sessions — jeden Samstag um 10:00&nbsp;Uhr</li>
                         <li>10 Video-Impulse, die dich durch die Woche tragen</li>
@@ -1276,5 +1277,6 @@
         });
     })();
     </script>
+    <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});}</script>
 </body>
 </html>
