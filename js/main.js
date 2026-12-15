@@ -901,7 +901,7 @@
             }
         }
 
-        // Widerruf: gespeicherte Auswahl + GA-/Meta-Cookies löschen, Seite neu laden → Banner erscheint wieder
+        // Widerruf: gespeicherte Auswahl + GA-/Google-Ads-/Meta-Cookies löschen, Seite neu laden → Banner erscheint wieder
         function hpsResetCookieConsent() {
             try {
                 localStorage.removeItem('cookie-consent');
@@ -910,7 +910,7 @@
             const host = location.hostname;
             document.cookie.split(';').forEach(function(c) {
                 const name = c.split('=')[0].trim();
-                if (!/^(_fbp|_fbc|_ga|_ga_.+|_gid)$/.test(name)) return;
+                if (!/^(_fbp|_fbc|_ga|_ga_.+|_gid|_gcl_.+)$/.test(name)) return;
                 ['', '; domain=' + host, '; domain=.' + host].forEach(function(domain) {
                     document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
                 });
@@ -938,7 +938,7 @@
             gtag('config', GA_MEASUREMENT_ID, {
                 anonymize_ip: true
             });
-            // Seiten mit Google-Ads-Conversion (z. B. /feuer/) setzen window.hpsGadsId = 'AW-…'
+            // Seiten mit Google-Ads-Conversion (z. B. /von-anfang-an-handpan-spielen/) setzen window.hpsGadsId = 'AW-…'
             if (window.hpsGadsId) gtag('config', window.hpsGadsId);
         }
 

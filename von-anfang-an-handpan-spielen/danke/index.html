@@ -42,6 +42,33 @@ try {
 </script>
 <!-- End Meta Pixel Code -->
 
+<!-- Google Ads – Kauf-Conversion „Kauf Von Anfang an spielen“ (Konto 519-307-3517).
+     Lädt nur mit Einwilligung im Cookie-Banner und nur nach echtem Stripe-Kauf (session_id), pro Kauf einmal. -->
+<script>
+(function(){
+  var ADS_ID = 'AW-10986199994', LABEL = 'CsBWCK3bj80dELq30PYo';
+  try {
+    if (localStorage.getItem('cookie-consent') !== 'accepted') return;
+    var sid = new URLSearchParams(window.location.search).get('session_id');
+    if (!sid) return;
+    var key = 'hps_gads_' + sid;
+    if (localStorage.getItem(key)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ADS_ID);
+    // Preis: 505 € bis 31.12.2026, ab 1.1.2027 636 € (deutsche Zeit)
+    var wert = Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? 505 : 636;
+    gtag('event', 'conversion', {send_to: ADS_ID + '/' + LABEL, value: wert, currency: 'EUR', transaction_id: sid});
+    localStorage.setItem(key, '1');
+  } catch(e) {}
+})();
+</script>
+
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handpan.schule/von-anfang-an-handpan-spielen/danke/">
