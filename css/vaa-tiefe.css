@@ -1,0 +1,71 @@
+/* ============================================================
+  VON ANFANG AN SPIELEN · Bildmomente (Entwurf 15.12.2026, nach Nils' Rückmeldung)
+  Hände und See sind die normalen Fotos, ohne Bewegung. Beweglich sind nur die
+  Linie im Bogen und das freigestellte Bild bei „Dein Lehrer“.
+  Ohne JavaScript und bei „weniger Bewegung“ steht alles in der Ruhelage
+  (--p:1, --mx/--my:0). js/vaa-tiefe.js setzt nur --p (0–1) und --mx/--my (Maus).
+  ============================================================ */
+#page-von-anfang-an [data-tiefe] { --p: 1; --mx: 0; --my: 0; --rest: calc(1 - var(--p)); }
+#page-von-anfang-an .tf-ebene { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+#page-von-anfang-an .tf-aktiv .tf-ebene { will-change: transform; }
+
+/* ---------- 1 · Bühne: die Hände an der Handpan ---------- */
+#page-von-anfang-an .tf-buehne { position: relative; margin: var(--spacing-lg) 0 0; }
+#page-von-anfang-an .tf-bild {
+    position: relative; overflow: hidden; overflow: clip;
+    width: 100%; max-width: 1700px; margin: 0 auto; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 56%, transparent 97%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 56%, transparent 97%);
+}
+#page-von-anfang-an .tf-bild img { position: absolute; left: 0; top: -3%; width: 100%; max-width: none; height: auto; }
+#page-von-anfang-an .tf-wort { position: relative; z-index: 1; margin-top: clamp(-11rem, -11vw, -3rem); }
+#page-von-anfang-an .tf-wort .vaa-mirror { text-align: center; }
+#page-von-anfang-an .tf-wort .vaa-mirror .mirror-wish { margin: 0 auto 1.4rem; text-shadow: 0 1px 18px #0A0E14, 0 0 4px #0A0E14; }
+#page-von-anfang-an .tf-wort .vaa-mirror .mirror-close { border-left: 0; padding-left: 0; }
+@media (max-width: 768px) {
+    #page-von-anfang-an .tf-bild { aspect-ratio: 1 / 1; }
+    #page-von-anfang-an .tf-bild img { width: 138%; left: -20%; top: 3%; }
+    #page-von-anfang-an .tf-wort { margin-top: -3.6rem; }
+}
+
+/* ---------- 2 · Spiel aus dem Moment: das Foto vom See neben dem Text ---------- */
+#page-von-anfang-an .tf-see {
+    display: block; width: 380px; max-width: 100%; height: auto; margin: var(--spacing-lg) auto 0;
+    border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 2px;
+}
+@media (min-width: 900px) {
+    #page-von-anfang-an .tf-moment {
+        display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 6rem);
+        max-width: 1080px; margin: var(--spacing-lg) auto 0; padding: 0 var(--spacing-md); align-items: center;
+    }
+    #page-von-anfang-an .tf-moment .tf-see { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+    #page-von-anfang-an .tf-moment .features-grid { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; margin: 0; gap: var(--spacing-lg); }
+}
+@media (max-width: 899px) { #page-von-anfang-an .tf-moment { max-width: 800px; margin: 0 auto; padding: 0 var(--spacing-md); } }
+
+/* ---------- 3 · Der Bogen: die Linie wächst mit ---------- */
+#page-von-anfang-an .tf-bogen::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: var(--color-accent); transform: scaleY(var(--p)); transform-origin: 50% 0;
+}
+#page-von-anfang-an .tf-bogen .timeline-item::before { z-index: 1; background: var(--color-accent); border-color: var(--color-accent); transition: background-color 0.6s ease, box-shadow 0.6s ease; box-shadow: 0 0 0 5px rgba(212, 165, 116, 0.14); }
+#page-von-anfang-an .tf-bogen.tf-aktiv .timeline-item:not(.tf-da)::before { background: var(--color-bg); border-color: rgba(212, 165, 116, 0.6); box-shadow: 0 0 0 0 rgba(212, 165, 116, 0); }
+
+/* ---------- 4 · Dein Lehrer: Nils tritt aus dem Rahmen ---------- */
+#page-von-anfang-an .tf-lehrer { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: center; }
+#page-von-anfang-an .tf-portrait { width: 440px; }
+@media (min-width: 900px) {
+    /* Bild und Text nebeneinander, etwas breiter als die Textspalte */
+    #page-von-anfang-an .tf-lehrer { flex-wrap: nowrap; width: min(1040px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+    #page-von-anfang-an .tf-portrait { flex-shrink: 0; width: 46%; max-width: 480px; }
+    #page-von-anfang-an .tf-drei { width: min(1080px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#page-von-anfang-an .tf-portrait { position: relative; max-width: 100%; aspect-ratio: 528 / 533; overflow: hidden; overflow: clip; }
+#page-von-anfang-an .tf-rahmen { position: absolute; inset: 25% 0 0; overflow: hidden; overflow: clip; border: 1px solid rgba(212, 165, 116, 0.35); border-radius: 2px; }
+#page-von-anfang-an .tf-rahmen .tf-ebene { width: 151.5%; left: -33.3%; bottom: 0; height: auto; transform: translate3d(calc(var(--mx) * -6px), calc(var(--rest) * 4%), 0) scale(1.08); }
+#page-von-anfang-an .tf-portrait > .tf-ebene { width: 151.5%; left: -33.3%; bottom: 0; height: auto; transform: translate3d(calc(var(--mx) * 4px), calc(var(--rest) * 5%), 0); }
+#page-von-anfang-an .tf-portrait::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(212, 165, 116, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+    #page-von-anfang-an .tf-ebene { will-change: auto; }
+}
