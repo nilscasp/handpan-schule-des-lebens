@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Meta Pixel Code – feuert sofort beim Seitenaufruf -->
+    <!-- Facebook Pixel – nur nach Cookie-Consent (DSGVO) -->
     <script>
     window.hpsLoadFbPixel = function() {
         if (window.fbq) return;
@@ -16,12 +16,10 @@
         fbq('init', '1509510120659478');
         fbq('track', 'PageView');
     };
-    window.hpsLoadFbPixel();
+    try {
+        if (localStorage.getItem('cookie-consent') === 'accepted') window.hpsLoadFbPixel();
+    } catch(e) {}
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1509510120659478&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
 
     <title>Rhythmus Fundament 1.0 · 6,5 Wochen Handpan-Grundkurs · 349&nbsp;€</title>
 
@@ -2049,16 +2047,21 @@
         });
     })();
     </script>
-    <script>/* Kaufbereich: Häkchen „1.5 dazu“ tauscht Link, Preis und Knopftext; Pixel-Ereignis beim Klick */
+    <script>/* Kampagnen-Kennung (Nils, 14.12.2026): utm_campaign geht als client_reference_id an den Stripe-Link,
+       damit jeder Kauf in Stripe seine Anzeige trägt (RF Sofort / RF Live). Die Lern-App ignoriert dort alles,
+       was keine Konto-Id ist (rhythm-gym app/lib/stripe-events.ts). */
+    var rfRef=(new URLSearchParams(location.search).get('utm_campaign')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
+    function rfMitRef(u){return rfRef?u+(u.indexOf('?')<0?'?':'&')+'client_reference_id='+rfRef:u;}
+    /* Kaufbereich: Häkchen „1.5 dazu“ tauscht Link, Preis und Knopftext; Pixel-Ereignis beim Klick */
     document.querySelectorAll('#page-rhythmus-fundament [data-plan]').forEach(function(k){
       var cb=k.querySelector('[data-addon]'),a=k.querySelector('[data-knopf]'),d=k.dataset;
       function set(){var p=cb&&cb.checked;
-        a.href=p?d.plusHref:d.basisHref;
+        a.href=rfMitRef(p?d.plusHref:d.basisHref);
         k.querySelector('[data-betrag]').textContent=p?d.plusPreis:d.basisPreis;
         var sp=k.querySelector('[data-spaeter]'); if(sp) sp.textContent=p?d.plusSpaeter:d.basisSpaeter;
         var art=k.querySelector('[data-art]'); if(art) art.textContent=p?'beide Kurse gelten ein Jahr ab Kauf':'gilt ein Jahr ab Kauf';
         a.innerHTML=(p?d.namePlus:d.name)+' · '+(p?d.plusPreis:d.basisPreis)+'&nbsp;€';}
-      if(cb){cb.addEventListener('change',set);set();}
+      if(cb){cb.addEventListener('change',set);}set();
       a.addEventListener('click',function(){var p=cb&&cb.checked;if(window.fbq){fbq('track','InitiateCheckout',{value:+(p?d.plusPreis:d.basisPreis),currency:'EUR',content_name:p?d.plusPixel:d.basisPixel});}});
     });</script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>

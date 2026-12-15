@@ -10,8 +10,11 @@
 <meta name="robots" content="noindex, nofollow">
 
 <!-- Meta Pixel – Purchase-Conversion. Feuert NUR auf dieser Bestätigungsseite (nach erfolgreicher Stripe-Zahlung),
-     daher ist dies das eigentliche Kauf-Signal für Meta. Gleicher Pixel wie auf der Landingpage. -->
+     daher ist dies das eigentliche Kauf-Signal für Meta. Gleicher Pixel wie auf der Landingpage.
+     Lädt nur nach Cookie-Consent (DSGVO), sonst auch kein Purchase. -->
 <script>
+window.hpsLoadFbPixel = function() {
+if (window.fbq) return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -20,10 +23,15 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '835283135566622');
 fbq('init', '1509510120659478'); // RF-Pixel zusaetzlich (Custom Audiences im Ads-Konto Nils)
 fbq('track', 'PageView');
+};
+try {
+  if (localStorage.getItem('cookie-consent') === 'accepted') window.hpsLoadFbPixel();
+} catch(e) {}
 // Purchase NUR nach echtem Stripe-Kauf: feuert ausschließlich, wenn Stripe die session_id mitschickt
 // (Redirect-URL muss ?session_id={CHECKOUT_SESSION_ID} enthalten), und pro Kauf nur einmal
 // (localStorage verhindert Doppelzählung bei Seiten-Reload). eventID = session_id für spätere CAPI-Deduplizierung.
 (function(){
+  if (!window.fbq) return; // ohne Einwilligung kein Pixel, kein Purchase
   var sid = new URLSearchParams(window.location.search).get('session_id');
   if (!sid) return;
   var key = 'hps_purchase_' + sid;
@@ -32,10 +40,34 @@ fbq('track', 'PageView');
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=835283135566622&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
+
+<!-- Google Ads – Kauf-Conversion „Kauf Von Anfang an spielen“ (Konto 519-307-3517).
+     Lädt nur mit Einwilligung im Cookie-Banner und nur nach echtem Stripe-Kauf (session_id), pro Kauf einmal. -->
+<script>
+(function(){
+  var ADS_ID = 'AW-10986199994', LABEL = 'CsBWCK3bj80dELq30PYo';
+  try {
+    if (localStorage.getItem('cookie-consent') !== 'accepted') return;
+    var sid = new URLSearchParams(window.location.search).get('session_id');
+    if (!sid) return;
+    var key = 'hps_gads_' + sid;
+    if (localStorage.getItem(key)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ADS_ID);
+    // Preis: 505 € bis 31.12.2026, ab 1.1.2027 636 € (deutsche Zeit)
+    var wert = Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? 505 : 636;
+    gtag('event', 'conversion', {send_to: ADS_ID + '/' + LABEL, value: wert, currency: 'EUR', transaction_id: sid});
+    localStorage.setItem(key, '1');
+  } catch(e) {}
+})();
+</script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
