@@ -10,8 +10,11 @@
 <meta name="robots" content="noindex, nofollow">
 
 <!-- Meta Pixel – Purchase-Conversion. Feuert NUR auf dieser Bestätigungsseite (nach erfolgreicher Stripe-Zahlung),
-     daher ist dies das eigentliche Kauf-Signal für Meta. Gleicher Pixel wie auf der Landingpage. -->
+     daher ist dies das eigentliche Kauf-Signal für Meta. Gleicher Pixel wie auf der Landingpage.
+     Lädt nur nach Cookie-Consent (DSGVO), sonst auch kein Purchase. -->
 <script>
+window.hpsLoadFbPixel = function() {
+if (window.fbq) return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -20,10 +23,15 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '835283135566622');
 fbq('init', '1509510120659478'); // RF-Pixel zusaetzlich (Custom Audiences im Ads-Konto Nils)
 fbq('track', 'PageView');
+};
+try {
+  if (localStorage.getItem('cookie-consent') === 'accepted') window.hpsLoadFbPixel();
+} catch(e) {}
 // Purchase NUR nach echtem Stripe-Kauf: feuert ausschließlich, wenn Stripe die session_id mitschickt
 // (Redirect-URL muss ?session_id={CHECKOUT_SESSION_ID} enthalten), und pro Kauf nur einmal
 // (localStorage verhindert Doppelzählung bei Seiten-Reload). eventID = session_id für spätere CAPI-Deduplizierung.
 (function(){
+  if (!window.fbq) return; // ohne Einwilligung kein Pixel, kein Purchase
   var sid = new URLSearchParams(window.location.search).get('session_id');
   if (!sid) return;
   var key = 'hps_purchase_' + sid;
@@ -32,9 +40,6 @@ fbq('track', 'PageView');
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=835283135566622&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 
 <!-- Open Graph -->
