@@ -1,7 +1,7 @@
 /* „Rhythmus Fundament“
    1. Das Video im Rathaus läuft stumm in Schleife, solange es im Fenster ist. „Klang an“ spielt die ganze
       Tonspur des Musikvideos (eigene Datei, 2:08, in Schleife), unabhängig vom kurzen Bildausschnitt.
-      Scrollt man weiter, pausiert der Klang und setzt beim nächsten „Klang an“ an derselben Stelle fort.
+      Der Klang läuft weiter, wenn man vom Video wegscrollt (nur das Bild hält an); aus nur mit „Klang aus“.
       Bei „weniger Bewegung“ startet das Bild nicht von selbst, sondern erst mit „Klang an“.
    2. Die Kurve bei „Warum 6,5 Wochen“: setzt --p (0–1, Weg durchs Fenster). Ruhelage steht im CSS. */
 (function () {
@@ -32,7 +32,6 @@
         new IntersectionObserver(function (e) {
             imBild = e[0].isIntersecting;
             if (imBild) film.preload = 'auto';
-            if (!imBild && an) { an = false; knopf(); }   /* Klang pausiert, sobald man weiterscrollt */
             lage();
         }, { rootMargin: '10% 0px' }).observe(film);
         ruhig.addEventListener('change', lage);
