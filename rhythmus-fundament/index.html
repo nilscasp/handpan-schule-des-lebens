@@ -65,7 +65,7 @@
     <link rel="stylesheet" href="/css/style.css?v=2026-12-09-nachtrag">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
-    <link rel="stylesheet" href="/css/rf-tiefe.css?v=2026-12-17b">
+    <link rel="stylesheet" href="/css/rf-tiefe.css?v=2026-12-17c">
 
     <!-- Structured Data: Course + FAQPage -->
     <script type="application/ld+json">
@@ -1130,10 +1130,11 @@
                     Du gehst ihn nicht allein: Ich begleite dich. Und wenn du magst, gehst du ihn mit einer Gruppe, die zur selben Zeit denselben Weg geht.
                 </p>
             </div>
-            <!-- Nils spielt im Münchner Rathaus: kurzer Ausschnitt aus dem Musikvideo, oben und unten weich in den Grund. Ohne Ton, bis jemand „Klang an“ drückt -->
+            <!-- Nils spielt im Münchner Rathaus: kurzer Ausschnitt aus dem Musikvideo, oben und unten weich in den Grund. Das Bild ist stumm; „Klang an“ spielt die ganze Tonspur des Videos (2:08) in Schleife, unabhängig vom Bild -->
             <div class="tf-buehne">
                 <div class="tf-bild">
                     <video class="tf-film" muted loop playsinline preload="none" poster="/images/rf-tiefe/rathaus-spiel-poster.webp" width="1600" height="900" aria-label="Nils Caspar spielt Handpan im Münchner Rathaus"><source src="/video/rf-rathaus-spiel.mp4" type="video/mp4"></video>
+                    <audio class="tf-klang" loop preload="none" src="/video/rf-rathaus-klang.m4a"></audio>
                 </div>
                 <div class="container-narrow tf-wort">
                 <button type="button" class="tf-ton" aria-pressed="false" hidden><svg class="rf-ic" aria-hidden="true"><use href="#rf-waves"/></svg><span>Klang an</span></button>
@@ -1831,7 +1832,7 @@
 
     <script src="/js/main.js?v=2026-12-11-retreats"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
-    <script src="/js/rf-tiefe.js?v=2026-12-17b" defer></script>
+    <script src="/js/rf-tiefe.js?v=2026-12-17c" defer></script>
     <script>
     // Stimmen-Karussell: Wischen, Pfeile, Punkte, Pfeiltasten. Videos außer Sicht halten an.
     // Nachrichten antippen öffnet die Großansicht (blättern mit Pfeilen, Wischen, Tasten; Esc schließt).

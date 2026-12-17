@@ -1,35 +1,38 @@
 /* „Rhythmus Fundament“
-   1. Das Video im Rathaus läuft stumm in Schleife, solange es im Fenster ist. „Klang an“ schaltet den Ton zu.
-      Bei „weniger Bewegung“ startet es nicht von selbst; dann startet es erst mit „Klang an“.
+   1. Das Video im Rathaus läuft stumm in Schleife, solange es im Fenster ist. „Klang an“ spielt die ganze
+      Tonspur des Musikvideos (eigene Datei, 2:08, in Schleife), unabhängig vom kurzen Bildausschnitt.
+      Scrollt man weiter, pausiert der Klang und setzt beim nächsten „Klang an“ an derselben Stelle fort.
+      Bei „weniger Bewegung“ startet das Bild nicht von selbst, sondern erst mit „Klang an“.
    2. Die Kurve bei „Warum 6,5 Wochen“: setzt --p (0–1, Weg durchs Fenster). Ruhelage steht im CSS. */
 (function () {
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!('IntersectionObserver' in window)) return;
 
-    /* ---------- 1 · Video ---------- */
+    /* ---------- 1 · Video und Klang ---------- */
     var film = document.querySelector('#page-rhythmus-fundament .tf-film');
+    var klang = document.querySelector('#page-rhythmus-fundament .tf-klang');
     var ton = document.querySelector('#page-rhythmus-fundament .tf-ton');
-    if (film && ton) {
-        var imBild = false;
-        function spielen() { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+    if (film && klang && ton) {
+        var imBild = false, an = false;
+        function los(m) { var p = m.play(); if (p && p.catch) p.catch(function () {}); }
         function lage() {
-            if (imBild && (!ruhig.matches || !film.muted)) spielen(); else film.pause();
+            if (imBild && (!ruhig.matches || an)) los(film); else film.pause();
+            if (an) los(klang); else klang.pause();
         }
         function knopf() {
-            var an = !film.muted;
             ton.setAttribute('aria-pressed', an ? 'true' : 'false');
             ton.querySelector('span').textContent = an ? 'Klang aus' : 'Klang an';
         }
         ton.hidden = false;
         ton.addEventListener('click', function () {
-            film.muted = !film.muted;
-            if (!film.muted) { film.preload = 'auto'; spielen(); } else lage();
-            knopf();
+            an = !an;
+            if (an) klang.preload = 'auto';
+            lage(); knopf();
         });
         new IntersectionObserver(function (e) {
             imBild = e[0].isIntersecting;
             if (imBild) film.preload = 'auto';
-            if (!imBild && !film.muted) { film.muted = true; knopf(); }   /* Ton aus, sobald man weiterscrollt */
+            if (!imBild && an) { an = false; knopf(); }   /* Klang pausiert, sobald man weiterscrollt */
             lage();
         }, { rootMargin: '10% 0px' }).observe(film);
         ruhig.addEventListener('change', lage);
