@@ -42,3 +42,23 @@
 @media (prefers-reduced-motion: reduce) {
     #page-rhythmus-fundament .tf-kurve .tf-ziel { transition: none; }
 }
+
+/* ---------- 3 · Was in diesem Kurs steckt (Value-Stack) ---------- */
+#page-rhythmus-fundament .tf-wert-section .container-narrow { max-width: 640px; }
+#page-rhythmus-fundament .tf-wert__gruppe { margin: var(--spacing-md) 0 0.4rem; font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); }
+#page-rhythmus-fundament .tf-wert { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(212, 165, 116, 0.35); }
+#page-rhythmus-fundament .tf-wert li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.14); }
+#page-rhythmus-fundament .tf-wert__was { color: var(--color-text); line-height: 1.45; }
+#page-rhythmus-fundament .tf-wert__was small { display: block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.82rem; }
+#page-rhythmus-fundament .tf-wert__wert { flex-shrink: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+#page-rhythmus-fundament .tf-wert__summe { margin-top: var(--spacing-md); padding-top: 1rem; border-top: 1px solid var(--color-accent); }
+#page-rhythmus-fundament .tf-wert__summe p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 0.5rem; }
+#page-rhythmus-fundament .tf-wert__summe p > span:first-child { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-muted); }
+#page-rhythmus-fundament .tf-wert__summe p > span:last-child { font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-text); text-align: right; font-variant-numeric: lining-nums; }
+#page-rhythmus-fundament .tf-wert__summe small { font-size: 0.95rem; color: var(--color-text-muted); }
+#page-rhythmus-fundament .tf-wert__preis > span:last-child { color: var(--color-accent) !important; font-size: 2rem !important; }
+#page-rhythmus-fundament .tf-wert__preis[hidden] { display: none; }
+@media (max-width: 560px) {
+    #page-rhythmus-fundament .tf-wert__summe p { flex-direction: column; gap: 0.1rem; }
+    #page-rhythmus-fundament .tf-wert__summe p > span:last-child { text-align: left; }
+}
