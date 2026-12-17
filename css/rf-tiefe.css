@@ -1,0 +1,52 @@
+/* ============================================================
+  RHYTHMUS FUNDAMENT · Bildmomente (17.12.2026), nach dem Prinzip der VAA-Seite
+  Die Halle ist das normale Foto, ohne Bewegung. Beweglich sind nur die Kurve
+  bei „Warum 6,5 Wochen“ und das freigestellte Bild bei „Warum ich das mache“.
+  Ohne JavaScript und bei „weniger Bewegung“ steht alles in der Ruhelage
+  (--p:1, --mx/--my:0). js/rf-tiefe.js setzt nur --p (0–1) und --mx/--my (Maus).
+  ============================================================ */
+#page-rhythmus-fundament [data-tiefe] { --p: 1; --mx: 0; --my: 0; --rest: calc(1 - var(--p)); }
+#page-rhythmus-fundament .tf-ebene { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+#page-rhythmus-fundament .tf-aktiv .tf-ebene { will-change: transform; }
+
+/* ---------- 1 · Bühne: Nils spielt in der Halle ---------- */
+#page-rhythmus-fundament .tf-buehne { position: relative; margin: var(--spacing-lg) 0 0; }
+#page-rhythmus-fundament .tf-bild {
+    position: relative; overflow: hidden; overflow: clip;
+    width: 100%; max-width: 1700px; margin: 0 auto; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 58%, transparent 96%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 58%, transparent 96%);
+}
+#page-rhythmus-fundament .tf-bild img { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: auto; filter: brightness(0.86); }
+#page-rhythmus-fundament .tf-wort { position: relative; z-index: 1; margin-top: clamp(-10rem, -10vw, -3rem); }
+#page-rhythmus-fundament .tf-wort .highlight-box { margin: 0; background: rgba(10, 14, 20, 0.72); text-shadow: 0 1px 14px #0A0E14; }
+@media (max-width: 768px) {
+    #page-rhythmus-fundament .tf-bild { aspect-ratio: 1 / 1; }
+    #page-rhythmus-fundament .tf-bild img { width: 200%; left: -50%; top: -6%; }
+    #page-rhythmus-fundament .tf-wort { margin-top: -4.5rem; }
+}
+
+/* ---------- 2 · Warum 6,5 Wochen: die Kurve zeichnet sich mit ---------- */
+#page-rhythmus-fundament .tf-kurve .tf-linie { stroke-dasharray: 1; stroke-dashoffset: var(--rest); }
+#page-rhythmus-fundament .tf-kurve .tf-flaeche { opacity: var(--p); }
+#page-rhythmus-fundament .tf-kurve .tf-ziel { transition: opacity 0.6s ease; }
+#page-rhythmus-fundament .tf-kurve.tf-aktiv:not(.tf-da) .tf-ziel { opacity: 0; }
+
+/* ---------- 3 · Warum ich das mache: Nils tritt aus dem Rahmen ---------- */
+#page-rhythmus-fundament .tf-lehrer { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: center; margin-top: var(--spacing-md); }
+#page-rhythmus-fundament .tf-portrait { position: relative; width: 420px; max-width: 100%; aspect-ratio: 1 / 1; overflow: hidden; overflow: clip; }
+@media (min-width: 900px) {
+    /* Bild und Text nebeneinander, etwas breiter als die Textspalte */
+    #page-rhythmus-fundament .tf-lehrer { flex-wrap: nowrap; width: min(1040px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+    #page-rhythmus-fundament .tf-portrait { flex-shrink: 0; width: 44%; max-width: 460px; }
+}
+#page-rhythmus-fundament .tf-rahmen { position: absolute; inset: 24% 0 0; overflow: hidden; overflow: clip; border: 1px solid rgba(212, 165, 116, 0.35); border-radius: 2px; }
+/* Der Grund deckt den ganzen Bildausschnitt ab, der Rahmen zeigt nur seinen unteren Teil */
+#page-rhythmus-fundament .tf-rahmen .tf-ebene { width: 100%; left: 0; top: -31.58%; height: auto; transform: translate3d(calc(var(--mx) * -6px), calc(var(--rest) * 4%), 0) scale(1.06); }
+#page-rhythmus-fundament .tf-portrait > .tf-ebene { width: 100%; left: 0; top: 0; height: auto; transform: translate3d(calc(var(--mx) * 4px), calc(var(--rest) * 5%), 0); }
+#page-rhythmus-fundament .tf-portrait::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(212, 165, 116, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+    #page-rhythmus-fundament .tf-ebene { will-change: auto; }
+    #page-rhythmus-fundament .tf-kurve .tf-ziel { transition: none; }
+}

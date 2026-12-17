@@ -65,6 +65,7 @@
     <link rel="stylesheet" href="/css/style.css?v=2026-12-09-nachtrag">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
+    <link rel="stylesheet" href="/css/rf-tiefe.css?v=2026-12-17">
 
     <!-- Structured Data: Course + FAQPage -->
     <script type="application/ld+json">
@@ -1128,15 +1129,20 @@
                     In 6,5 Wochen baust du dir ein echtes Fundament auf: Sicherheit im Spiel, Freiheit im Ausdruck.
                     Du gehst ihn nicht allein: Ich begleite dich. Und wenn du magst, gehst du ihn mit einer Gruppe, die zur selben Zeit denselben Weg geht.
                 </p>
+            </div>
+            <!-- Nils spielt in der Halle: das Originalfoto, oben und unten weich in den Grund -->
+            <div class="tf-buehne">
+                <div class="tf-bild">
+                    <img src="/images/rf-tiefe/rathaus-halle-1920.webp" srcset="/images/rf-tiefe/rathaus-halle-1280.webp 1280w, /images/rf-tiefe/rathaus-halle-1920.webp 1920w" sizes="(max-width: 768px) 200vw, min(100vw, 1700px)" width="1920" height="1080" alt="Nils Caspar spielt Handpan in einer Halle mit gotischen Bögen" loading="lazy" decoding="async">
+                </div>
+                <div class="container-narrow tf-wort">
                 <div class="highlight-box" style="text-align: center;">
                     <p style="font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; color: var(--color-text);">
                         Das hier ist kein Kurs, der in deiner digitalen Ablage verstaubt.<br>
                         Das hier ist eine Immersion — du tauchst ein, übst täglich und wächst.
                     </p>
                 </div>
-                <figure style="margin: var(--spacing-lg) auto 0; max-width: 340px;">
-                    <img src="/images/optimized/spielszene-see-profil.webp" alt="Nils Caspar spielt Handpan am See" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid rgba(212, 165, 116, 0.3);">
-                </figure>
+                </div>
             </div>
         </section>
 
@@ -1372,19 +1378,19 @@
                 <p style="color: var(--color-text-muted);">
                     6,5 Wochen sind lang genug, um neue Gewohnheiten wirklich zu verankern — und kurz genug, um mit voller Energie dranzubleiben.
                 </p>
-                <div style="max-width: 520px; margin: var(--spacing-lg) auto 0;">
+                <div class="tf-kurve" data-tiefe="kurve" style="max-width: 520px; margin: var(--spacing-lg) auto 0;">
                     <svg viewBox="0 0 520 170" style="width: 100%; height: auto; display: block;" role="img" aria-label="Aus täglicher Praxis wird über 6,5 Wochen eine verankerte Gewohnheit">
                         <defs><linearGradient id="rf-habit-fill" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#D4A574" stop-opacity="0.18"/>
                             <stop offset="100%" stop-color="#D4A574" stop-opacity="0"/>
                         </linearGradient></defs>
                         <line x1="16" y1="140" x2="504" y2="140" stroke="#D4A574" stroke-opacity="0.2"/>
-                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20 L 504 140 L 16 140 Z" fill="url(#rf-habit-fill)"/>
-                        <path d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20" fill="none" stroke="#D4A574" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="504" cy="20" r="4.5" fill="#D4A574"/>
+                        <path class="tf-flaeche" d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20 L 504 140 L 16 140 Z" fill="url(#rf-habit-fill)"/>
+                        <path class="tf-linie" pathLength="1" d="M16 134 C 150 132, 250 120, 330 70 C 400 30, 460 22, 504 20" fill="none" stroke="#D4A574" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle class="tf-ziel" cx="504" cy="20" r="4.5" fill="#D4A574"/>
                         <text x="16" y="159" fill="#A0A0A0" font-size="12">Woche 1</text>
                         <text x="504" y="159" text-anchor="end" fill="#A0A0A0" font-size="12">Woche 6,5</text>
-                        <text x="498" y="14" text-anchor="end" fill="#D4A574" font-size="12.5">Gewohnheit verankert</text>
+                        <text class="tf-ziel" x="498" y="14" text-anchor="end" fill="#D4A574" font-size="12.5">Gewohnheit verankert</text>
                     </svg>
                     <p style="text-align: center; color: var(--color-text-muted); font-size: 0.85rem; font-style: italic; margin-top: 0.6rem;">Aus täglicher Praxis wird Routine — und Routine bleibt.</p>
                 </div>
@@ -1425,9 +1431,11 @@
                         Ich möchte, dass du frei bist.
                     </p>
                 </div>
-                <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: center; margin-top: var(--spacing-md);">
-                    <img src="/images/optimized/portrait-duene.webp" alt="Nils Caspar in den Dünen" loading="lazy"
-                         style="width: 300px; max-width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(212, 165, 116, 0.3); display: block;">
+                <div class="tf-lehrer">
+                    <div class="tf-portrait" data-tiefe="szene" role="img" aria-label="Nils Caspar spielt Handpan">
+                        <div class="tf-rahmen"><img class="tf-ebene" src="/images/rf-tiefe/rathaus-grund.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+                        <img class="tf-ebene" src="/images/rf-tiefe/nils-rathaus.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+                    </div>
                     <div style="flex: 1 1 320px; min-width: 280px;">
                         <p style="color: var(--color-text-muted); margin-top: 0; margin-bottom: var(--spacing-md);">
                             Ich komme ursprünglich vom Schlagzeug. Der Einstieg in die Handpan war für mich technisch kein Hindernis.
@@ -1824,6 +1832,7 @@
 
     <script src="/js/main.js?v=2026-12-11-retreats"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
+    <script src="/js/rf-tiefe.js?v=2026-12-17" defer></script>
     <script>
     // Stimmen-Karussell: Wischen, Pfeile, Punkte, Pfeiltasten. Videos außer Sicht halten an.
     // Nachrichten antippen öffnet die Großansicht (blättern mit Pfeilen, Wischen, Tasten; Esc schließt).
