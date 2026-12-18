@@ -498,55 +498,104 @@
     /* === GRAVUR (17.10.2026): ruhige Fassung wie die Startseite — keine gezeichnete Linie im Kopf === */
     #page-von-anfang-an.gravur .vaa-hero-art { display: none; }
 
-    /* === Kopf (06.12.2026): Knopf, Preis und Termin im ersten Bildschirm ===
-       Handy/Tablet: eine Spalte, Knopf und Terminzeile direkt unter dem Video.
-       Desktop ab 1024 px: Text links, Video rechts daneben. */
-    #main-content #page-von-anfang-an .page-hero { padding-top: 112px; }
-    #page-von-anfang-an .vaa-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        grid-template-areas: "back" "h1" "video" "cta" "termin" "sub" "text";
-    }
-    /* Tippfläche des Zurück-Links mind. 44 px, ohne dass sich etwas verschiebt */
-    #page-von-anfang-an .vaa-hero > .detail-back { grid-area: back; padding: 0.85rem 0; margin: -0.85rem 0 calc(var(--spacing-md) - 0.85rem); }
-    #page-von-anfang-an .vaa-hero > h1 { grid-area: h1; }
-    #page-von-anfang-an .vaa-hero > .hero-video { grid-area: video; justify-self: stretch; width: auto; margin-bottom: 0; }
-    #page-von-anfang-an .vaa-hero > .vaa-hero-cta { grid-area: cta; margin-top: var(--spacing-md); }
-    #page-von-anfang-an .vaa-hero > .vaa-hero-termin { grid-area: termin; margin: 0.8rem 0 0; color: var(--color-text-muted); font-size: 0.9rem; }
-    #page-von-anfang-an .vaa-hero > .hero-subtitle { grid-area: sub; margin: var(--spacing-md) 0 0; font-size: min(clamp(1.2rem, 2.5vw, 1.8rem), 4.6vw); }
-    #page-von-anfang-an .vaa-hero > .vaa-hero-satz { grid-area: text; margin: var(--spacing-sm) auto 0; max-width: 600px; color: var(--color-text-muted); font-size: 1.1rem; }
-    #page-von-anfang-an .vaa-hero::after { grid-column: 1 / -1; }
+    /* === Freistehende Seite wie /rhythmus-fundament/ (18.12.2026) === */
+    /* Kopf: nur Logo (zur Startseite) und ein Knopf */
+    nav .vaa-kopf-cta { margin-left: auto; padding: 0.55rem 1.1rem; border: 1px solid rgba(212,165,116,0.6); border-radius: 2px; color: var(--color-accent); text-decoration: none; font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; transition: background 0.3s ease, color 0.3s ease; }
+    nav .vaa-kopf-cta:hover, nav .vaa-kopf-cta:focus-visible { background: var(--color-accent); color: var(--color-bg); }
+    @media (max-width: 520px) { nav .logo { font-size: 0; gap: 0; } nav .vaa-kopf-cta { font-size: 0.68rem; padding: 0.5rem 0.8rem; } }
+    /* Countdown-Leiste über dem Kopf */
+    nav .vaa-frist { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0.5rem 1rem; background: linear-gradient(90deg, rgba(212,165,116,0.08), rgba(212,165,116,0.18), rgba(212,165,116,0.08)); border-bottom: 1px solid rgba(212,165,116,0.25); color: var(--color-text); text-decoration: none !important; font-size: 0.85rem; letter-spacing: 0.02em; }
+    nav .vaa-frist[hidden], #page-von-anfang-an [data-nach-frist][hidden] { display: none !important; }
+    nav .vaa-frist * { text-decoration: none; }
+    nav .vaa-frist strong { color: var(--color-accent); font-weight: 600; }
+    nav .vaa-frist__uhr { font-family: var(--font-nav); letter-spacing: 0.12em; color: var(--color-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    nav .vaa-frist__uhr span { display: inline-block; min-width: 1.4em; text-align: right; font-weight: 600; }
+    @media (max-width: 640px) { nav .vaa-frist { font-size: 0.78rem; gap: 0.1rem 0.8rem; padding: 0.4rem 0.6rem; } nav .vaa-frist__lang { display: none; } }
+
+    /* === Hero nach acquisition.com-Aufbau (wie RF): eine Spalte, mittig === */
+    #main-content #page-von-anfang-an .page-hero { padding-top: 120px; }
+    body:has(.vaa-frist:not([hidden])) #main-content #page-von-anfang-an .page-hero { padding-top: calc(120px + 2.4rem); }
     @media (max-width: 640px) {
         #main-content #page-von-anfang-an .page-hero { padding-top: 96px; }
+        body:has(.vaa-frist:not([hidden])) #main-content #page-von-anfang-an .page-hero { padding-top: calc(84px + 3.6rem); }
     }
-    @media (min-width: 1024px) {
-        #main-content #page-von-anfang-an .page-hero { padding-top: 118px; }
-        #page-von-anfang-an .vaa-hero {
-            max-width: 1180px;
-            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-            grid-template-rows: 1fr auto auto auto auto auto auto 1fr;
-            grid-template-areas:
-                ".      video"
-                "back   video"
-                "h1     video"
-                "sub    video"
-                "text   video"
-                "cta    video"
-                "termin video"
-                ".      video";
-            column-gap: clamp(2rem, 4vw, 4rem);
-            justify-items: start;
-            text-align: left;
-        }
-        #page-von-anfang-an .vaa-hero > h1 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: 1.08; }
-        #page-von-anfang-an .vaa-hero > .hero-video { align-self: center; max-width: none; }
-        #page-von-anfang-an .vaa-hero > .hero-subtitle { margin-top: 0.4rem; font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
-        #page-von-anfang-an .vaa-hero > .vaa-hero-satz { margin: 0.9rem 0 0; }
-        #page-von-anfang-an .vaa-hero > .vaa-hero-cta { margin-top: 1.4rem; }
-        /* Zweispaltiger, linksbündiger Kopf: mittige Goldlinie unter dem Kopf entfällt hier */
-        #main-content #page-von-anfang-an .page-hero .vaa-hero::after { display: none; }
+    #page-von-anfang-an .vaa-hero2 { text-align: center; }
+    #page-von-anfang-an .vaa-hero-marke { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 1rem; }
+    #page-von-anfang-an .vaa-hero-ruf { color: var(--color-accent); font-family: var(--font-serif); font-style: italic; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.4; margin: 0 0 0.5rem; }
+    #main-content #page-von-anfang-an h1.vaa-hero-titel { font-size: clamp(2.1rem, 5.6vw, 3.7rem); line-height: 1.12; max-width: 15em; margin: 0 auto 1.1rem; text-wrap: balance; }
+    #page-von-anfang-an .vaa-hero-hinweis { color: var(--color-text-muted); font-size: 1.05rem; margin: 0 0 1rem; }
+    #page-von-anfang-an .vaa-hero2 .hero-video { margin: 0 auto 1.6rem; }
+    /* Verkaufsvideo: Abspielknopf unter dem Gesicht statt in der Mitte */
+    #page-von-anfang-an .vaa-hero2 .hero-video-play { justify-content: flex-end; gap: 0.7rem; padding: 0 1rem 1.6rem; }
+    @media (max-width: 640px) {
+        #page-von-anfang-an .vaa-hero2 .hero-video-play { gap: 0.5rem; padding-bottom: 0.8rem; }
+        #page-von-anfang-an .vaa-hero2 .hero-video-btn { width: 58px; height: 58px; }
+        #page-von-anfang-an .vaa-hero2 .hero-video-btn svg { width: 22px; height: 22px; margin-left: 4px; }
     }
+    #page-von-anfang-an .vaa-hero-vertrauen { list-style: none; padding: 0; margin: 1.8rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 36rem; text-align: left; }
+    #page-von-anfang-an .vaa-hero-vertrauen li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); }
+    #page-von-anfang-an .vaa-hero-vertrauen span { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; color: var(--color-text-muted); }
+    #page-von-anfang-an .vaa-hero-vertrauen strong { color: var(--color-text); font-weight: 600; font-size: 0.95rem; }
+    #page-von-anfang-an .vaa-hero-vertrauen a { color: var(--color-accent); }
+    #page-von-anfang-an .vaa-hero-vertrauen .vaa-sterne { flex: none; color: #f2c14e; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.3; }
+    #page-von-anfang-an .vaa-ic { flex: none; width: 26px; height: 26px; margin-top: 2px; fill: none; stroke: var(--color-accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 520px) { #page-von-anfang-an .vaa-hero-vertrauen { grid-template-columns: 1fr; } }
+    #page-von-anfang-an .vaa-hero-text { color: var(--color-text-muted); font-size: 1.08rem; max-width: 36rem; margin: 1.8rem auto 0; }
+    #page-von-anfang-an .vaa-hero-termin { margin: 0.9rem auto 0; max-width: 40rem; color: var(--color-text-muted); font-size: 0.9rem; letter-spacing: 0.03em; }
+    #page-von-anfang-an .vaa-hero-spaeter { display: block; margin-top: 0.4rem; color: var(--color-accent); font-size: 0.95rem; }
+
+    /* === Kaufknöpfe: voll gold, groß, leuchten leicht (wie RF) === */
+    #page-von-anfang-an a.vaa-gold { display: inline-block; background: var(--color-accent); color: #14110d; border: 1px solid var(--color-accent); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.12em; padding: 1.15rem 2.8rem; border-radius: 999px; box-shadow: 0 0 0 1px rgba(212,165,116,0.35), 0 10px 34px rgba(212,165,116,0.28); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; text-decoration: none; }
+    #page-von-anfang-an a.vaa-gold:hover, #page-von-anfang-an a.vaa-gold:focus-visible { background: #e2b887; color: #14110d; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(212,165,116,0.5), 0 14px 44px rgba(212,165,116,0.42); }
+    #page-von-anfang-an a.vaa-gold#vaa-checkout { display: block; }
+    #page-von-anfang-an a.vaa-hero-cta { font-size: 1.12rem; padding: 1.3rem 3.4rem; min-width: min(100%, 22rem); }
+    @media (max-width: 600px) { #page-von-anfang-an a.vaa-gold { width: 100%; max-width: 24rem; padding: 1.1rem 1.4rem; font-size: 0.98rem; } }
+    #page-von-anfang-an .vaa-weiter { text-align: center; margin-top: var(--spacing-lg); }
+    #page-von-anfang-an .vaa-weiter__klein { color: var(--color-text-muted); font-size: 0.85rem; margin: 0.8rem 0 0; }
+
+    /* === Brücke „Kennst du das?“ → „Das eigentliche Problem“ → „Worum geht's?“ (wie RF) === */
+    #page-von-anfang-an .vaa-intro { color: var(--color-text-muted); margin: 0 auto var(--spacing-md); max-width: 640px; text-align: center; }
+    #page-von-anfang-an .vaa-symptome { list-style: none; padding: 0; margin: 0 auto var(--spacing-lg); max-width: 640px; display: flex; flex-direction: column; gap: 0.7rem; }
+    #page-von-anfang-an .vaa-symptome li { position: relative; padding: 0.95rem 1.2rem 0.95rem 2.6rem; border: 1px solid rgba(158,170,188,0.22); border-radius: 12px; background: rgba(158,170,188,0.05); color: var(--color-text); line-height: 1.55; }
+    #page-von-anfang-an .vaa-symptome li::before { content: ""; position: absolute; left: 1.1rem; top: 1.45rem; width: 7px; height: 7px; border-radius: 50%; background: rgba(158,170,188,0.6); }
+    #page-von-anfang-an .vaa-symptome strong { color: var(--color-text); }
+    #page-von-anfang-an .vaa-kern { max-width: 640px; margin: 0 auto; padding: 1.8rem 1.6rem; border: 1px solid rgba(212,165,116,0.35); border-radius: 16px; background: rgba(212,165,116,0.05); text-align: center; }
+    #page-von-anfang-an .vaa-kern__label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(212,165,116,0.85); margin: 0 0 0.6rem; }
+    #page-von-anfang-an .vaa-kern__satz { font-family: var(--font-serif); font-weight: 300; font-size: 1.55rem; line-height: 1.3; color: var(--color-text); margin: 0 auto 0.9rem; max-width: 520px; text-wrap: balance; }
+    #page-von-anfang-an .vaa-kern__text { color: var(--color-text-muted); margin: 0 auto; max-width: 560px; line-height: 1.65; }
+    #page-von-anfang-an .vaa-scharnier { display: flex; justify-content: center; margin-top: var(--spacing-lg); }
+    #page-von-anfang-an .vaa-scharnier span { display: block; width: 1px; height: 140px; background: linear-gradient(180deg, rgba(158,170,188,0.5), rgba(212,165,116,0.9)); box-shadow: 0 0 12px rgba(212,165,116,0.35); transform-origin: top; }
+    #page-von-anfang-an .vaa-vonzu { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: flex; flex-direction: column; gap: 0.7rem; }
+    #page-von-anfang-an .vaa-vonzu li { display: grid; grid-template-columns: 1fr auto 1.25fr; gap: 1rem; align-items: center; padding: 0.95rem 1.2rem; border: 1px solid rgba(212,165,116,0.22); border-radius: 12px; background: rgba(212,165,116,0.04); }
+    #page-von-anfang-an .vaa-von { color: var(--color-text-muted); }
+    #page-von-anfang-an .vaa-pfeil { color: var(--color-accent); font-size: 1.2rem; }
+    #page-von-anfang-an .vaa-zu { color: var(--color-text); font-weight: 500; }
+    @media (max-width: 640px) {
+        #page-von-anfang-an .vaa-vonzu li { grid-template-columns: 1fr; gap: 0.25rem; text-align: center; }
+        #page-von-anfang-an .vaa-pfeil { transform: rotate(90deg); }
+        #page-von-anfang-an .vaa-kern__satz { font-size: 1.3rem; }
+    }
+    #page-von-anfang-an .vaa-stimmen .vaa-voices { margin-top: 0; }
+
+    /* === Bewegung (js/rf-bewegung.js setzt rf-bewegt; ohne JS und bei „weniger Bewegung“ steht alles fertig da) === */
+    .rf-bewegt #page-von-anfang-an [data-rf-folge] > * { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1); transition-delay: calc(var(--i, 0) * 160ms); }
+    .rf-bewegt #page-von-anfang-an [data-rf-folge].rf-da > * { opacity: 1; transform: none; }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-zu { opacity: 0.25; transition: opacity 0.8s ease; transition-delay: calc(var(--i, 0) * 160ms + 450ms); }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-pfeil { display: inline-block; opacity: 0; transform: translateX(-10px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.22,.61,.36,1); transition-delay: calc(var(--i, 0) * 160ms + 300ms); }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-von { transition: opacity 0.8s ease; transition-delay: calc(var(--i, 0) * 160ms + 450ms); }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-zu { opacity: 1; }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-pfeil { opacity: 1; transform: none; }
+    .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-von { opacity: 0.6; }
+    @media (max-width: 640px) {
+        .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-pfeil { transform: rotate(90deg) translateX(-8px); }
+        .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-pfeil { transform: rotate(90deg); }
+    }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern] { opacity: 0; transform: scale(0.98); box-shadow: 0 0 0 rgba(212,165,116,0); transition: opacity 0.9s ease, transform 0.9s ease, box-shadow 1.6s ease 0.5s; }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da { opacity: 1; transform: none; box-shadow: 0 0 46px rgba(212,165,116,0.10); }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern] .vaa-kern__satz { transition: color 1.4s ease 0.6s; color: #AEB6C2; }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da .vaa-kern__satz { color: var(--color-text); }
+    .rf-bewegt #page-von-anfang-an [data-rf-scharnier] span { transform: scaleY(var(--p, 0)); }
+
     /* Sprungziel von „Platz sichern“: Überschrift landet unter der festen Menüleiste, nicht dahinter */
     #anmeldung { scroll-margin-top: 2rem; }
     </style>
@@ -570,13 +619,7 @@
         </div>
     </div>
 
-    <!-- Floating Action Button: Anmeldung -->
-    <div class="floating-actions" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 90; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end;">
-        <a href="#anmeldung" class="floating-cta cta--primary" style="position: static; font-weight: 600;" aria-label="Zur Anmeldung">
-            <span class="floating-cta-icon">✨</span>
-            Platz sichern
-        </a>
-    </div>
+    <!-- Freistehende Landingpage (Nils, 18.12.2026, wie /rhythmus-fundament/): kein schwebender Knopf, kein Angebote-Menü, keine Login-Links. -->
 
     <!-- Skip Navigation Link -->
     <a href="#main-content" class="visually-hidden" style="position:absolute;top:0;left:0;z-index:999;padding:1rem;background:var(--color-accent);color:var(--color-bg);" onfocus="this.style.position='relative'" onblur="this.style.position='absolute'">Zum Inhalt springen</a>
@@ -585,6 +628,17 @@
          NAVIGATION
          ============================================ -->
     <nav aria-label="Hauptnavigation">
+        <!-- Countdown-Leiste (wie /rhythmus-fundament/, 18.12.2026), nur echte Fristen:
+             bis 31.12.2026, 24 Uhr: Preis 505 €, ab 1.1. 636 € (data-preisfrist, verschwindet am 1.1.).
+             Ab 1.1.2027: Anmeldeschluss Do 28.01.2027, 23:59 (data-nach-frist); verschwindet danach von selbst. -->
+        <a href="#anmeldung" class="vaa-frist" data-preisfrist data-vaa-countdown="2026-12-31T23:00:00Z">
+            <span class="vaa-frist__text"><strong>Bis 31.&nbsp;Dezember</strong> zum jetzigen Preis<span class="vaa-frist__lang">: 505&nbsp;€, ab Januar 636&nbsp;€</span></span>
+            <span class="vaa-frist__uhr" aria-hidden="true"><span data-t="d">–</span>&nbsp;T <span data-t="h">–</span>&nbsp;Std <span data-t="m">–</span>&nbsp;Min <span data-t="s">–</span>&nbsp;Sek</span>
+        </a>
+        <a href="#anmeldung" class="vaa-frist" data-nach-frist hidden data-vaa-countdown="2027-01-28T22:59:00Z">
+            <span class="vaa-frist__text"><strong>Anmeldung bis Donnerstag, 28.&nbsp;Januar</strong><span class="vaa-frist__lang">, Start am Samstag, 30.&nbsp;Januar</span></span>
+            <span class="vaa-frist__uhr" aria-hidden="true"><span data-t="d">–</span>&nbsp;T <span data-t="h">–</span>&nbsp;Std <span data-t="m">–</span>&nbsp;Min <span data-t="s">–</span>&nbsp;Sek</span>
+        </a>
         <div class="container">
             <a class="logo" href="/">
                 <div class="logo-flipper">
@@ -596,38 +650,7 @@
                 </div>
                 Handpan Schule des Lebens
             </a>
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menü öffnen">☰</button>
-            <ul id="nav-menu">
-                <li class="nav-login-mobil"><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a></li>
-                <li><a href="/" class="nav-link">Start</a></li>
-                <li><a href="/ekstatisches-lernen/" class="nav-link">Ekstatisches Lernen</a></li>
-                <li class="has-dropdown">
-                    <a href="/programm/" class="nav-link active">Angebote</a>
-                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Angebote-Untermenü öffnen"><span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
-                    <ul class="nav-dropdown nav-dropdown--groups" role="menu">
-                        <li class="nav-dd-col" role="none">
-                            <p class="nav-dd-heading" aria-hidden="true">Einstieg</p>
-                            <a href="/klangprofil/?utm_source=website&amp;utm_content=menue" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Dein Klangprofil</span><span class="nav-dd-meta">kostenlos · 5 Minuten</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Kurse</p>
-                            <a href="/von-anfang-an-handpan-spielen/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Von Anfang an spielen</span><span class="nav-dd-meta">10 Wochen live · Anfänger</span></a>
-                            <a href="/rhythmus-fundament/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Rhythmus Fundament 1.0</span><span class="nav-dd-meta">Videokurs · 6,5 Wochen</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Vor Ort</p>
-                            <a href="/retreats/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Retreats</span><span class="nav-dd-meta">2–3 Tage · Warteliste</span></a>
-                        </li>
-                        <li class="nav-dd-col" role="none">
-                            <p class="nav-dd-heading" aria-hidden="true">Der Jahresweg</p>
-                            <a href="/mitgliedschaft/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Der Jahresweg</span><span class="nav-dd-meta">ein Jahr · zwei Stufen</span></a>
-                            <a href="/mitgliedschaft/persoenlichkeit/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Stufe 1 · Persönlichkeit</span><span class="nav-dd-meta">dranbleiben und mit Freude üben</span></a>
-                            <a href="/mitgliedschaft/seele/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Stufe 2 · Seele</span><span class="nav-dd-meta">spielen, was dich und andere berührt</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Einzeln begleitet</p>
-                            <a href="/kaufberatung/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Kaufberatung</span><span class="nav-dd-meta">vor dem Instrumentenkauf</span></a>
-                        </li>
-                        <li class="nav-dd-all" role="none"><a href="/programm/" class="nav-dropdown-link nav-dd-all-link" role="menuitem">Das gesamte Programm und die Konzeption →</a></li>
-                    </ul>
-                </li>
-                <li><a href="/instrumente/" class="nav-link">Instrumente</a></li>
-            </ul>
-            <div class="nav-konto"><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a></div>
+            <a href="#anmeldung" class="vaa-kopf-cta">Platz sichern</a>
         </div>
     </nav>
 
@@ -651,26 +674,46 @@
                     </g>
                 </svg>
             </div>
-            <div class="hero-content container-narrow vaa-hero">
-                <a href="/programm/" class="detail-back">← Zurück zu den Angeboten</a>
-                <h1>Von Anfang an spielen</h1>
-                <div class="hero-video" data-hero-video data-name="Von Anfang an spielen">
-                    <video playsinline preload="none" poster="/video/von-anfang-an-poster-2027.jpg"
-                           data-src-720="/video/von-anfang-an-720.mp4" data-src-540="/video/von-anfang-an-540.mp4"
-                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen" vor — 2 Minuten"></video>
-                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2 Minuten">
+            <div class="hero-content container-narrow vaa-hero2">
+                <!-- Hero nach Aufbau acquisition.com wie /rhythmus-fundament/ (18.12.2026): Zielgruppe, Versprechen, Video, Knopf, Vertrauen -->
+                <p class="vaa-hero-marke">Von Anfang an spielen</p>
+                <p class="vaa-hero-ruf"><span class="vaa-nw">Deine Handpan steht da,</span> <span class="vaa-nw">und du spielst nicht?</span></p>
+                <h1 class="vaa-hero-titel">In 10&nbsp;Wochen vom ersten Ton zu deinem eigenen, freien&nbsp;Spiel.</h1>
+                <p class="vaa-hero-hinweis">Das Video unten ist für dich:</p>
+                <!-- Verkaufsvideo (18.12.2026, Fassung a): nennt 505 € bis 31. Dezember, verschwindet darum mit der Preisfrist -->
+                <div class="hero-video" data-hero-video data-preisfrist data-name="Von Anfang an spielen">
+                    <video playsinline preload="none" poster="/video/von-anfang-an-2027-a-poster.jpg"
+                           data-src-720="/video/von-anfang-an-2027-a-720.mp4" data-src-540="/video/von-anfang-an-2027-a-540.mp4"
+                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen“ vor, 2:22 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/von-anfang-an-2027-a.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2:22 Minuten">
                         <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                        <span class="hero-video-label">Nils erklärt das Programm · 2 Min</span>
+                        <span class="hero-video-label">Nils erklärt das Programm · 2:22 Min</span>
                     </button>
                 </div>
-                <p class="hero-subtitle"><span style="white-space: nowrap;">Frei und losgelöst spielen lernen —</span><br><span style="white-space: nowrap;">von der ersten Berührung an.</span></p>
-                <p class="vaa-hero-satz">
-                    <span class="vaa-satz">Du glaubst, du bist einfach nicht musikalisch?</span><br>
-                    <span class="vaa-satz">Die Musik ist längst in dir.</span> <span class="vaa-satz">Wir wecken sie.</span>
-                </p>
-                <a class="cta cta-primary vaa-hero-cta" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}" style="display: inline-block;">Platz sichern</a>
+                <!-- Verkaufsvideo Fassung b (ohne Preis): erscheint am 1.1.2027 um 0 Uhr an derselben Stelle (data-nach-frist) -->
+                <div class="hero-video" data-hero-video data-nach-frist hidden data-name="Von Anfang an spielen">
+                    <video playsinline preload="none" poster="/video/von-anfang-an-2027-b-poster.jpg"
+                           data-src-720="/video/von-anfang-an-2027-b-720.mp4" data-src-540="/video/von-anfang-an-2027-b-540.mp4"
+                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen“ vor, 2:20 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/von-anfang-an-2027-b.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2:20 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils erklärt das Programm · 2:20 Min</span>
+                    </button>
+                </div>
+                <a class="cta cta-primary vaa-gold vaa-hero-cta" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}">Platz sichern</a>
+                <ul class="vaa-hero-vertrauen">
+                    <!-- Google-Bewertung der Schule, geprüft am 18.12.2026 (RF-Seite): 4,9 bei 24 Rezensionen. Zahl wird nicht automatisch aktualisiert. -->
+                    <li><span class="vaa-sterne" aria-hidden="true">★★★★★</span><span><strong>4,9 bei Google</strong><a href="https://share.google/Ba3Udt5Ql1dMFnv4f" target="_blank" rel="noopener">24 Rezensionen lesen</a></span></li>
+                    <li><svg class="vaa-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 13.6c2.6.1 4.7 2.2 4.7 5.1"/></svg><span><strong>Höchstens 13&nbsp;Plätze</strong><a href="#stimmen">Stimmen aus dem Kurs</a></span></li>
+                </ul>
+                <p class="vaa-hero-text"><span class="vaa-satz">Du glaubst, du bist einfach nicht musikalisch?</span> <span class="vaa-satz">Die Musik ist längst in dir.</span> <span class="vaa-satz">Wir wecken sie.</span></p>
                 <p class="vaa-hero-termin">
-                    <span class="vaa-nw">636&nbsp;€</span> · <span class="vaa-nw">Start Samstag, 30.&nbsp;Januar 2027, 10:00&nbsp;Uhr</span> · <span class="vaa-nw">Anmeldung bis Donnerstag, 28.&nbsp;Januar</span> · <span class="vaa-nw">höchstens 13&nbsp;Plätze</span>
+                    <span class="vaa-nw">Start Samstag, 30.&nbsp;Januar 2027, 10:00&nbsp;Uhr</span> · <span class="vaa-nw">10 Samstage live</span> · <span class="vaa-nw">636&nbsp;€</span> · <span class="vaa-nw">Anmeldung bis Donnerstag, 28.&nbsp;Januar</span>
+                    <span class="preisfrist vaa-hero-spaeter" data-preisfrist>Ab 1.&nbsp;Januar 2027: 636&nbsp;€.</span>
                 </p>
             </div>
         </section>
@@ -709,15 +752,43 @@
             </div>
         </section>
 
-        <!-- Kennst du das? (Schmerz, Nils' Diktat 17.10.2026) -->
-        <section class="section-dark">
+        <!-- Kennst du das? → Das eigentliche Problem → Worum geht's? (Brücke wie /rhythmus-fundament/, 18.12.2026)
+             Die vier Zeilen sind Nils' Diktat vom 17.10.2026; jede bekommt ihr Gegenüber in „Worum geht's?“. -->
+        <section class="section-dark vaa-bruecke-oben">
             <div class="container-narrow">
                 <h2 class="section-title">Kennst du das?</h2>
-                <div class="vaa-mirror">
-                    <p>…dass deine Handpan dasteht — und du gar nicht weißt, wo du <strong>anfangen</strong> sollst?</p>
-                    <p>…dass du <strong>hohe Erwartungen</strong> an dich hast und so viel Druck spürst, dass du lieber gar nicht erst anfängst?</p>
-                    <p>…dass du Angst hast, <strong>Fehler zu machen</strong> — und deshalb nicht ins Ausprobieren und ins Spielen kommst?</p>
-                    <p>…dass du überall nur Angebote findest, in denen es ums <strong>Nachmachen</strong> geht, um richtig und falsch — und du gar nicht zum Spielen und Spüren kommst?</p>
+                <ul class="vaa-symptome" aria-label="Kennst du das?" data-rf-folge>
+                    <li>Deine Handpan steht da, und du weißt gar nicht, wo du <strong>anfangen</strong> sollst.</li>
+                    <li>Du hast <strong>hohe Erwartungen</strong> an dich und spürst so viel Druck, dass du lieber gar nicht erst anfängst.</li>
+                    <li>Du hast Angst, <strong>Fehler zu machen</strong>, und kommst deshalb nicht ins Ausprobieren und ins Spielen.</li>
+                    <li>Du findest überall nur Angebote, in denen es ums <strong>Nachmachen</strong> geht, um richtig und falsch, und kommst gar nicht zum Spielen und Spüren.</li>
+                </ul>
+
+                <div class="vaa-kern" role="note" data-rf-kern>
+                    <p class="vaa-kern__label">Das eigentliche Problem</p>
+                    <p class="vaa-kern__satz">Dir fehlt nicht die Musikalität. Dir fehlen eine Praxis und eine Verbindung zu deinem Instrument.</p>
+                    <p class="vaa-kern__text">Wer mit Nachmachen anfängt, lernt vor allem richtig und falsch. Das macht Druck, und Druck hält dich davon ab, überhaupt anzufangen. Musikalität ist nichts, was man hat oder nicht hat. Sie ist etwas, das man weckt.</p>
+                </div>
+            </div>
+            <div class="vaa-scharnier" aria-hidden="true" data-rf-scharnier><span></span></div>
+        </section>
+
+        <!-- Worum geht's? -->
+        <section class="section-light vaa-bruecke-unten">
+            <div class="container-narrow">
+                <h2 class="section-title">Worum geht's?</h2>
+                <p class="vaa-intro">
+                    In 10&nbsp;Wochen legst du diesen Anfang: jeden Samstag live mit mir, in einer kleinen Gruppe, ohne Vorwissen und ohne Noten. Dann sieht dein Spiel so aus:
+                </p>
+                <ol class="vaa-vonzu" data-rf-folge>
+                    <li><span class="vaa-von">Nicht wissen, wo du anfangen sollst</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Jede Woche ein klarer nächster Schritt, vom ersten Ton an</span></li>
+                    <li><span class="vaa-von">Druck und hohe Erwartungen</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ein Raum, in dem du so sein kannst, wie du bist, ohne Wertung</span></li>
+                    <li><span class="vaa-von">Angst vor Fehlern</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ausprobieren und erforschen, was aus dir selbst kommen will</span></li>
+                    <li><span class="vaa-von">Nachmachen, richtig und falsch</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Eigene Stücke mit Anfang, Mitte und Ende, in deinem Ausdruck</span></li>
+                </ol>
+                <div class="vaa-weiter">
+                    <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
+                    <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
                 </div>
             </div>
             <!-- Die Hände an der Handpan: das Originalfoto, oben und unten weich in den Grund -->
@@ -732,13 +803,17 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Stimmen aus dem Kurs (nach oben gezogen wie auf /rhythmus-fundament/) -->
+        <section class="section-dark vaa-stimmen" id="stimmen">
             <div class="container-narrow">
+                <h2 class="section-title">Stimmen aus dem Kurs</h2>
                 <!-- Weitere Stimmen „Ich fange bei null an“ ergänzen; ab der dritten zum Karussell mit Pfeilen wie auf /handpan-path/ ausbauen.
                      Video-Stimmen nur mit Nils' Freigabe (Regeln/Verkaufsseite.md, Skill _VERKAUFSSEITE/References/Testimonials.md). -->
                 <!-- Stimmen aus dem Kurs (Videos mit Einverständnis: Lisa, Nils 24.10.2026; Tanja, Nils 29.10.2026; Karin, Nils 29.10.2026; Andrea: Bilder, Musik und Text von ihr, Nils 15.12.2026) -->
                 <div class="vaa-voices">
-                    <p class="vaa-voices__overline">Stimmen aus dem Kurs</p>
-                    <div class="vaa-voices__track" tabindex="0" aria-label="Stimmen aus dem Kurs, auf dem Handy seitlich wischen">
+                                        <div class="vaa-voices__track" tabindex="0" aria-label="Stimmen aus dem Kurs, auf dem Handy seitlich wischen">
                     <figure class="vaa-voice">
                         <div class="hero-video vaa-voice__video" data-hero-video data-name="VAA-Stimme Lisa">
                             <video playsinline preload="none" poster="/video/vaa-stimme-lisa-poster.jpg"
@@ -825,16 +900,17 @@
             </div>
         </section>
 
-        <!-- Was dir wirklich gefehlt hat (Nils' Diktat 17.10.2026) -->
+        <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026) -->
         <section class="section-light">
             <div class="container-narrow">
-                <h2 class="section-title">Was dir wirklich gefehlt hat</h2>
-                <p style="text-align: center; max-width: 640px; margin: 0 auto;">
-                    Um wirklich dranzubleiben, brauchst du eine <strong>Praxis</strong> und eine <strong>Verbindung zu deinem Instrument</strong>.
-                    Dann wird die Handpan dein bester Freund und Begleiter: ein Raum, in dem du so sein kannst, wie du bist,
-                    in dem du dich entdecken und ausprobieren kannst, ohne Wertung.
+                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
+                <p class="section-intro">
+                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
+                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
                 </p>
-                <div class="features-grid tf-drei">
+            </div>
+            <div class="tf-moment">
+                <div class="features-grid">
                     <div class="feature-card">
                         <h3>Ein Spielweg und ein Lernweg</h3>
                         <p>Du lernst nicht nur spielen, sondern auch, wie du lernst: gefühlvoll und in Verbindung
@@ -853,35 +929,12 @@
                            und mit deiner Intuition verbindest. <span class="vaa-satz">Ohne Vorwissen, ohne Noten.</span></p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Meditativ & intuitiv: Spiel aus dem Moment -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
-                <p class="section-intro">
-                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
-                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
-                </p>
-            </div>
-            <div class="tf-moment">
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>Für dich und deine Seele</h3>
-                        <p>Du erschaffst eigene Lieder, statt Patterns abzuarbeiten. So wird das Spielen selbst zur Meditation.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Für deine Räume</h3>
-                        <p>Du willst die Handpan in Meditation, Yoga oder Zeremonien einsetzen? Genau dafür legst du hier das Fundament.</p>
-                    </div>
-                </div>
                 <img class="tf-see" src="/images/optimized/spielszene-see-profil.webp" width="533" height="800" alt="Nils Caspar spielt Handpan in der Natur am See" loading="lazy" decoding="async">
             </div>
         </section>
 
         <!-- So läuft's ab -->
-        <section class="section-light">
+        <section class="section-dark">
             <div class="container-narrow">
                 <h2 class="section-title">So läuft's ab</h2>
                 <div class="features-grid">
@@ -898,7 +951,7 @@
         </section>
 
         <!-- Die 10 Wochen -->
-        <section class="section-dark">
+        <section class="section-light">
             <div class="container-narrow">
                 <h2 class="section-title">Der Bogen der 10 Wochen</h2>
                 <div class="timeline tf-bogen" data-tiefe="bogen">
@@ -923,6 +976,10 @@
                         <p>Du improvisierst und findest deinen eigenen Ausdruck. Mit dem Übungskreislauf, elf Tagen, die du immer wieder neu beginnen kannst, führst du deinen Weg nach dem Kurs selbst&nbsp;weiter.</p>
                     </div>
                 </div>
+                <div class="vaa-weiter">
+                    <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
+                    <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
+                </div>
             </div>
         </section>
 
@@ -931,16 +988,16 @@
             <div class="container-narrow">
                 <h2 class="section-title">Für wen ist das?</h2>
                 <p style="color: var(--color-text-muted); text-align: center; margin-bottom: var(--spacing-md);">Für dich, wenn …</p>
-                <div class="vaa-check-list">
-                    <div class="vaa-check-item scroll-reveal"><span>… du <strong>ganz am Anfang</strong> stehst und deine eigene Handpan endlich zum Klingen bringen willst.</span></div>
-                    <div class="vaa-check-item scroll-reveal"><span>… du nicht nur Patterns kopieren, sondern <strong>von Anfang an kreativ und mit Gefühl</strong> spielen willst.</span></div>
-                    <div class="vaa-check-item scroll-reveal"><span>… du dir eine Begleitung wünschst, mit der du <strong>wirklich dranbleibst</strong> — statt nach zwei Wochen&nbsp;aufzugeben.</span></div>
-                    <div class="vaa-check-item scroll-reveal"><span>… du die Handpan <strong>meditativ spielen oder in Yoga-, Meditations- und Heilungsräumen einsetzen</strong> möchtest.</span></div>
+                <div class="vaa-check-list" data-rf-folge>
+                    <div class="vaa-check-item"><span>… du <strong>ganz am Anfang</strong> stehst und deine eigene Handpan endlich zum Klingen bringen willst.</span></div>
+                    <div class="vaa-check-item"><span>… du nicht nur Patterns kopieren, sondern <strong>von Anfang an kreativ und mit Gefühl</strong> spielen willst.</span></div>
+                    <div class="vaa-check-item"><span>… du dir eine Begleitung wünschst, mit der du <strong>wirklich dranbleibst</strong> — statt nach zwei Wochen&nbsp;aufzugeben.</span></div>
+                    <div class="vaa-check-item"><span>… du die Handpan <strong>meditativ spielen oder in Yoga-, Meditations- und Heilungsräumen einsetzen</strong> möchtest.</span></div>
                 </div>
                 <p style="color: var(--color-text-muted); text-align: center; margin: var(--spacing-lg) 0 var(--spacing-md);">Nicht der richtige Weg ist es, wenn …</p>
-                <div class="vaa-check-list">
-                    <div class="vaa-check-item is-not scroll-reveal"><span>… du <strong>rein schematisches Lernen</strong> suchst: Anleitungen und Patterns zum&nbsp;Nachspielen.</span></div>
-                    <div class="vaa-check-item is-not scroll-reveal"><span>… du samstags um 10 Uhr fast nie Zeit hast. Es gibt Aufzeichnungen, aber das Herz sind die Live-Sessions.</span></div>
+                <div class="vaa-check-list" data-rf-folge>
+                    <div class="vaa-check-item is-not"><span>… du <strong>rein schematisches Lernen</strong> suchst: Anleitungen und Patterns zum&nbsp;Nachspielen.</span></div>
+                    <div class="vaa-check-item is-not"><span>… du samstags um 10 Uhr fast nie Zeit hast. Es gibt Aufzeichnungen, aber das Herz sind die Live-Sessions.</span></div>
                 </div>
                 <p style="text-align: center; margin-top: var(--spacing-lg); max-width: 560px; margin-left: auto; margin-right: auto;">
                     <strong>Du brauchst eine eigene Handpan.</strong> <span class="vaa-satz">Welche Stimmung sie hat, ist egal.</span>
@@ -950,6 +1007,10 @@
                     Du spielst schon und willst dein rhythmisches Fundament vertiefen?
                     Dann schau dir das <a href="/rhythmus-fundament/" style="color: var(--color-accent);">Rhythmus Fundament 1.0</a> an.
                 </p>
+                <div class="vaa-weiter">
+                    <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
+                    <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
+                </div>
             </div>
         </section>
 
@@ -963,9 +1024,11 @@
                 </p>
                 <!-- Interessentenliste (Brevo) bleibt bis zur Freischaltung um den 19.12.2026 live; im Entwurf ersetzt durch den Stripe-Knopf. -->
                 <div class="vaa-price-box scroll-reveal">
-                    <p data-nach-frist style="color: var(--color-text-muted); font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase;">Kurspreis</p>
+                    <div class="preisfrist" data-preisfrist style="margin: 0 auto 1rem; text-align: center;"><p style="margin: 0; font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.3; color: var(--color-text-muted);">Preis ab 1.&nbsp;Januar 2027: 636&nbsp;€</p><p style="margin: 0.9rem 0 0.3rem; color: var(--color-accent); font-size: 1rem;">Dein Preis jetzt, bis 31.&nbsp;Dezember:</p></div>
+                    <p hidden data-nach-frist style="color: var(--color-text-muted); font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase;">Kurspreis</p>
                     <p class="vaa-price-main">636&nbsp;€</p>
                     <p class="vaa-price-note">oder 2&nbsp;×&nbsp;345&nbsp;€ <span class="vaa-nw">per Überweisung</span> <span class="vaa-nw">(zusammen 690&nbsp;€)</span></p>
+                    <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 30.&nbsp;Januar beginnen.</p>
                     <ul class="vaa-price-includes">
                         <li>10 Live-Sessions — jeden Samstag um 10:00&nbsp;Uhr</li>
                         <li>10 Video-Impulse, die dich durch die Woche tragen</li>
@@ -980,7 +1043,7 @@
                             <li><span>Der erste Zyklus aus dem <a href="/rhythmus-fundament/">Rhythmus Fundament 1.0</a> — dein Einstieg in mein&nbsp;Rhythmus-Training</span></li>
                         </ul>
                     </div>
-                    <a class="cta cta-primary" id="vaa-checkout" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}" style="display: block; text-align: center; margin-top: var(--spacing-md);">Platz sichern · 636&nbsp;€</a>
+                    <a class="cta cta-primary vaa-gold" id="vaa-checkout" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}" style="display: block; text-align: center; margin-top: var(--spacing-md);">Platz sichern · 636&nbsp;€</a>
                     <p style="color: var(--color-text-muted); font-size: 0.85rem; margin: 0.7rem 0 0; text-align: center;">
                         Sichere Zahlung über Stripe. <span class="vaa-satz">Für die Raten schreib mir an <a href="mailto:kontakt@handpan.schule" style="color: var(--color-accent);">kontakt@handpan.schule</a>.</span>
                     </p>
@@ -1103,7 +1166,7 @@
                     10 Wochen, die dich vom allerersten Ton zu deinem eigenen, freien Spiel führen —
                     live begleitet, in einer kleinen Gruppe, komplett online.
                 </p>
-                <a class="cta cta-primary" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}">Platz sichern · 636&nbsp;€</a>
+                <a class="cta cta-primary vaa-gold" href="https://buy.stripe.com/00w3cu2Ho43n3PPdLp1ZS0n" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:636.00,currency:'EUR',content_name:'Von Anfang an spielen'});}">Platz sichern · 636&nbsp;€</a>
                 <p style="color: var(--color-text-muted); margin-top: var(--spacing-sm); font-size: 0.9rem;">
                     <span class="vaa-nw">Start Samstag, 30.&nbsp;Januar 2027</span> · <span class="vaa-nw">Anmeldung bis Donnerstag, 28.&nbsp;Januar</span> · <span class="vaa-nw">höchstens 13&nbsp;Plätze</span>
                 </p>
@@ -1201,23 +1264,7 @@
 
     <script src="/js/main.js?v=2026-12-15-google-ads"></script>
     <script src="/js/vaa-tiefe.js?v=2026-12-15" defer></script>
-
-    <!-- Floating-CTA erst zeigen, wenn der Hero (mit eigenem CTA) aus dem Bild ist -->
-    <script>
-    (function(){
-        var fab = document.querySelector('.floating-actions');
-        var hero = document.querySelector('.page-hero');
-        if (!fab || !hero) return;
-        fab.style.transition = 'opacity 0.3s ease';
-        function updateFab() {
-            var past = window.scrollY > hero.offsetHeight * 0.75;
-            fab.style.opacity = past ? '1' : '0';
-            fab.style.pointerEvents = past ? 'auto' : 'none';
-        }
-        window.addEventListener('scroll', updateFab, { passive: true });
-        updateFab();
-    })();
-    </script>
+    <script src="/js/rf-bewegung.js?v=2026-12-18b" defer></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
@@ -1321,5 +1368,6 @@
     })();
     </script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>
+    <script>/* Countdown-Leiste: zählt bis data-vaa-countdown (UTC) und verschwindet danach. Läuft nach dem Preisfrist-Skript, das eine der beiden Leisten entfernt bzw. einblendet. */(function(){function z(n){return n<10?'0'+n:''+n}document.querySelectorAll('[data-vaa-countdown]').forEach(function(el){var ende=Date.parse(el.getAttribute('data-vaa-countdown'));var f={d:el.querySelector('[data-t="d"]'),h:el.querySelector('[data-t="h"]'),m:el.querySelector('[data-t="m"]'),s:el.querySelector('[data-t="s"]')};function tick(){if(!el.isConnected)return;var r=Math.max(0,Math.floor((ende-Date.now())/1000));if(r===0){el.remove();return}f.d.textContent=Math.floor(r/86400);f.h.textContent=z(Math.floor(r%86400/3600));f.m.textContent=z(Math.floor(r%3600/60));f.s.textContent=z(r%60);setTimeout(tick,1000-Date.now()%1000)}tick();});})();</script>
 </body>
 </html>
