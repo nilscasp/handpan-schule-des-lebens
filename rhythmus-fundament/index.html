@@ -933,6 +933,50 @@
         #main-content #page-rhythmus-fundament .page-hero .detail-back { margin-bottom: var(--spacing-sm); }
         #main-content #page-rhythmus-fundament .page-hero .hero-subtitle { margin-bottom: 1.5rem; }
     }
+
+    /* === Brücke „Kennst du das?“ → „Worum geht's?“ (Entwurf 18.12.2026) === */
+    #page-rhythmus-fundament .rf-intro { color: var(--color-text-muted); margin-bottom: var(--spacing-md); }
+    #page-rhythmus-fundament .rf-intro--schluss { margin-top: var(--spacing-md); margin-bottom: 0; }
+    #page-rhythmus-fundament .rf-symptome { list-style: none; padding: 0; margin: 0 0 var(--spacing-lg); display: flex; flex-direction: column; gap: 0.7rem; }
+    #page-rhythmus-fundament .rf-symptome li {
+        position: relative; padding: 0.85rem 1rem 0.85rem 2.4rem; border-radius: 10px;
+        background: rgba(158,170,188,0.06); border: 1px solid rgba(158,170,188,0.16);
+        color: #C9CED6; line-height: 1.5;
+    }
+    #page-rhythmus-fundament .rf-symptome li::before {
+        content: ""; position: absolute; left: 1rem; top: 1.35rem; width: 0.55rem; height: 0.55rem;
+        border-radius: 50%; border: 1px solid rgba(158,170,188,0.7);
+    }
+    #page-rhythmus-fundament .rf-kern {
+        text-align: center; padding: var(--spacing-md) var(--spacing-md) var(--spacing-md);
+        border-top: 1px solid rgba(158,170,188,0.25); border-bottom: 1px solid rgba(212,165,116,0.35);
+        background-image: linear-gradient(180deg, rgba(158,170,188,0.05), rgba(212,165,116,0.08));
+        border-radius: 14px;
+    }
+    #page-rhythmus-fundament .rf-kern__label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(212,165,116,0.85); margin: 0 0 0.6rem; }
+    #page-rhythmus-fundament .rf-kern__satz { font-family: var(--font-serif); font-weight: 300; font-size: 1.55rem; line-height: 1.3; color: var(--color-text); margin: 0 auto 0.9rem; max-width: 520px; text-wrap: balance; }
+    #page-rhythmus-fundament .rf-kern__text { color: var(--color-text-muted); margin: 0 auto; max-width: 560px; line-height: 1.65; }
+    /* Scharnier: eine Linie, die kühl beginnt und golden in den nächsten Abschnitt läuft */
+    #page-rhythmus-fundament .rf-scharnier { display: flex; justify-content: center; margin-top: var(--spacing-lg); }
+    #page-rhythmus-fundament .rf-bruecke-oben { padding-bottom: 0; }
+    #page-rhythmus-fundament .rf-bruecke-unten { padding-top: 2.5rem; }
+    #page-rhythmus-fundament .rf-scharnier span { display: block; width: 1px; height: 140px; background: linear-gradient(180deg, rgba(158,170,188,0.5), rgba(212,165,116,0.9)); box-shadow: 0 0 12px rgba(212,165,116,0.35); }
+    #page-rhythmus-fundament .rf-bruecke-unten::before { content: none !important; }
+    #page-rhythmus-fundament .rf-vonzu { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+    #page-rhythmus-fundament .rf-vonzu li {
+        display: grid; grid-template-columns: 1fr auto 1.25fr; align-items: center; gap: 0.9rem;
+        padding: 0.85rem 1rem; border-radius: 10px;
+        background: linear-gradient(90deg, rgba(158,170,188,0.05), rgba(212,165,116,0.09));
+        border: 1px solid rgba(212,165,116,0.18);
+    }
+    #page-rhythmus-fundament .rf-von { color: #9EA6B2; font-size: 0.95rem; line-height: 1.4; }
+    #page-rhythmus-fundament .rf-pfeil { color: var(--color-accent); font-size: 1.1rem; }
+    #page-rhythmus-fundament .rf-zu { color: var(--color-text); line-height: 1.45; }
+    @media (max-width: 640px) {
+        #page-rhythmus-fundament .rf-vonzu li { grid-template-columns: 1fr; gap: 0.25rem; }
+        #page-rhythmus-fundament .rf-pfeil { transform: rotate(90deg); justify-self: start; margin-left: 0.2rem; }
+        #page-rhythmus-fundament .rf-kern__satz { font-size: 1.3rem; }
+    }
     </style>
 </head>
 <body>
@@ -1101,33 +1145,48 @@
             </div>
         </section>
 
-        <!-- Kennst du das? -->
-        <section class="section-dark">
+        <!-- Kennst du das? → Das eigentliche Problem → Worum geht's (Brücke, Entwurf 18.12.2026)
+             Von links (kühl) nach rechts (gold): jede Zeile aus „Kennst du das?“ bekommt ihr Gegenüber in „Worum geht's?“. -->
+        <section class="section-dark rf-bruecke-oben">
             <div class="container-narrow">
                 <h2 class="section-title">Kennst du das?</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p class="rf-intro">
                     Rhythmus ist das Fundament von allem, was wir spielen. Und trotzdem sehe ich im Unterricht immer wieder dasselbe:
                     Viele Menschen spielen Pattern — aber sie verstehen sie nicht wirklich.
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">Wohin das führt:</p>
-                <div class="highlight-box" data-tone="kuehl" style="margin-bottom: var(--spacing-md);">
-                    <p>Pattern lassen sich nicht frei variieren. Übergänge fühlen sich unsicher an.
-                        Liedstrukturen bleiben unklar und entstehen eher zufällig als bewusst.
-                        Und sobald man mit anderen spielen soll, beginnt das Zögern.</p>
+                <ul class="rf-symptome" aria-label="Wohin das führt">
+                    <li>Du spielst ein Pattern sauber nach. Willst du es verändern, fällt es auseinander.</li>
+                    <li>Übergänge fühlen sich unsicher an. Nach einem Break findest du die 1 nicht wieder.</li>
+                    <li>Liedstrukturen bleiben unklar und entstehen eher zufällig als bewusst.</li>
+                    <li>Sobald du mit anderen spielen sollst, beginnt das Zögern.</li>
+                </ul>
+
+                <div class="rf-kern" role="note">
+                    <p class="rf-kern__label">Das eigentliche Problem</p>
+                    <p class="rf-kern__satz">Es fehlt nicht an Gefühl — sondern an rhythmischer Orientierung.</p>
+                    <p class="rf-kern__text">Du hast Pattern auswendig gelernt, aber nicht, wie sie gebaut sind: wo die 1 liegt, wie sich der Takt unterteilt, wo eine Variation Platz hat. Darum hängt dein Spiel an der Erinnerung. Und die reißt, sobald etwas Unerwartetes passiert.</p>
                 </div>
             </div>
+            <div class="rf-scharnier" aria-hidden="true"><span></span></div>
         </section>
 
         <!-- Worum geht's -->
-        <section class="section-light">
+        <section class="section-light rf-bruecke-unten">
             <div class="container-narrow">
                 <h2 class="section-title">Worum geht's?</h2>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+                <p class="rf-intro">
                     Rhythmus ist kein Talent, das man hat oder nicht. Er ist erlernbar — durch Wiederholung, Verständnis und die richtige Begleitung.
+                    In 6,5 Wochen baust du dir diese Orientierung auf. Dann sieht dein Spiel so aus:
                 </p>
-                <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
-                    In 6,5 Wochen baust du dir ein echtes Fundament auf: Sicherheit im Spiel, Freiheit im Ausdruck.
-                    Du gehst ihn nicht allein: Ich begleite dich. Und wenn du magst, gehst du ihn mit einer Gruppe, die zur selben Zeit denselben Weg geht.
+                <ol class="rf-vonzu">
+                    <li><span class="rf-von">Pattern nachspielen und daran kleben</span><span class="rf-pfeil" aria-hidden="true">→</span><span class="rf-zu">Pattern bewusst variieren, weil du weißt, wie sie gebaut sind</span></li>
+                    <li><span class="rf-von">Unsichere Übergänge</span><span class="rf-pfeil" aria-hidden="true">→</span><span class="rf-zu">Breaks und Fill-ins setzen und den Basis-Rhythmus halten</span></li>
+                    <li><span class="rf-von">Liedstrukturen aus Zufall</span><span class="rf-pfeil" aria-hidden="true">→</span><span class="rf-zu">Stücke bewusst bauen: Teil, Übergang, Wiederkehr</span></li>
+                    <li><span class="rf-von">Zögern im Zusammenspiel</span><span class="rf-pfeil" aria-hidden="true">→</span><span class="rf-zu">Mitzählen, zuhören, einsteigen</span></li>
+                </ol>
+                <p class="rf-intro rf-intro--schluss">
+                    Sicherheit im Spiel, Freiheit im Ausdruck.
+                    Du gehst den Weg nicht allein: Ich begleite dich. Und wenn du magst, gehst du ihn mit einer Gruppe, die zur selben Zeit denselben Weg geht.
                 </p>
             </div>
             <!-- Nils spielt im Münchner Rathaus: kurzer Ausschnitt aus dem Musikvideo, oben und unten weich in den Grund. Das Bild ist stumm; „Klang an“ spielt die ganze Tonspur des Videos (2:08) in Schleife, unabhängig vom Bild -->
