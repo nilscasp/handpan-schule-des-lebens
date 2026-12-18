@@ -1032,6 +1032,13 @@
     nav .rf-frist__uhr { font-family: var(--font-nav); letter-spacing: 0.12em; color: var(--color-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
     nav .rf-frist__uhr span { display: inline-block; min-width: 1.4em; text-align: right; font-weight: 600; }
     @media (max-width: 640px) { nav .rf-frist { font-size: 0.78rem; gap: 0.1rem 0.8rem; padding: 0.4rem 0.6rem; } nav .rf-frist__lang { display: none; } }
+    /* Verkaufsvideo: Abspielknopf unter dem Gesicht statt in der Mitte */
+    #page-rhythmus-fundament .hero-video-play { justify-content: flex-end; gap: 0.7rem; padding: 0 1rem 1.6rem; }
+    @media (max-width: 640px) {
+        #page-rhythmus-fundament .hero-video-play { gap: 0.5rem; padding-bottom: 0.8rem; }
+        #page-rhythmus-fundament .hero-video-btn { width: 58px; height: 58px; }
+        #page-rhythmus-fundament .hero-video-btn svg { width: 22px; height: 22px; margin-left: 4px; }
+    }
     /* Platz für die Countdown-Leiste über dem Hero; fällt mit der Leiste weg */
     body:has(.rf-frist) #main-content #page-rhythmus-fundament .page-hero { padding-top: calc(120px + 2.4rem) !important; }
     @media (max-width: 640px) { body:has(.rf-frist) #main-content #page-rhythmus-fundament .page-hero { padding-top: calc(84px + 3.6rem) !important; } }
@@ -1140,6 +1147,18 @@
             <div class="hero-content container-narrow">
                 <h1>Rhythmus Fundament 1.0</h1>
                 <div class="hero-rhythm-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <!-- Verkaufsvideo (18.12.2026): nennt Preise „bis 31. Dezember“, verschwindet darum mit der Preisfrist -->
+                <div class="hero-video" data-hero-video data-preisfrist data-name="Rhythmus Fundament 1.0">
+                    <video playsinline preload="none" poster="/video/rhythmus-fundament-1-0-poster.jpg"
+                           data-src-720="/video/rhythmus-fundament-1-0-720.mp4" data-src-540="/video/rhythmus-fundament-1-0-540.mp4"
+                           aria-label="Nils Caspar stellt Rhythmus Fundament 1.0 vor, 2:44 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/rhythmus-fundament-1-0.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt den Kurs vor, 2:44 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils erklärt den Kurs · 2:44 Min</span>
+                    </button>
+                </div>
                 <p class="hero-subtitle">Ein Fundament fürs Leben.</p>
                 <p style="color: var(--color-text-muted); font-size: 1.1rem; margin-top: var(--spacing-md); max-width: 600px; margin-left: auto; margin-right: auto;">
                     Du spielst Pattern nach — aber frei variieren, Übergänge finden, mit anderen spielen: da wird es unsicher. Genau dafür ist dieser Kurs.
