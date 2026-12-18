@@ -222,7 +222,7 @@
     }
     #page-von-anfang-an .vaa-price-includes {
         list-style: none;
-        max-width: 400px;
+        max-width: 440px;
         margin: 1.4rem auto 0;
         padding: 0;
         text-align: left;
@@ -576,6 +576,15 @@
         #page-von-anfang-an .vaa-kern__satz { font-size: 1.3rem; }
     }
     #page-von-anfang-an .vaa-stimmen .vaa-voices { margin-top: 0; }
+    /* Wertestapel im Kaufkasten (18.12.2026, wie RF „Wähle deinen Weg“) */
+    #page-von-anfang-an .vaa-werte li { display: flex; gap: 0.8rem; align-items: flex-start; text-align: left; }
+    #page-von-anfang-an .vaa-werte .vaa-was { flex: 1; }
+    #page-von-anfang-an .vaa-werte .vaa-was small { display: block; margin-top: 0.1rem; color: var(--color-text-muted); font-size: 0.8rem; }
+    #page-von-anfang-an .vaa-werte .vaa-wert { flex-shrink: 0; font-family: var(--font-serif); color: var(--color-accent); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+    #page-von-anfang-an .vaa-werte li.vaa-summe { margin-top: 0.4rem; padding-top: 0.8rem; border-top: 1px solid rgba(212,165,116,0.45); }
+    #page-von-anfang-an .vaa-werte li.vaa-summe::before { content: none; }
+    #page-von-anfang-an .vaa-werte .vaa-summe .vaa-was { font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-muted); align-self: center; }
+    #page-von-anfang-an .vaa-werte .vaa-summe .vaa-wert { font-size: 1.35rem; color: var(--color-text); }
     /* Hände-Bild als Hintergrund der Stimmen (18.12.2026) */
     #page-von-anfang-an .vaa-stimmen { position: relative; overflow: hidden; }
     #page-von-anfang-an .vaa-stimmen__bild { position: absolute; left: 0; right: 0; top: 0; height: min(980px, 120vw); z-index: 0; pointer-events: none; }
@@ -1044,13 +1053,15 @@
                     <p class="vaa-price-main">505&nbsp;€</p>
                     <p class="vaa-price-note">oder 2&nbsp;×&nbsp;275&nbsp;€ <span class="vaa-nw">per Überweisung</span> <span class="vaa-nw">(zusammen 550&nbsp;€)</span></p>
                     <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 30.&nbsp;Januar beginnen.</p>
-                    <ul class="vaa-price-includes">
-                        <li>10 Live-Sessions — jeden Samstag um 10:00&nbsp;Uhr</li>
-                        <li>10 Video-Impulse, die dich durch die Woche tragen</li>
-                        <li>Digitale Unterrichtsmaterialien als PDF — zum Nachschlagen und Üben</li>
-                        <li>Alle Aufzeichnungen inklusive — nichts verpasst</li>
-                        <li>Kleine Gruppe mit persönlichem Feedback — max.&nbsp;13&nbsp;Teilnehmer</li>
-                        <li>Hilfe beim Finden oder Leihen einer Handpan, falls du noch keine hast</li>
+                    <!-- Wertestapel (Nils, 18.12.2026): Live-Sessions 10 × 100 €, Lern-App mit allen Videos und Übungsmaterial 300 €, PDFs und Aufzeichnungen als Geschenk. Keine Ersparnis nennen. -->
+                    <ul class="vaa-price-includes vaa-werte" data-rf-folge>
+                        <li><span class="vaa-was">10 Live-Sessions, jeden Samstag um 10:00&nbsp;Uhr<small>10 × 100&nbsp;€</small></span><span class="vaa-wert">1.000&nbsp;€</span></li>
+                        <li><span class="vaa-was">Die Lern-App mit allen Videos, Video-Impulsen und Übungsmaterialien</span><span class="vaa-wert">300&nbsp;€</span></li>
+                        <li><span class="vaa-was">Digitale Unterrichtsmaterialien als PDF, zum Nachschlagen und Üben</span><span class="vaa-wert">Geschenk</span></li>
+                        <li><span class="vaa-was">Alle Aufzeichnungen der Live-Sessions, nichts verpasst</span><span class="vaa-wert">Geschenk</span></li>
+                        <li><span class="vaa-was">Kleine Gruppe mit persönlichem Feedback, höchstens 13&nbsp;Menschen</span><span class="vaa-wert">dabei</span></li>
+                        <li><span class="vaa-was">Hilfe beim Finden oder Leihen einer Handpan, falls du noch keine hast</span><span class="vaa-wert">dabei</span></li>
+                        <li class="vaa-summe"><span class="vaa-was">Gesamtwert</span><span class="vaa-wert" data-rf-euro="1300">1.300&nbsp;€</span></li>
                     </ul>
                     <div class="vaa-bonus">
                         <span class="vaa-bonus-label">Ebenfalls dabei</span>
