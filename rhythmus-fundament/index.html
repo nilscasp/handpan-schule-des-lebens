@@ -977,6 +977,14 @@
         #page-rhythmus-fundament .rf-pfeil { transform: rotate(90deg); justify-self: start; margin-left: 0.2rem; }
         #page-rhythmus-fundament .rf-kern__satz { font-size: 1.3rem; }
     }
+
+    /* Werte in den Listen von „Wähle deinen Weg“ (18.12.2026) */
+    #page-rhythmus-fundament .rf-plan__liste--werte .rf-plan__was { flex: 1; }
+    #page-rhythmus-fundament .rf-plan__was small { display: block; margin-top: 0.1rem; color: var(--color-text-muted); font-size: 0.8rem; }
+    #page-rhythmus-fundament .rf-plan__wert { flex-shrink: 0; font-family: var(--font-serif); color: var(--color-accent); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+    #page-rhythmus-fundament .rf-plan__liste li.rf-plan__summe { margin-top: 0.3rem; padding-top: 0.8rem; border-top: 1px solid rgba(212,165,116,0.45); border-bottom: none; }
+    #page-rhythmus-fundament .rf-plan__summe .rf-plan__was { font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-muted); align-self: center; }
+    #page-rhythmus-fundament .rf-plan__summe .rf-plan__wert { font-size: 1.35rem; color: var(--color-text); }
     </style>
 </head>
 <body>
@@ -1636,33 +1644,6 @@
         </section>
 
         <!-- Anmeldung & Bezahlung: Kaufbereich neu (Nils, 11.12.2026): zwei Wege, Live-Gruppe hervorgehoben -->
-        <!-- Was im Kurs steckt (Value-Stack, Nils 17.12.2026). Werte von Nils; gezählt: 44 Tagesvideos (rhythmusfundament-days), 29 Lektionen in der Lern-App (lessons, Stand 29.11.2026). Keine Ersparnis nennen. -->
-        <section class="section-dark tf-wert-section" aria-labelledby="tf-wert-titel">
-            <div class="container-narrow">
-                <h2 class="section-title" id="tf-wert-titel">Was in diesem Kurs steckt</h2>
-                <p class="tf-wert__gruppe">In beiden Wegen</p>
-                <ul class="tf-wert">
-                    <li><span class="tf-wert__was">44 Übungsvideos, eines für jeden Kurstag<small>44 × 30&nbsp;€</small></span><span class="tf-wert__wert">1.320&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">29 Lektionen aus den Live-Sessions<small>29 × 25&nbsp;€</small></span><span class="tf-wert__wert">725&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">Persönliche Begleitung mit mir per WhatsApp, 6,5&nbsp;Wochen</span><span class="tf-wert__wert">250&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">Die Psychologie des Lernens</span><span class="tf-wert__wert">250&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">Das Rhythmus-Fundament-Begleitbuch</span><span class="tf-wert__wert">39&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">Dein digitaler Assistent der Handpan Schule</span><span class="tf-wert__wert">dabei</span></li>
-                </ul>
-                <p class="tf-wert__gruppe">Mit Live-Gruppe dazu</p>
-                <ul class="tf-wert">
-                    <li><span class="tf-wert__was">Vier Live-Calls mit mir und der Gruppe<small>4 × 100&nbsp;€</small></span><span class="tf-wert__wert">400&nbsp;€</span></li>
-                    <li><span class="tf-wert__was">Ein Accountability-Partner, mit dem du die ganze Zeit gehst</span><span class="tf-wert__wert">unbezahlbar</span></li>
-                    <li><span class="tf-wert__was">Du gehst den Weg zur selben Zeit mit einer Gruppe</span><span class="tf-wert__wert">unbezahlbar</span></li>
-                </ul>
-                <div class="tf-wert__summe">
-                    <p><span>Gesamtwert</span><span>2.584&nbsp;€ <small>· mit Live-Gruppe 2.984&nbsp;€</small></span></p>
-                    <p class="tf-wert__preis" data-preisfrist><span>Dein Preis</span><span>279&nbsp;€ <small>· mit Live-Gruppe 399&nbsp;€</small></span></p>
-                    <p class="tf-wert__preis" data-nach-frist hidden><span>Dein Preis</span><span>349&nbsp;€ <small>· mit Live-Gruppe 495&nbsp;€</small></span></p>
-                </div>
-            </div>
-        </section>
-
         <section class="section-dark rf-kauf" id="anmelden">
             <div class="container-narrow rf-kauf__wrap">
                 <p class="rf-kauf__eyebrow">Anmeldung</p>
@@ -1689,12 +1670,15 @@
                         </div>
                         <p class="rf-plan__mikro">Nach der Zahlung sofort freigeschaltet</p>
                         <p class="rf-plan__liste-titel">Das ist dabei</p>
-                        <ul class="rf-plan__liste">
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span>45-tägige Video-Übungsserie, in deinem Tempo</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span><strong>Persönliche Begleitung mit mir per WhatsApp</strong>, 6,5&nbsp;Wochen ab deinem Start</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span>Digitaler Assistent der Handpan Schule: Accountability und Zeitmanagement</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span><strong>Bonus:</strong> Die Psychologie des Lernens</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span>Das Rhythmus-Fundament-Begleitbuch als PDF</span></li>
+                        <!-- Wertestapel in „Wähle deinen Weg“ eingearbeitet (Nils, 18.12.2026). Werte von Nils (17.12.2026); keine Ersparnis nennen. -->
+                        <ul class="rf-plan__liste rf-plan__liste--werte">
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was">44 Übungsvideos, eines für jeden Kurstag, in deinem Tempo<small>44 × 30&nbsp;€</small></span><span class="rf-plan__wert">1.320&nbsp;€</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was">29 Lektionen aus den Live-Sessions<small>29 × 25&nbsp;€</small></span><span class="rf-plan__wert">725&nbsp;€</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was"><strong>Persönliche Begleitung mit mir per WhatsApp</strong>, 6,5&nbsp;Wochen ab deinem Start</span><span class="rf-plan__wert">250&nbsp;€</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was">Digitaler Assistent der Handpan Schule: Accountability und Zeitmanagement</span><span class="rf-plan__wert">dabei</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was"><strong>Bonus:</strong> Die Psychologie des Lernens</span><span class="rf-plan__wert">250&nbsp;€</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span class="rf-plan__was">Das Rhythmus-Fundament-Begleitbuch als PDF</span><span class="rf-plan__wert">39&nbsp;€</span></li>
+                            <li class="rf-plan__summe"><span class="rf-plan__was">Gesamtwert</span><span class="rf-plan__wert">2.584&nbsp;€</span></li>
                         </ul>
                     </article>
 
@@ -1715,12 +1699,13 @@
                         <a href="https://buy.stripe.com/cNi00i95MgQ9aed36L1ZS0h" class="rf-plan__knopf" data-knopf>Live-Gruppe buchen · 399&nbsp;€</a>
                         <p class="rf-plan__mikro">Sofort freigeschaltet, du musst nicht bis zum Start warten</p>
                         <p class="rf-plan__liste-titel">Alles aus „Sofort starten“, dazu</p>
-                        <ul class="rf-plan__liste">
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-video"/></svg><span><strong>Vier Live-Calls mit mir und der Gruppe</strong> in den 6,5&nbsp;Wochen</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-person"/></svg><span><strong>Ein Accountability-Partner</strong>, mit dem du die ganze Zeit gemeinsam gehst</span></li>
-                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-people"/></svg><span>Du gehst den Weg zur selben Zeit mit einer Gruppe</span></li>
+                        <ul class="rf-plan__liste rf-plan__liste--werte">
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-video"/></svg><span class="rf-plan__was"><strong>Vier Live-Calls mit mir und der Gruppe</strong> in den 6,5&nbsp;Wochen<small>4 × 100&nbsp;€</small></span><span class="rf-plan__wert">400&nbsp;€</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-person"/></svg><span class="rf-plan__was"><strong>Ein Accountability-Partner</strong>, mit dem du die ganze Zeit gemeinsam gehst</span><span class="rf-plan__wert">unbezahlbar</span></li>
+                            <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-people"/></svg><span class="rf-plan__was">Du gehst den Weg zur selben Zeit mit einer Gruppe</span><span class="rf-plan__wert">unbezahlbar</span></li>
                             <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-check"/></svg><span>Auch hier dabei: der Bonus „Die Psychologie des Lernens“ und das Begleitbuch als PDF</span></li>
                             <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-play"/></svg><span>Du kannst gleich anfangen und den Weg mit der Gruppe noch einmal gehen</span></li>
+                            <li class="rf-plan__summe"><span class="rf-plan__was">Gesamtwert</span><span class="rf-plan__wert">2.984&nbsp;€</span></li>
                         </ul>
                         <p class="rf-plan__termine">Dreimal im Jahr starte ich eine Runde: 9.&nbsp;Januar, danach 4.&nbsp;April und 11.&nbsp;September 2027.</p>
                     </article>
