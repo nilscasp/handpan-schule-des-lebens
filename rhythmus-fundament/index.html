@@ -1057,14 +1057,6 @@
     @media (max-width: 600px) { #page-rhythmus-fundament a.cta--primary { width: 100%; max-width: 24rem; padding: 1.1rem 1.4rem; font-size: 0.98rem; } }
     #page-rhythmus-fundament .rf-weiter { text-align: center; margin-top: var(--spacing-lg); }
     #page-rhythmus-fundament .rf-weiter__klein { color: var(--color-text-muted); font-size: 0.85rem; margin: 0.8rem 0 0; }
-    /* Countdown in vier Feldern */
-    #page-rhythmus-fundament .rf-uhr { margin: 1.8rem auto 0; }
-    #page-rhythmus-fundament .rf-uhr__titel { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 0.7rem; }
-    #page-rhythmus-fundament .rf-uhr__felder { display: flex; justify-content: center; gap: 0.6rem; }
-    #page-rhythmus-fundament .rf-uhr__feld { display: flex; flex-direction: column; align-items: center; min-width: 4.4rem; padding: 0.7rem 0.4rem 0.55rem; border: 1px solid rgba(212,165,116,0.35); border-radius: 12px; background: rgba(212,165,116,0.06); }
-    #page-rhythmus-fundament .rf-uhr__feld b { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; line-height: 1; color: var(--color-text); font-variant-numeric: tabular-nums; }
-    #page-rhythmus-fundament .rf-uhr__feld small { font-family: var(--font-nav); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-muted); margin-top: 0.35rem; }
-    @media (max-width: 420px) { #page-rhythmus-fundament .rf-uhr__feld { min-width: 3.6rem; } #page-rhythmus-fundament .rf-uhr__feld b { font-size: 1.6rem; } }
     /* Zwei Vertrauenskarten */
     #page-rhythmus-fundament .rf-hero-vertrauen { list-style: none; padding: 0; margin: 1.8rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 36rem; text-align: left; }
     #page-rhythmus-fundament .rf-hero-vertrauen li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); }
@@ -1210,16 +1202,6 @@
                     </button>
                 </div>
                 <a class="cta cta--primary rf-hero-cta" href="#kaufen">Sofort starten</a>
-                <!-- Countdown zur echten Preisfrist; verschwindet am 1.1.2027 -->
-                <div class="rf-uhr" data-preisfrist data-rf-countdown>
-                    <p class="rf-uhr__titel">Jetzige Preise nur bis 31.&nbsp;Dezember</p>
-                    <div class="rf-uhr__felder" aria-hidden="true">
-                        <span class="rf-uhr__feld"><b data-t="d">–</b><small>Tage</small></span>
-                        <span class="rf-uhr__feld"><b data-t="h">–</b><small>Std</small></span>
-                        <span class="rf-uhr__feld"><b data-t="m">–</b><small>Min</small></span>
-                        <span class="rf-uhr__feld"><b data-t="s">–</b><small>Sek</small></span>
-                    </div>
-                </div>
                 <ul class="rf-hero-vertrauen">
                     <!-- Google-Bewertung, geprüft am 18.12.2026: 4,9 bei 24 Rezensionen. Zahl wird nicht automatisch aktualisiert. -->
                     <li class="rf-hero-google"><span class="rf-sterne" aria-hidden="true">★★★★★</span><span><strong>4,9 bei Google</strong><a href="https://share.google/Ba3Udt5Ql1dMFnv4f" target="_blank" rel="noopener">24 Rezensionen lesen</a></span></li>
