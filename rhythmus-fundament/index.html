@@ -1042,6 +1042,39 @@
     /* Platz für die Countdown-Leiste über dem Hero; fällt mit der Leiste weg */
     body:has(.rf-frist) #main-content #page-rhythmus-fundament .page-hero { padding-top: calc(120px + 2.4rem) !important; }
     @media (max-width: 640px) { body:has(.rf-frist) #main-content #page-rhythmus-fundament .page-hero { padding-top: calc(84px + 3.6rem) !important; } }
+    /* === Hero nach acquisition.com-Aufbau und gut sichtbare Kaufknöpfe (18.12.2026) === */
+    #page-rhythmus-fundament .rf-hero-marke { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 0.4rem; }
+    #page-rhythmus-fundament .rf-hero .hero-rhythm-dots { margin: 0 auto 1.4rem; }
+    #page-rhythmus-fundament .rf-hero-ruf { color: var(--color-accent); font-family: var(--font-serif); font-style: italic; font-size: clamp(1.15rem, 2.4vw, 1.5rem); margin: 0 0 0.5rem; }
+    #main-content #page-rhythmus-fundament h1.rf-hero-titel { font-size: clamp(2.1rem, 5.6vw, 3.7rem); line-height: 1.12; max-width: 15em; margin: 0 auto 1.1rem; text-wrap: balance; }
+    #page-rhythmus-fundament .rf-hero-hinweis { color: var(--color-text-muted); font-size: 1.05rem; margin: 0 0 1rem; }
+    #page-rhythmus-fundament .rf-hero .hero-video { margin-bottom: 1.6rem; }
+    #page-rhythmus-fundament [data-nach-frist][hidden] { display: none !important; }
+    /* Kaufknopf: voll gold, groß, leuchtet leicht */
+    #page-rhythmus-fundament a.cta--primary { display: inline-block; background: var(--color-accent); color: #14110d; border: 1px solid var(--color-accent); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.12em; padding: 1.15rem 2.8rem; border-radius: 999px; box-shadow: 0 0 0 1px rgba(212,165,116,0.35), 0 10px 34px rgba(212,165,116,0.28); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; }
+    #page-rhythmus-fundament a.cta--primary:hover, #page-rhythmus-fundament a.cta--primary:focus-visible { background: #e2b887; color: #14110d; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(212,165,116,0.5), 0 14px 44px rgba(212,165,116,0.42); }
+    #page-rhythmus-fundament a.rf-hero-cta { font-size: 1.12rem; padding: 1.3rem 3.4rem; min-width: min(100%, 22rem); }
+    @media (max-width: 600px) { #page-rhythmus-fundament a.cta--primary { width: 100%; max-width: 24rem; padding: 1.1rem 1.4rem; font-size: 0.98rem; } }
+    #page-rhythmus-fundament .rf-weiter { text-align: center; margin-top: var(--spacing-lg); }
+    #page-rhythmus-fundament .rf-weiter__klein { color: var(--color-text-muted); font-size: 0.85rem; margin: 0.8rem 0 0; }
+    /* Countdown in vier Feldern */
+    #page-rhythmus-fundament .rf-uhr { margin: 1.8rem auto 0; }
+    #page-rhythmus-fundament .rf-uhr__titel { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 0.7rem; }
+    #page-rhythmus-fundament .rf-uhr__felder { display: flex; justify-content: center; gap: 0.6rem; }
+    #page-rhythmus-fundament .rf-uhr__feld { display: flex; flex-direction: column; align-items: center; min-width: 4.4rem; padding: 0.7rem 0.4rem 0.55rem; border: 1px solid rgba(212,165,116,0.35); border-radius: 12px; background: rgba(212,165,116,0.06); }
+    #page-rhythmus-fundament .rf-uhr__feld b { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; line-height: 1; color: var(--color-text); font-variant-numeric: tabular-nums; }
+    #page-rhythmus-fundament .rf-uhr__feld small { font-family: var(--font-nav); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-muted); margin-top: 0.35rem; }
+    @media (max-width: 420px) { #page-rhythmus-fundament .rf-uhr__feld { min-width: 3.6rem; } #page-rhythmus-fundament .rf-uhr__feld b { font-size: 1.6rem; } }
+    /* Zwei Vertrauenskarten */
+    #page-rhythmus-fundament .rf-hero-vertrauen { list-style: none; padding: 0; margin: 1.8rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 36rem; text-align: left; }
+    #page-rhythmus-fundament .rf-hero-vertrauen li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); }
+    #page-rhythmus-fundament .rf-hero-vertrauen .rf-ic { flex: none; width: 26px; height: 26px; margin-top: 2px; }
+    #page-rhythmus-fundament .rf-hero-vertrauen span { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; color: var(--color-text-muted); }
+    #page-rhythmus-fundament .rf-hero-vertrauen strong { color: var(--color-text); font-weight: 600; font-size: 0.95rem; }
+    #page-rhythmus-fundament .rf-hero-vertrauen a { color: var(--color-accent); }
+    @media (max-width: 520px) { #page-rhythmus-fundament .rf-hero-vertrauen { grid-template-columns: 1fr; } }
+    #page-rhythmus-fundament .rf-hero-text { color: var(--color-text-muted); font-size: 1.08rem; max-width: 36rem; margin: 1.8rem auto 0; }
+    #page-rhythmus-fundament .rf-hero-spaeter { margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem; }
     </style>
 </head>
 <body>
@@ -1143,10 +1176,14 @@
         </svg>
 
         <!-- Hero -->
-        <section class="page-hero">
+        <section class="page-hero rf-hero">
             <div class="hero-content container-narrow">
-                <h1>Rhythmus Fundament 1.0</h1>
+                <!-- Hero nach Aufbau acquisition.com (Nils, 18.12.2026): Zielgruppe, Versprechen, Video, Knopf, Frist, Vertrauen -->
+                <p class="rf-hero-marke">Rhythmus Fundament 1.0</p>
                 <div class="hero-rhythm-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <p class="rf-hero-ruf">Für alle, die schon Handpan spielen:</p>
+                <h1 class="rf-hero-titel">In 6,5&nbsp;Wochen vom Nachspielen zum freien Spiel.</h1>
+                <p class="rf-hero-hinweis">Das Video unten ist für dich:</p>
                 <!-- Verkaufsvideo (18.12.2026): nennt Preise „bis 31. Dezember“, verschwindet darum mit der Preisfrist -->
                 <div class="hero-video" data-hero-video data-preisfrist data-name="Rhythmus Fundament 1.0">
                     <video playsinline preload="none" poster="/video/rhythmus-fundament-1-0-poster.jpg"
@@ -1159,16 +1196,36 @@
                         <span class="hero-video-label">Nils erklärt den Kurs · 2:44 Min</span>
                     </button>
                 </div>
-                <p class="hero-subtitle">Ein Fundament fürs Leben.</p>
-                <p style="color: var(--color-text-muted); font-size: 1.1rem; margin-top: var(--spacing-md); max-width: 600px; margin-left: auto; margin-right: auto;">
-                    Du spielst Pattern nach — aber frei variieren, Übergänge finden, mit anderen spielen: da wird es unsicher. Genau dafür ist dieser Kurs.
-                </p>
-                <p class="rf-hero-facts">6,5 Wochen · 15 Min am Tag · sofort starten für 279&nbsp;€ · oder mit Live-Gruppe für 399&nbsp;€, dreimal im Jahr</p>
-                <p class="preisfrist" data-preisfrist style="margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem;">Ab 1.&nbsp;Januar 2027: 349&nbsp;€ sofort, 495&nbsp;€ mit Live-Gruppe. Bis 31.&nbsp;Dezember buchst du zu 279&nbsp;€ und 399&nbsp;€.</p>
-                <a class="cta cta--primary" href="#kaufen" style="margin-top: var(--spacing-sm); display: inline-block;">Deinen Weg wählen</a>
-                <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 0.8rem;">
-                    100&nbsp;% Geld-zurück-Garantie
-                </p>
+                <!-- Verkaufsvideo Fassung B (Januar-Preise, ohne Datum): erscheint am 1.1.2027 um 0 Uhr an derselben Stelle (data-nach-frist) -->
+                <div class="hero-video" data-hero-video data-nach-frist hidden data-name="Rhythmus Fundament 1.0">
+                    <video playsinline preload="none" poster="/video/rhythmus-fundament-1-0-b-poster.jpg"
+                           data-src-720="/video/rhythmus-fundament-1-0-b-720.mp4" data-src-540="/video/rhythmus-fundament-1-0-b-540.mp4"
+                           aria-label="Nils Caspar stellt Rhythmus Fundament 1.0 vor, 2:42 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/rhythmus-fundament-1-0-b.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt den Kurs vor, 2:42 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils erklärt den Kurs · 2:42 Min</span>
+                    </button>
+                </div>
+                <a class="cta cta--primary rf-hero-cta" href="#kaufen">Deinen Weg wählen</a>
+                <!-- Countdown zur echten Preisfrist; verschwindet am 1.1.2027 -->
+                <div class="rf-uhr" data-preisfrist data-rf-countdown>
+                    <p class="rf-uhr__titel">Jetzige Preise nur bis 31.&nbsp;Dezember</p>
+                    <div class="rf-uhr__felder" aria-hidden="true">
+                        <span class="rf-uhr__feld"><b data-t="d">–</b><small>Tage</small></span>
+                        <span class="rf-uhr__feld"><b data-t="h">–</b><small>Std</small></span>
+                        <span class="rf-uhr__feld"><b data-t="m">–</b><small>Min</small></span>
+                        <span class="rf-uhr__feld"><b data-t="s">–</b><small>Sek</small></span>
+                    </div>
+                </div>
+                <ul class="rf-hero-vertrauen">
+                    <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-shield"/></svg><span><strong>100&nbsp;% Geld-zurück-Garantie</strong><a href="#garantie">So funktioniert sie</a></span></li>
+                    <li><svg class="rf-ic" aria-hidden="true"><use href="#rf-clock"/></svg><span><strong>6,5 Wochen · 15&nbsp;Min am Tag</strong>Zugang ein ganzes Jahr</span></li>
+                </ul>
+                <p class="rf-hero-text">Du spielst Pattern nach, aber frei variieren, Übergänge finden, mit anderen spielen: da wird es unsicher. Genau dafür ist dieser Kurs.</p>
+                <p class="rf-hero-facts">Sofort starten für 279&nbsp;€ · oder mit Live-Gruppe für 399&nbsp;€, dreimal im Jahr</p>
+                <p class="preisfrist rf-hero-spaeter" data-preisfrist>Ab 1.&nbsp;Januar 2027: 349&nbsp;€ sofort, 495&nbsp;€ mit Live&#8209;Gruppe.</p>
             </div>
         </section>
 
@@ -1227,6 +1284,10 @@
                     Sicherheit im Spiel, Freiheit im Ausdruck.
                     Du gehst den Weg nicht allein: Ich begleite dich. Und wenn du magst, gehst du ihn mit einer Gruppe, die zur selben Zeit denselben Weg geht.
                 </p>
+                <div class="rf-weiter">
+                    <a href="#kaufen" class="cta cta--primary">Deinen Weg wählen</a>
+                    <p class="rf-weiter__klein">100&nbsp;% Geld-zurück-Garantie · sichere Zahlung über Stripe</p>
+                </div>
             </div>
             <!-- Nils spielt im Münchner Rathaus: kurzer Ausschnitt aus dem Musikvideo, oben und unten weich in den Grund. Das Bild ist stumm; „Klang an“ spielt die ganze Tonspur des Videos (2:08) in Schleife, unabhängig vom Bild -->
             <div class="tf-buehne">
@@ -1382,7 +1443,7 @@
                 </div>
 
                 <div style="display: flex; justify-content: center; margin-top: var(--spacing-lg);">
-                    <a href="#kaufen" class="cta cta--primary">Jetzt anmelden</a>
+                    <a href="#kaufen" class="cta cta--primary">Deinen Weg wählen</a>
                 </div>
             </div>
 
@@ -1453,6 +1514,10 @@
                     </div>
 
                 </div>
+                <div class="rf-weiter">
+                    <a href="#kaufen" class="cta cta--primary">Deinen Weg wählen</a>
+                    <p class="rf-weiter__klein">100&nbsp;% Geld-zurück-Garantie · sichere Zahlung über Stripe</p>
+                </div>
             </div>
         </section>
 
@@ -1516,6 +1581,10 @@
                         <text class="tf-ziel" x="498" y="14" text-anchor="end" fill="#D4A574" font-size="12.5">Gewohnheit verankert</text>
                     </svg>
                     <p style="text-align: center; color: var(--color-text-muted); font-size: 0.85rem; font-style: italic; margin-top: 0.6rem;">Aus täglicher Praxis wird Routine — und Routine bleibt.</p>
+                </div>
+                <div class="rf-weiter">
+                    <a href="#kaufen" class="cta cta--primary">Deinen Weg wählen</a>
+                    <p class="rf-weiter__klein">100&nbsp;% Geld-zurück-Garantie · sichere Zahlung über Stripe</p>
                 </div>
             </div>
         </section>
@@ -1588,6 +1657,10 @@
                 <div class="rf-check-list rf-nicht">
                     <div class="rf-check-item"><span class="rf-nicht__zeichen" aria-hidden="true">–</span><span>… du noch nie Handpan gespielt hast. Dann fang mit <a href="/von-anfang-an-handpan-spielen/" style="color: var(--color-accent);">Von Anfang an spielen</a> an.</span></div>
                     <div class="rf-check-item"><span class="rf-nicht__zeichen" aria-hidden="true">–</span><span>… du eine Abkürzung ohne tägliches Üben suchst.</span></div>
+                </div>
+                <div class="rf-weiter">
+                    <a href="#kaufen" class="cta cta--primary">Deinen Weg wählen</a>
+                    <p class="rf-weiter__klein">100&nbsp;% Geld-zurück-Garantie · sichere Zahlung über Stripe</p>
                 </div>
             </div>
         </section>
@@ -2155,7 +2228,7 @@
       if(cb){cb.addEventListener('change',set);}set();
       a.addEventListener('click',function(){var p=cb&&cb.checked;if(window.fbq){fbq('track','InitiateCheckout',{value:+(p?d.plusPreis:d.basisPreis),currency:'EUR',content_name:p?d.plusPixel:d.basisPixel});}});
     });</script>
-    <script>/* Countdown bis 1.1.2027, 0 Uhr deutscher Zeit (= Preisfrist) */(function(){var el=document.querySelector('[data-rf-countdown]');if(!el)return;var ende=Date.UTC(2026,11,31,23),f={d:el.querySelector('[data-t="d"]'),h:el.querySelector('[data-t="h"]'),m:el.querySelector('[data-t="m"]'),s:el.querySelector('[data-t="s"]')};function z(n){return n<10?'0'+n:''+n}function tick(){var r=Math.max(0,Math.floor((ende-Date.now())/1000));if(r===0){el.remove();return}f.d.textContent=Math.floor(r/86400);f.h.textContent=z(Math.floor(r%86400/3600));f.m.textContent=z(Math.floor(r%3600/60));f.s.textContent=z(r%60);setTimeout(tick,1000-Date.now()%1000)}tick();})();</script>
+    <script>/* Countdown bis 1.1.2027, 0 Uhr deutscher Zeit (= Preisfrist); bedient Leiste und Hero */(function(){var ende=Date.UTC(2026,11,31,23);function z(n){return n<10?'0'+n:''+n}document.querySelectorAll('[data-rf-countdown]').forEach(function(el){var f={d:el.querySelector('[data-t="d"]'),h:el.querySelector('[data-t="h"]'),m:el.querySelector('[data-t="m"]'),s:el.querySelector('[data-t="s"]')};function tick(){var r=Math.max(0,Math.floor((ende-Date.now())/1000));if(r===0){el.remove();return}f.d.textContent=Math.floor(r/86400);f.h.textContent=z(Math.floor(r%86400/3600));f.m.textContent=z(Math.floor(r%3600/60));f.s.textContent=z(r%60);setTimeout(tick,1000-Date.now()%1000)}tick();});})();</script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>
 </body>
 </html>
