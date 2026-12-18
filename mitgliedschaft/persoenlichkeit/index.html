@@ -58,6 +58,7 @@
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
     <link rel="stylesheet" href="/css/style.css?v=2026-12-09-nachtrag">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -365,6 +366,11 @@
                 <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
             </div>
         </section>
+        <!-- Nils spielt zu Hause (Musikvideo „Mercury Pan 2“, 1:00–1:19), stumm in Schleife; „Klang an“ spielt die ganze Tonspur (4:06) in Schleife, unabhängig vom Bild -->
+        <div class="tf-buehne"><div class="tf-bild">
+            <video class="tf-film" muted loop playsinline preload="none" poster="/images/stufen-tiefe/stufe1-spiel-poster.webp" width="1600" height="900" aria-label="Nils Caspar spielt Handpan zu Hause"><source src="/video/stufe1-spiel.mp4" type="video/mp4"></video>
+            <audio class="tf-klang" loop preload="none" src="/video/stufe1-klang.m4a?v=2"></audio>
+        </div><button type="button" class="tf-ton" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.2"/></svg><span>Klang an</span></button></div>
         <!-- 2 · Kennst du das? VON in Nils' Worten, dann Stimmen -->
         <section class="section-dark ms-themen-section">
             <div class="container">
@@ -467,7 +473,7 @@
             <div class="container-narrow">
                 <h2 class="section-title">Am Ende des Jahres</h2>
                 <p class="ms-zu-satz">Du gestaltest deinen Fortschritt selbstständig</p>
-                <ul class="ms-zu">
+                <ul class="ms-zu tf-linie-zu" data-tiefe>
                     <li>Du weißt, <b>wer du am Instrument bist</b> und wohin du willst.</li>
                     <li>Du <b>spielst regelmäßig</b>, und es fühlt sich leicht an.</li>
                     <li>Du erlebst <b>tiefe Momente im Flow</b>.</li>
@@ -858,5 +864,6 @@
     })();
     </script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>
+    <script src="/js/stufen-tiefe.js?v=2026-12-17a" defer></script>
 </body>
 </html>

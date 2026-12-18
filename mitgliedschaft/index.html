@@ -58,6 +58,7 @@
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
     <link rel="stylesheet" href="/css/style.css?v=2026-12-09-nachtrag">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
+    <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
     <style>
         /* Übersicht der Stufen: der Jahresweg. Gleiche Bausteine wie die Stufenseiten (ms-*). */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -416,7 +417,7 @@
             <div class="container">
                 <h2 class="section-title">Dein Jahr ist ein Kreis</h2>
                 <p class="ms-sub">In beiden Stufen gehst du viermal im Jahr durch deine drei Themen, jedes Mal tiefer. An jedem Wendepunkt des Jahres kannst du einsteigen.</p>
-                <div class="ms-jahr">
+                <div class="ms-jahr tf-jahr" data-tiefe>
                     <figure class="ms-kreis" style="margin: 0;">
                         <svg viewBox="-60 8 520 384" role="img" aria-labelledby="ms-kreis-titel">
                             <title id="ms-kreis-titel">Das Jahr als Kreis: vier Runden ab 7. Januar, 20. März, 21. Juni und 23. September, in jeder Runde die drei Themen</title>
@@ -430,7 +431,7 @@
                                 .k-mitte { fill: #D4A574; font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 300; font-size: 32px; text-anchor: middle; }
                                 .k-mitte-klein { fill: #A0A0A0; font-family: var(--font-nav), sans-serif; font-size: 12px; letter-spacing: 2.4px; text-anchor: middle; }
                             </style>
-                            <circle cx="200" cy="200" r="140" class="k-ring"/>
+                            <circle cx="200" cy="200" r="140" class="k-ring" pathLength="1" transform="rotate(-90 200 200)"/>
                             <rect x="195" y="55" width="10" height="10" transform="rotate(45 200 60)" class="k-wende"/>
                             <rect x="335" y="195" width="10" height="10" transform="rotate(45 340 200)" class="k-wende"/>
                             <rect x="195" y="335" width="10" height="10" transform="rotate(45 200 340)" class="k-wende"/>
@@ -757,5 +758,6 @@
     })();
     </script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});}</script>
+    <script src="/js/stufen-tiefe.js?v=2026-12-17a" defer></script>
 </body>
 </html>

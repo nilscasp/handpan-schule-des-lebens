@@ -1,0 +1,64 @@
+/* ============================================================
+  RHYTHMUS FUNDAMENT · Bildmomente (17.12.2026), nach dem Prinzip der VAA-Seite
+  Oben läuft ein kurzer Ausschnitt aus dem Musikvideo im Rathaus, stumm, mit Knopf
+  „Klang an“. Beweglich ist sonst nur die Kurve bei „Warum 6,5 Wochen“.
+  Ohne JavaScript und bei „weniger Bewegung“ steht das Standbild und die Kurve ist
+  ganz gezeichnet (--p:1). js/rf-tiefe.js setzt nur --p (0–1) und startet das Video.
+  ============================================================ */
+#page-rhythmus-fundament [data-tiefe] { --p: 1; --rest: calc(1 - var(--p)); }
+
+/* ---------- 1 · Bühne: Nils spielt im Rathaus (Video) ---------- */
+#page-rhythmus-fundament .tf-buehne { position: relative; margin: var(--spacing-lg) 0 0; }
+#page-rhythmus-fundament .tf-bild {
+    position: relative; overflow: hidden; overflow: clip;
+    width: 100%; max-width: 1700px; margin: 0 auto; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 60%, transparent 96%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 60%, transparent 96%);
+}
+#page-rhythmus-fundament .tf-bild .tf-film { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; display: block; background: #0A0E14; }
+#page-rhythmus-fundament .tf-ton {
+    display: flex; align-items: center; gap: 0.5rem; margin: 0 auto 1rem; padding: 0.45rem 1rem;
+    background: rgba(10, 14, 20, 0.72); color: var(--color-accent); border: 1px solid rgba(212, 165, 116, 0.45); border-radius: 2px;
+    font: inherit; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+#page-rhythmus-fundament .tf-ton[hidden] { display: none; }
+#page-rhythmus-fundament .tf-ton:hover, #page-rhythmus-fundament .tf-ton:focus-visible { border-color: var(--color-accent); }
+#page-rhythmus-fundament .tf-ton[aria-pressed="true"] { background: rgba(212, 165, 116, 0.14); }
+#page-rhythmus-fundament .tf-ton .rf-ic { width: 1rem; height: 1rem; margin: 0; }
+#page-rhythmus-fundament .tf-wort { position: relative; z-index: 1; margin-top: clamp(-10rem, -10vw, -3rem); }
+#page-rhythmus-fundament .tf-wort .highlight-box { margin: 0; background: rgba(10, 14, 20, 0.72); text-shadow: 0 1px 14px #0A0E14; }
+@media (max-width: 768px) {
+    #page-rhythmus-fundament .tf-bild { aspect-ratio: 1 / 1; }
+    #page-rhythmus-fundament .tf-bild .tf-film { object-position: 50% 40%; }
+    #page-rhythmus-fundament .tf-wort { margin-top: -4.5rem; }
+}
+
+/* ---------- 2 · Warum 6,5 Wochen: die Kurve zeichnet sich mit ---------- */
+#page-rhythmus-fundament .tf-kurve .tf-linie { stroke-dasharray: 1; stroke-dashoffset: var(--rest); }
+#page-rhythmus-fundament .tf-kurve .tf-flaeche { opacity: var(--p); }
+#page-rhythmus-fundament .tf-kurve .tf-ziel { transition: opacity 0.6s ease; }
+#page-rhythmus-fundament .tf-kurve.tf-aktiv:not(.tf-da) .tf-ziel { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    #page-rhythmus-fundament .tf-kurve .tf-ziel { transition: none; }
+}
+
+/* ---------- 3 · Was in diesem Kurs steckt (Value-Stack) ---------- */
+#page-rhythmus-fundament .tf-wert-section .container-narrow { max-width: 640px; }
+#page-rhythmus-fundament .tf-wert__gruppe { margin: var(--spacing-md) 0 0.4rem; font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); }
+#page-rhythmus-fundament .tf-wert { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(212, 165, 116, 0.35); }
+#page-rhythmus-fundament .tf-wert li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.14); }
+#page-rhythmus-fundament .tf-wert__was { color: var(--color-text); line-height: 1.45; }
+#page-rhythmus-fundament .tf-wert__was small { display: block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.82rem; }
+#page-rhythmus-fundament .tf-wert__wert { flex-shrink: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+#page-rhythmus-fundament .tf-wert__summe { margin-top: var(--spacing-md); padding-top: 1rem; border-top: 1px solid var(--color-accent); }
+#page-rhythmus-fundament .tf-wert__summe p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 0.5rem; }
+#page-rhythmus-fundament .tf-wert__summe p > span:first-child { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-muted); }
+#page-rhythmus-fundament .tf-wert__summe p > span:last-child { font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-text); text-align: right; font-variant-numeric: lining-nums; }
+#page-rhythmus-fundament .tf-wert__summe small { font-size: 0.95rem; color: var(--color-text-muted); }
+#page-rhythmus-fundament .tf-wert__preis > span:last-child { color: var(--color-accent) !important; font-size: 2rem !important; }
+#page-rhythmus-fundament .tf-wert__preis[hidden] { display: none; }
+@media (max-width: 560px) {
+    #page-rhythmus-fundament .tf-wert__summe p { flex-direction: column; gap: 0.1rem; }
+    #page-rhythmus-fundament .tf-wert__summe p > span:last-child { text-align: left; }
+}

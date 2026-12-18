@@ -1,0 +1,57 @@
+/* ============================================================
+  JAHRESWEG · STUFE 1 · STUFE 2 · Bildmomente (17.12.2026), nach dem Prinzip der VAA- und RF-Seite
+  Stufe 1 und 2: nach „Für wen“ ein kurzer Ausschnitt aus einem Musikvideo, stumm, mit Knopf
+  „Klang an“ (ganze bzw. lange Tonspur, eigene Datei). Bei „Am Ende des Jahres“ läuft eine
+  goldene Linie durch die Punkte mit.
+  Übersicht: der Jahreskreis zeichnet sich beim Scrollen, die Linie neben den vier Runden läuft mit.
+  Ohne JavaScript und bei „weniger Bewegung“ steht alles in der Ruhelage (--p:1, Standbild).
+  js/stufen-tiefe.js setzt nur --p (0–1) und startet Bild und Klang.
+  ============================================================ */
+.gravur [data-tiefe] { --p: 1; --rest: calc(1 - var(--p)); }
+
+/* ---------- 1 · Bühne: Nils spielt (Video), Stufe 1 und 2 ---------- */
+.gravur .tf-buehne { position: relative; margin: 0 0 var(--spacing-lg); }
+.gravur .tf-bild {
+    position: relative; overflow: hidden; overflow: clip;
+    width: 100%; max-width: 1700px; margin: 0 auto; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 97%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 97%);
+}
+.gravur .tf-bild .tf-film { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 35%; display: block; background: #0A0E14; }
+#page-stufe-1 .tf-bild .tf-film { filter: brightness(0.82); }
+.gravur .tf-ton {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 0.5rem; margin: clamp(-6rem, -6vw, -2.5rem) auto 0; padding: 0.45rem 1rem;
+    background: rgba(10, 14, 20, 0.72); color: var(--color-accent); border: 1px solid rgba(212, 165, 116, 0.45); border-radius: 2px;
+    font: inherit; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.gravur .tf-ton[hidden] { display: none; }
+.gravur .tf-ton:hover, .gravur .tf-ton:focus-visible { border-color: var(--color-accent); }
+.gravur .tf-ton[aria-pressed="true"] { background: rgba(212, 165, 116, 0.14); }
+.gravur .tf-ton svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+@media (max-width: 768px) {
+    .gravur .tf-bild { aspect-ratio: 1 / 1; }
+    .gravur .tf-ton { margin-top: -2.5rem; }
+}
+
+/* ---------- 2 · Am Ende des Jahres: die Linie läuft durch die Punkte ---------- */
+.gravur .ms-zu.tf-linie-zu { position: relative; }
+.gravur .ms-zu.tf-linie-zu::before {
+    content: ''; position: absolute; left: 5.5px; top: calc(0.4em + 6px); bottom: 1.4em; width: 1px;
+    background: linear-gradient(to bottom, var(--color-accent), rgba(212, 165, 116, 0.35));
+    transform-origin: top; transform: scaleY(var(--p));
+}
+.gravur .ms-zu.tf-linie-zu li::before { transition: opacity 0.5s ease, transform 0.5s ease; }
+.gravur .ms-zu.tf-linie-zu.tf-aktiv li:not(.tf-da)::before { opacity: 0.25; transform: scale(0.6); }
+
+/* ---------- 3 · Übersicht: der Jahreskreis zeichnet sich, die Linie der Runden läuft mit ---------- */
+#page-mitgliedschaft .tf-jahr .k-ring { stroke: #D4A574; stroke-opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: var(--rest); }
+#page-mitgliedschaft .tf-jahr .ms-runden { position: relative; }
+#page-mitgliedschaft .tf-jahr .ms-runden::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--color-accent);
+    transform-origin: top; transform: scaleY(var(--p));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gravur .ms-zu.tf-linie-zu li::before { transition: none; }
+}
