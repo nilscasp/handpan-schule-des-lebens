@@ -1019,6 +1019,11 @@
     /* Schluss */
     #page-rhythmus-fundament .rf-schluss { text-align: center; margin-top: var(--spacing-lg); }
     #page-rhythmus-fundament .rf-schluss__satz { font-family: var(--font-serif); font-weight: 300; font-size: 1.5rem; color: var(--color-text); margin-bottom: var(--spacing-md); }
+
+    /* Schlanker Kopf der freistehenden Seite (18.12.2026): Logo führt zur Startseite, rechts ein Knopf */
+    nav .rf-kopf-cta { margin-left: auto; padding: 0.55rem 1.1rem; border: 1px solid rgba(212,165,116,0.6); border-radius: 2px; color: var(--color-accent); text-decoration: none; font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; transition: background 0.3s ease, color 0.3s ease; }
+    nav .rf-kopf-cta:hover, nav .rf-kopf-cta:focus-visible { background: var(--color-accent); color: var(--color-bg); }
+    @media (max-width: 520px) { nav .logo { font-size: 0; gap: 0; } nav .rf-kopf-cta { font-size: 0.68rem; padding: 0.5rem 0.8rem; } }
     </style>
 </head>
 <body>
@@ -1040,18 +1045,7 @@
         </div>
     </div>
 
-    <!-- Floating Action Buttons: Termine (sekundär) + Jetzt anmelden (primär, in der Ecke) -->
-    <div class="floating-actions" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 90; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end;">
-        <button class="floating-cta" id="calendar-toggle" style="position: static;" aria-label="Termine anzeigen" onclick="toggleCalendarSidebar()">
-            <span class="floating-cta-icon">📅</span>
-            Termine
-        </button>
-        <a href="#kaufen" class="floating-cta cta--primary" style="position: static; font-weight: 600;" aria-label="Jetzt anmelden">
-            <span class="floating-cta-icon">✨</span>
-            Jetzt anmelden
-        </a>
-    </div>
-
+    <!-- Freistehende Landingpage (Nils, 18.12.2026): kein schwebender Termine-/Anmelde-Knopf, kein Angebote-Menü. Die Termine-Leiste bleibt unsichtbar im Code, weil main.js sie bei Esc anspricht. -->
     <!-- Calendar Sidebar -->
     <div class="calendar-backdrop" id="calendar-backdrop" onclick="toggleCalendarSidebar()"></div>
     <aside class="calendar-sidebar" id="calendar-sidebar" aria-label="Kommende Termine">
@@ -1095,38 +1089,7 @@
                 </div>
                 Handpan Schule des Lebens
             </a>
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menü öffnen">☰</button>
-            <ul id="nav-menu">
-                <li class="nav-login-mobil"><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a></li>
-                <li><a href="/" class="nav-link">Start</a></li>
-                <li><a href="/ekstatisches-lernen/" class="nav-link">Ekstatisches Lernen</a></li>
-                <li class="has-dropdown">
-                    <a href="/programm/" class="nav-link">Angebote</a>
-                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Angebote-Untermenü öffnen"><span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
-                    <ul class="nav-dropdown nav-dropdown--groups" role="menu">
-                        <li class="nav-dd-col" role="none">
-                            <p class="nav-dd-heading" aria-hidden="true">Einstieg</p>
-                            <a href="/klangprofil/?utm_source=website&amp;utm_content=menue" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Dein Klangprofil</span><span class="nav-dd-meta">kostenlos · 5 Minuten</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Kurse</p>
-                            <a href="/von-anfang-an-handpan-spielen/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Von Anfang an spielen</span><span class="nav-dd-meta">10 Wochen live · Anfänger</span></a>
-                            <a href="/rhythmus-fundament/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Rhythmus Fundament 1.0</span><span class="nav-dd-meta">Videokurs · 6,5 Wochen</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Vor Ort</p>
-                            <a href="/retreats/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Retreats</span><span class="nav-dd-meta">2–3 Tage · Warteliste</span></a>
-                        </li>
-                        <li class="nav-dd-col" role="none">
-                            <p class="nav-dd-heading" aria-hidden="true">Der Jahresweg</p>
-                            <a href="/mitgliedschaft/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Der Jahresweg</span><span class="nav-dd-meta">ein Jahr · zwei Stufen</span></a>
-                            <a href="/mitgliedschaft/persoenlichkeit/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Stufe 1 · Persönlichkeit</span><span class="nav-dd-meta">dranbleiben und mit Freude üben</span></a>
-                            <a href="/mitgliedschaft/seele/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Stufe 2 · Seele</span><span class="nav-dd-meta">spielen, was dich und andere berührt</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Einzeln begleitet</p>
-                            <a href="/kaufberatung/" class="nav-dropdown-link" role="menuitem"><span class="nav-dd-title">Kaufberatung</span><span class="nav-dd-meta">vor dem Instrumentenkauf</span></a>
-                        </li>
-                        <li class="nav-dd-all" role="none"><a href="/programm/" class="nav-dropdown-link nav-dd-all-link" role="menuitem">Das gesamte Programm und die Konzeption →</a></li>
-                    </ul>
-                </li>
-                <li><a href="/instrumente/" class="nav-link">Instrumente</a></li>
-            </ul>
-            <div class="nav-konto"><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a></div>
+            <a href="#kaufen" class="rf-kopf-cta">Deinen Weg wählen</a>
         </div>
     </nav>
 
@@ -1159,7 +1122,6 @@
         <!-- Hero -->
         <section class="page-hero">
             <div class="hero-content container-narrow">
-                <a href="/programm/" class="detail-back">← Zurück zu den Angeboten</a>
                 <h1>Rhythmus Fundament 1.0</h1>
                 <div class="hero-rhythm-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
                 <p class="hero-subtitle">Ein Fundament fürs Leben.</p>
