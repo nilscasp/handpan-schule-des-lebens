@@ -512,6 +512,13 @@
     #page-von-anfang-an .vaa-hero > .detail-back { grid-area: back; padding: 0.85rem 0; margin: -0.85rem 0 calc(var(--spacing-md) - 0.85rem); }
     #page-von-anfang-an .vaa-hero > h1 { grid-area: h1; }
     #page-von-anfang-an .vaa-hero > .hero-video { grid-area: video; justify-self: stretch; width: auto; margin-bottom: 0; }
+    /* Verkaufsvideo 2027: Abspielknopf unter dem Gesicht statt in der Mitte (wie RF-Seite) */
+    #page-von-anfang-an .hero-video-play { justify-content: flex-end; gap: 0.7rem; padding: 0 1rem 1.6rem; }
+    @media (max-width: 640px) {
+        #page-von-anfang-an .hero-video-play { gap: 0.5rem; padding-bottom: 0.8rem; }
+        #page-von-anfang-an .hero-video-btn { width: 58px; height: 58px; }
+        #page-von-anfang-an .hero-video-btn svg { width: 22px; height: 22px; margin-left: 4px; }
+    }
     #page-von-anfang-an .vaa-hero > .vaa-hero-cta { grid-area: cta; margin-top: var(--spacing-md); }
     #page-von-anfang-an .vaa-hero > .vaa-hero-termin { grid-area: termin; margin: 0.8rem 0 0; color: var(--color-text-muted); font-size: 0.9rem; }
     #page-von-anfang-an .vaa-hero > .hero-subtitle { grid-area: sub; margin: var(--spacing-md) 0 0; font-size: min(clamp(1.2rem, 2.5vw, 1.8rem), 4.6vw); }
@@ -654,13 +661,28 @@
             <div class="hero-content container-narrow vaa-hero">
                 <a href="/programm/" class="detail-back">← Zurück zu den Angeboten</a>
                 <h1>Von Anfang an spielen</h1>
-                <div class="hero-video" data-hero-video data-name="Von Anfang an spielen">
-                    <video playsinline preload="none" poster="/video/von-anfang-an-poster-2027.jpg"
-                           data-src-720="/video/von-anfang-an-720.mp4" data-src-540="/video/von-anfang-an-540.mp4"
-                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen" vor — 2 Minuten"></video>
-                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2 Minuten">
+                <!-- Verkaufsvideo (18.12.2026, Fassung a): nennt 505 € bis 31. Dezember, verschwindet darum mit der Preisfrist -->
+                <div class="hero-video" data-hero-video data-preisfrist data-name="Von Anfang an spielen">
+                    <video playsinline preload="none" poster="/video/von-anfang-an-2027-a-poster.jpg"
+                           data-src-720="/video/von-anfang-an-2027-a-720.mp4" data-src-540="/video/von-anfang-an-2027-a-540.mp4"
+                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen“ vor, 2:22 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/von-anfang-an-2027-a.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2:22 Minuten">
                         <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                        <span class="hero-video-label">Nils erklärt das Programm · 2 Min</span>
+                        <span class="hero-video-label">Nils erklärt das Programm · 2:22 Min</span>
+                    </button>
+                </div>
+                <!-- Verkaufsvideo Fassung b (ohne Preis): erscheint am 1.1.2027 um 0 Uhr an derselben Stelle (data-nach-frist) -->
+                <div class="hero-video" data-hero-video data-nach-frist hidden data-name="Von Anfang an spielen">
+                    <video playsinline preload="none" poster="/video/von-anfang-an-2027-b-poster.jpg"
+                           data-src-720="/video/von-anfang-an-2027-b-720.mp4" data-src-540="/video/von-anfang-an-2027-b-540.mp4"
+                           aria-label="Nils Caspar stellt das Programm „Von Anfang an spielen“ vor, 2:20 Minuten">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/von-anfang-an-2027-b.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt das Programm vor, 2:20 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils erklärt das Programm · 2:20 Min</span>
                     </button>
                 </div>
                 <p class="hero-subtitle"><span style="white-space: nowrap;">Frei und losgelöst spielen lernen —</span><br><span style="white-space: nowrap;">von der ersten Berührung an.</span></p>
