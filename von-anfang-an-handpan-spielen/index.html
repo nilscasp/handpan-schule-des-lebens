@@ -555,6 +555,7 @@
 
     /* === Brücke „Kennst du das?“ → „Das eigentliche Problem“ → „Worum geht's?“ (wie RF) === */
     #page-von-anfang-an .vaa-intro { color: var(--color-text-muted); margin: 0 auto var(--spacing-md); max-width: 640px; text-align: center; }
+    #page-von-anfang-an .vaa-moment-fakten { margin-top: calc(-1 * var(--spacing-lg) + 0.6rem); margin-bottom: var(--spacing-lg); font-size: 0.95rem; color: rgba(212,165,116,0.9); }
     #page-von-anfang-an .vaa-symptome { position: relative; list-style: none; padding: 0 0 0 2.2rem; margin: 0 auto var(--spacing-lg); max-width: 580px; display: flex; flex-direction: column; gap: 1.5rem; }
     #page-von-anfang-an .vaa-symptome::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: linear-gradient(180deg, rgba(158,170,188,0.15), rgba(212,165,116,0.75), rgba(212,165,116,0.15)); }
     #page-von-anfang-an .vaa-symptome li { position: relative; font-size: 1.08rem; line-height: 1.65; color: rgba(232,228,220,0.9); }
@@ -610,8 +611,8 @@
         .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-pfeil { transform: rotate(90deg) translateX(-8px); }
         .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-pfeil { transform: rotate(90deg); }
     }
-    .rf-bewegt #page-von-anfang-an [data-rf-kern] { opacity: 0; transform: scale(0.98); box-shadow: 0 0 0 rgba(212,165,116,0); transition: opacity 0.9s ease, transform 0.9s ease, box-shadow 1.6s ease 0.5s; }
-    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da { opacity: 1; transform: none; box-shadow: 0 0 46px rgba(212,165,116,0.10); }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern] { opacity: 0; transform: scale(0.98); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da { opacity: 1; transform: none; }
     .rf-bewegt #page-von-anfang-an [data-rf-kern] .vaa-kern__satz { transition: color 1.4s ease 0.6s; color: #AEB6C2; }
     .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da .vaa-kern__satz { color: var(--color-text); }
     .rf-bewegt #page-von-anfang-an [data-rf-scharnier] span { transform: scaleY(var(--p, 0)); }
@@ -772,8 +773,8 @@
             </div>
         </section>
 
-        <!-- Kennst du das? → Das eigentliche Problem → Worum geht's? (Brücke wie /rhythmus-fundament/, 18.12.2026)
-             Die vier Zeilen sind Nils' Diktat vom 17.10.2026; jede bekommt ihr Gegenüber in „Worum geht's?“. -->
+        <!-- Kennst du das? → Das eigentliche Problem → Spiel, das aus dem Moment entsteht (18.12.2026; „Worum geht's?“ mit Von → Zu am 19.12.2026 auf Nils' Wunsch ersetzt)
+             Die vier Zeilen sind Nils' Diktat vom 17.10.2026. -->
         <section class="section-dark vaa-bruecke-oben">
             <div class="container-narrow">
                 <h2 class="section-title">Kennst du das?</h2>
@@ -793,19 +794,39 @@
             <div class="vaa-scharnier" aria-hidden="true" data-rf-scharnier><span></span></div>
         </section>
 
-        <!-- Worum geht's? -->
-        <section class="section-light vaa-bruecke-unten">
+        <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026; ersetzt seit 19.12.2026 „Worum geht's?“ direkt nach dem Problem, Nils) -->
+        <section class="section-light">
             <div class="container-narrow">
-                <h2 class="section-title">Worum geht's?</h2>
-                <p class="vaa-intro">
-                    In 10&nbsp;Wochen legst du diesen Anfang: jeden Samstag live mit mir, in einer kleinen Gruppe, ohne Vorwissen und ohne Noten. Dann sieht dein Spiel so aus:
+                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
+                <p class="section-intro">
+                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
+                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
                 </p>
-                <ol class="vaa-vonzu" data-rf-folge>
-                    <li><span class="vaa-von">Nicht wissen, wo du anfangen sollst</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Jede Woche ein klarer nächster Schritt, vom ersten Ton an</span></li>
-                    <li><span class="vaa-von">Druck und hohe Erwartungen</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ein Raum, in dem du so sein kannst, wie du bist, ohne Wertung</span></li>
-                    <li><span class="vaa-von">Angst vor Fehlern</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ausprobieren und erforschen, was aus dir selbst kommen will</span></li>
-                    <li><span class="vaa-von">Nachmachen, richtig und falsch</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Eigene Stücke mit Anfang, Mitte und Ende, in deinem Ausdruck</span></li>
-                </ol>
+                <p class="vaa-intro vaa-moment-fakten">In 10&nbsp;Wochen legst du diesen Anfang: jeden Samstag live mit mir, in einer kleinen Gruppe, ohne Vorwissen und ohne Noten.</p>
+            </div>
+            <div class="tf-moment">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Ein Spielweg und ein Lernweg</h3>
+                        <p>Du lernst nicht nur spielen, sondern auch, wie du lernst: gefühlvoll und in Verbindung
+                           mit deiner eigenen kreativen Kraft. So entwickelst du einen freien Lernstil, indem du
+                           dein eigenes Interesse entdeckst.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Eine künstlerische Haltung</h3>
+                        <p>Es geht darum, wie du an die Sache herangehst. Du wartest nicht, bis du „gut genug" bist:
+                           Vom ersten Ton an erforschst du, was aus dir selbst kommen will.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Technik, ganz neu aufbereitet</h3>
+                        <p>Anschlag, Klang, Rhythmus-Gefühl, Orientierung auf dem Instrument: Ich habe das Material so
+                           aufbereitet, dass du die technischen Grundlagen ganz einfach verstehst, sofort anwendest
+                           und mit deiner Intuition verbindest. <span class="vaa-satz">Ohne Vorwissen, ohne Noten.</span></p>
+                    </div>
+                </div>
+                <img class="tf-see" src="/images/optimized/spielszene-see-profil.webp" width="533" height="800" alt="Nils Caspar spielt Handpan in der Natur am See" loading="lazy" decoding="async">
+            </div>
+            <div class="container-narrow">
                 <div class="vaa-weiter">
                     <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
                     <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
@@ -913,45 +934,6 @@
                     .vaa-voice figcaption small{display:block;margin-top:0.35rem;font-family:var(--font-sans);font-size:0.85rem;line-height:1.45;letter-spacing:0;text-transform:none;color:var(--color-text-muted);}
                     .vaa-voice figcaption span{font-family:var(--font-sans);letter-spacing:0.04em;color:var(--color-text-muted);}
                 </style>
-                <div class="vaa-weiter">
-                    <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
-                    <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026) -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
-                <p class="section-intro">
-                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
-                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
-                </p>
-            </div>
-            <div class="tf-moment">
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>Ein Spielweg und ein Lernweg</h3>
-                        <p>Du lernst nicht nur spielen, sondern auch, wie du lernst: gefühlvoll und in Verbindung
-                           mit deiner eigenen kreativen Kraft. So entwickelst du einen freien Lernstil, indem du
-                           dein eigenes Interesse entdeckst.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Eine künstlerische Haltung</h3>
-                        <p>Es geht darum, wie du an die Sache herangehst. Du wartest nicht, bis du „gut genug" bist:
-                           Vom ersten Ton an erforschst du, was aus dir selbst kommen will.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Technik, ganz neu aufbereitet</h3>
-                        <p>Anschlag, Klang, Rhythmus-Gefühl, Orientierung auf dem Instrument: Ich habe das Material so
-                           aufbereitet, dass du die technischen Grundlagen ganz einfach verstehst, sofort anwendest
-                           und mit deiner Intuition verbindest. <span class="vaa-satz">Ohne Vorwissen, ohne Noten.</span></p>
-                    </div>
-                </div>
-                <img class="tf-see" src="/images/optimized/spielszene-see-profil.webp" width="533" height="800" alt="Nils Caspar spielt Handpan in der Natur am See" loading="lazy" decoding="async">
-            </div>
-            <div class="container-narrow">
                 <div class="vaa-weiter">
                     <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
                     <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
