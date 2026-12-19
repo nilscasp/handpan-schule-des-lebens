@@ -567,6 +567,13 @@
     #page-von-anfang-an .vaa-kern__text { color: var(--color-text-muted); margin: 0 auto; max-width: 560px; line-height: 1.65; }
     #page-von-anfang-an .vaa-scharnier { display: flex; justify-content: center; margin-top: var(--spacing-lg); }
     #page-von-anfang-an .vaa-scharnier span { display: block; width: 1px; height: 140px; background: linear-gradient(180deg, rgba(158,170,188,0.5), rgba(212,165,116,0.9)); box-shadow: 0 0 12px rgba(212,165,116,0.35); transform-origin: top; }
+    /* Übergang Problem → Moment kürzer und mit Satz (Nils 19.12.2026) */
+    #page-von-anfang-an .vaa-bruecke-oben { padding-bottom: 0; }
+    #page-von-anfang-an .vaa-bruecke-oben .vaa-scharnier { margin-top: 3rem; }
+    #page-von-anfang-an .vaa-bruecke-oben .vaa-scharnier span { height: 90px; }
+    #page-von-anfang-an .vaa-moment-oben { padding-top: 1.4rem; }
+    #page-von-anfang-an .vaa-moment-oben::before { content: none; }
+    #page-von-anfang-an .vaa-ueberleitung { text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.2rem; color: #E7C49A; margin: 0 auto 0.9rem; }
     #page-von-anfang-an .vaa-vonzu { list-style: none; padding: 0; margin: 0 auto; max-width: 620px; display: flex; flex-direction: column; }
     #page-von-anfang-an .vaa-vonzu li { display: grid; grid-template-columns: 1fr; gap: 0.35rem; text-align: center; padding: 1.3rem 0.5rem; }
     #page-von-anfang-an .vaa-vonzu li + li { border-top: 1px solid; border-image: linear-gradient(90deg, transparent 30%, rgba(212,165,116,0.45), transparent 70%) 1; }
@@ -794,8 +801,9 @@
         </section>
 
         <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026; ersetzt seit 19.12.2026 „Worum geht's?“ direkt nach dem Problem, Nils) -->
-        <section class="section-light">
+        <section class="section-light vaa-moment-oben">
             <div class="container-narrow">
+                <p class="vaa-ueberleitung">Und genau hier setzt dieser Kurs an.</p>
                 <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
                 <p class="section-intro">
                     Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
