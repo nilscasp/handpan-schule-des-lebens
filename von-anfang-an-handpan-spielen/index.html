@@ -222,7 +222,7 @@
     }
     #page-von-anfang-an .vaa-price-includes {
         list-style: none;
-        max-width: 400px;
+        max-width: 440px;
         margin: 1.4rem auto 0;
         padding: 0;
         text-align: left;
@@ -555,27 +555,47 @@
 
     /* === Brücke „Kennst du das?“ → „Das eigentliche Problem“ → „Worum geht's?“ (wie RF) === */
     #page-von-anfang-an .vaa-intro { color: var(--color-text-muted); margin: 0 auto var(--spacing-md); max-width: 640px; text-align: center; }
-    #page-von-anfang-an .vaa-symptome { list-style: none; padding: 0; margin: 0 auto var(--spacing-lg); max-width: 640px; display: flex; flex-direction: column; gap: 0.7rem; }
-    #page-von-anfang-an .vaa-symptome li { position: relative; padding: 0.95rem 1.2rem 0.95rem 2.6rem; border: 1px solid rgba(158,170,188,0.22); border-radius: 12px; background: rgba(158,170,188,0.05); color: var(--color-text); line-height: 1.55; }
-    #page-von-anfang-an .vaa-symptome li::before { content: ""; position: absolute; left: 1.1rem; top: 1.45rem; width: 7px; height: 7px; border-radius: 50%; background: rgba(158,170,188,0.6); }
-    #page-von-anfang-an .vaa-symptome strong { color: var(--color-text); }
-    #page-von-anfang-an .vaa-kern { max-width: 640px; margin: 0 auto; padding: 1.8rem 1.6rem; border: 1px solid rgba(212,165,116,0.35); border-radius: 16px; background: rgba(212,165,116,0.05); text-align: center; }
+    #page-von-anfang-an .vaa-symptome { position: relative; list-style: none; padding: 0 0 0 2.2rem; margin: 0 auto var(--spacing-lg); max-width: 580px; display: flex; flex-direction: column; gap: 1.5rem; }
+    #page-von-anfang-an .vaa-symptome::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: linear-gradient(180deg, rgba(158,170,188,0.15), rgba(212,165,116,0.75), rgba(212,165,116,0.15)); }
+    #page-von-anfang-an .vaa-symptome li { position: relative; font-size: 1.08rem; line-height: 1.65; color: rgba(232,228,220,0.9); }
+    #page-von-anfang-an .vaa-symptome li::before { content: ""; position: absolute; left: -1.75rem; top: 0.55rem; width: 9px; height: 9px; border-radius: 50%; transform: translateX(-50%); background: #0A0E14; border: 1px solid rgba(212,165,116,0.85); box-shadow: 0 0 8px rgba(212,165,116,0.4); }
+    #page-von-anfang-an .vaa-symptome strong { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: #E7C49A; }
+    #page-von-anfang-an .vaa-kern { max-width: 640px; margin: 0 auto; padding: 1rem 0.5rem 0; text-align: center; }
     #page-von-anfang-an .vaa-kern__label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(212,165,116,0.85); margin: 0 0 0.6rem; }
-    #page-von-anfang-an .vaa-kern__satz { font-family: var(--font-serif); font-weight: 300; font-size: 1.55rem; line-height: 1.3; color: var(--color-text); margin: 0 auto 0.9rem; max-width: 520px; text-wrap: balance; }
+    #page-von-anfang-an .vaa-kern__label::before, #page-von-anfang-an .vaa-kern__label::after { content: ""; display: inline-block; vertical-align: middle; width: 22px; height: 1px; margin: 0 0.6rem; background: rgba(212,165,116,0.6); }
+    #page-von-anfang-an .vaa-kern__satz { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.55rem; line-height: 1.3; color: var(--color-text); margin: 0 auto 0.9rem; max-width: 520px; text-wrap: balance; }
     #page-von-anfang-an .vaa-kern__text { color: var(--color-text-muted); margin: 0 auto; max-width: 560px; line-height: 1.65; }
     #page-von-anfang-an .vaa-scharnier { display: flex; justify-content: center; margin-top: var(--spacing-lg); }
     #page-von-anfang-an .vaa-scharnier span { display: block; width: 1px; height: 140px; background: linear-gradient(180deg, rgba(158,170,188,0.5), rgba(212,165,116,0.9)); box-shadow: 0 0 12px rgba(212,165,116,0.35); transform-origin: top; }
-    #page-von-anfang-an .vaa-vonzu { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: flex; flex-direction: column; gap: 0.7rem; }
-    #page-von-anfang-an .vaa-vonzu li { display: grid; grid-template-columns: 1fr auto 1.25fr; gap: 1rem; align-items: center; padding: 0.95rem 1.2rem; border: 1px solid rgba(212,165,116,0.22); border-radius: 12px; background: rgba(212,165,116,0.04); }
-    #page-von-anfang-an .vaa-von { color: var(--color-text-muted); }
-    #page-von-anfang-an .vaa-pfeil { color: var(--color-accent); font-size: 1.2rem; }
-    #page-von-anfang-an .vaa-zu { color: var(--color-text); font-weight: 500; }
+    #page-von-anfang-an .vaa-vonzu { list-style: none; padding: 0; margin: 0 auto; max-width: 620px; display: flex; flex-direction: column; }
+    #page-von-anfang-an .vaa-vonzu li { display: grid; grid-template-columns: 1fr; gap: 0.35rem; text-align: center; padding: 1.3rem 0.5rem; }
+    #page-von-anfang-an .vaa-vonzu li + li { border-top: 1px solid; border-image: linear-gradient(90deg, transparent 30%, rgba(212,165,116,0.45), transparent 70%) 1; }
+    #page-von-anfang-an .vaa-von { color: var(--color-text-muted); font-size: 0.95rem; letter-spacing: 0.02em; }
+    #page-von-anfang-an .vaa-pfeil { font-size: 0; line-height: 0; }
+    #page-von-anfang-an .vaa-pfeil::before { content: ""; display: block; width: 1px; height: 18px; margin: 0.1rem auto; background: linear-gradient(180deg, rgba(212,165,116,0.2), rgba(212,165,116,0.9)); }
+    #page-von-anfang-an .vaa-zu { color: var(--color-text); font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.2rem; line-height: 1.4; }
     @media (max-width: 640px) {
-        #page-von-anfang-an .vaa-vonzu li { grid-template-columns: 1fr; gap: 0.25rem; text-align: center; }
-        #page-von-anfang-an .vaa-pfeil { transform: rotate(90deg); }
         #page-von-anfang-an .vaa-kern__satz { font-size: 1.3rem; }
     }
     #page-von-anfang-an .vaa-stimmen .vaa-voices { margin-top: 0; }
+    /* Wertestapel im Kaufkasten (18.12.2026, wie RF „Wähle deinen Weg“) */
+    #page-von-anfang-an .vaa-werte li { display: flex; gap: 0.8rem; align-items: flex-start; text-align: left; }
+    #page-von-anfang-an .vaa-werte .vaa-was { flex: 1; }
+    #page-von-anfang-an .vaa-werte .vaa-was small { display: block; margin-top: 0.1rem; color: var(--color-text-muted); font-size: 0.8rem; }
+    #page-von-anfang-an .vaa-werte .vaa-wert { flex-shrink: 0; font-family: var(--font-serif); color: var(--color-accent); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+    #page-von-anfang-an .vaa-werte li.vaa-summe { margin-top: 0.4rem; padding-top: 0.8rem; border-top: 1px solid rgba(212,165,116,0.45); }
+    #page-von-anfang-an .vaa-werte li.vaa-summe::before { content: none; }
+    #page-von-anfang-an .vaa-werte .vaa-summe .vaa-was { font-family: var(--font-nav); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-muted); align-self: center; }
+    #page-von-anfang-an .vaa-werte .vaa-summe .vaa-wert { font-size: 1.35rem; color: var(--color-text); }
+    /* Hände-Bild als Hintergrund der Stimmen (18.12.2026) */
+    #page-von-anfang-an .vaa-stimmen { position: relative; overflow: hidden; }
+    #page-von-anfang-an .vaa-stimmen__bild { position: absolute; left: 0; right: 0; top: 0; height: min(980px, 120vw); z-index: 0; pointer-events: none; }
+    #page-von-anfang-an .vaa-stimmen__bild img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; opacity: 0.75; }
+    #page-von-anfang-an .vaa-stimmen__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0A0E14 0%, rgba(10,14,20,0.25) 22%, rgba(10,14,20,0.45) 55%, #0A0E14 100%); }
+    #page-von-anfang-an .vaa-stimmen > .container-narrow { position: relative; z-index: 1; }
+    #page-von-anfang-an .vaa-stimmen__wunsch { text-align: center; margin: clamp(1.5rem, 5vw, 4.5rem) auto var(--spacing-md); }
+    #page-von-anfang-an .vaa-stimmen__wunsch .mirror-wish { margin: 0 auto 1rem; text-shadow: 0 1px 18px #0A0E14, 0 0 4px #0A0E14; }
+    #page-von-anfang-an .vaa-stimmen__wunsch .mirror-close { border-left: 0; padding-left: 0; text-shadow: 0 1px 12px #0A0E14; }
 
     /* === Bewegung (js/rf-bewegung.js setzt rf-bewegt; ohne JS und bei „weniger Bewegung“ steht alles fertig da) === */
     .rf-bewegt #page-von-anfang-an [data-rf-folge] > * { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1); transition-delay: calc(var(--i, 0) * 160ms); }
@@ -590,8 +610,8 @@
         .rf-bewegt #page-von-anfang-an .vaa-vonzu .vaa-pfeil { transform: rotate(90deg) translateX(-8px); }
         .rf-bewegt #page-von-anfang-an .vaa-vonzu.rf-da .vaa-pfeil { transform: rotate(90deg); }
     }
-    .rf-bewegt #page-von-anfang-an [data-rf-kern] { opacity: 0; transform: scale(0.98); box-shadow: 0 0 0 rgba(212,165,116,0); transition: opacity 0.9s ease, transform 0.9s ease, box-shadow 1.6s ease 0.5s; }
-    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da { opacity: 1; transform: none; box-shadow: 0 0 46px rgba(212,165,116,0.10); }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern] { opacity: 0; transform: scale(0.98); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da { opacity: 1; transform: none; }
     .rf-bewegt #page-von-anfang-an [data-rf-kern] .vaa-kern__satz { transition: color 1.4s ease 0.6s; color: #AEB6C2; }
     .rf-bewegt #page-von-anfang-an [data-rf-kern].rf-da .vaa-kern__satz { color: var(--color-text); }
     .rf-bewegt #page-von-anfang-an [data-rf-scharnier] span { transform: scaleY(var(--p, 0)); }
@@ -752,8 +772,8 @@
             </div>
         </section>
 
-        <!-- Kennst du das? → Das eigentliche Problem → Worum geht's? (Brücke wie /rhythmus-fundament/, 18.12.2026)
-             Die vier Zeilen sind Nils' Diktat vom 17.10.2026; jede bekommt ihr Gegenüber in „Worum geht's?“. -->
+        <!-- Kennst du das? → Das eigentliche Problem → Spiel, das aus dem Moment entsteht (18.12.2026; „Worum geht's?“ mit Von → Zu am 19.12.2026 auf Nils' Wunsch ersetzt)
+             Die vier Zeilen sind Nils' Diktat vom 17.10.2026. -->
         <section class="section-dark vaa-bruecke-oben">
             <div class="container-narrow">
                 <h2 class="section-title">Kennst du das?</h2>
@@ -773,41 +793,56 @@
             <div class="vaa-scharnier" aria-hidden="true" data-rf-scharnier><span></span></div>
         </section>
 
-        <!-- Worum geht's? -->
-        <section class="section-light vaa-bruecke-unten">
+        <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026; ersetzt seit 19.12.2026 „Worum geht's?“ direkt nach dem Problem, Nils) -->
+        <section class="section-light">
             <div class="container-narrow">
-                <h2 class="section-title">Worum geht's?</h2>
-                <p class="vaa-intro">
-                    In 10&nbsp;Wochen legst du diesen Anfang: jeden Samstag live mit mir, in einer kleinen Gruppe, ohne Vorwissen und ohne Noten. Dann sieht dein Spiel so aus:
+                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
+                <p class="section-intro">
+                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
+                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
                 </p>
-                <ol class="vaa-vonzu" data-rf-folge>
-                    <li><span class="vaa-von">Nicht wissen, wo du anfangen sollst</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Jede Woche ein klarer nächster Schritt, vom ersten Ton an</span></li>
-                    <li><span class="vaa-von">Druck und hohe Erwartungen</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ein Raum, in dem du so sein kannst, wie du bist, ohne Wertung</span></li>
-                    <li><span class="vaa-von">Angst vor Fehlern</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Ausprobieren und erforschen, was aus dir selbst kommen will</span></li>
-                    <li><span class="vaa-von">Nachmachen, richtig und falsch</span><span class="vaa-pfeil" aria-hidden="true">→</span><span class="vaa-zu">Eigene Stücke mit Anfang, Mitte und Ende, in deinem Ausdruck</span></li>
-                </ol>
+            </div>
+            <div class="tf-moment">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Ein Spielweg und ein Lernweg</h3>
+                        <p>Du lernst nicht nur spielen, sondern auch, wie du lernst: gefühlvoll und in Verbindung
+                           mit deiner eigenen kreativen Kraft. So entwickelst du einen freien Lernstil, indem du
+                           dein eigenes Interesse entdeckst.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Eine künstlerische Haltung</h3>
+                        <p>Es geht darum, wie du an die Sache herangehst. Du wartest nicht, bis du „gut genug" bist:
+                           Vom ersten Ton an erforschst du, was aus dir selbst kommen will.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Technik, ganz neu aufbereitet</h3>
+                        <p>Anschlag, Klang, Rhythmus-Gefühl, Orientierung auf dem Instrument: Ich habe das Material so
+                           aufbereitet, dass du die technischen Grundlagen ganz einfach verstehst, sofort anwendest
+                           und mit deiner Intuition verbindest. <span class="vaa-satz">Ohne Vorwissen, ohne Noten.</span></p>
+                    </div>
+                </div>
+                <img class="tf-see" src="/images/optimized/spielszene-see-profil.webp" width="533" height="800" alt="Nils Caspar spielt Handpan in der Natur am See" loading="lazy" decoding="async">
+            </div>
+            <div class="container-narrow">
                 <div class="vaa-weiter">
                     <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
                     <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
-                </div>
-            </div>
-            <!-- Die Hände an der Handpan: das Originalfoto, oben und unten weich in den Grund -->
-            <div class="tf-buehne">
-                <div class="tf-bild">
-                    <img src="/images/optimized/hero-handpan-2-1920.webp" srcset="/images/optimized/hero-handpan-2-1280.webp 1280w, /images/optimized/hero-handpan-2-1920.webp 1920w" sizes="(max-width: 768px) 138vw, min(100vw, 1700px)" width="1920" height="1280" alt="Zwei Hände nähern sich der Mitte einer Handpan" loading="lazy" decoding="async">
-                </div>
-                <div class="container-narrow tf-wort">
-                    <div class="vaa-mirror">
-                        <p class="mirror-wish">Und kennst du diesen Wunsch — <strong>deiner Seele beim Spielen einfach freien Lauf zu lassen?</strong></p>
-                        <p class="mirror-close">Dann bist du hier richtig.</p>
-                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Stimmen aus dem Kurs (nach oben gezogen wie auf /rhythmus-fundament/) -->
         <section class="section-dark vaa-stimmen" id="stimmen">
+            <!-- Die Hände an der Handpan als Hintergrund hinter Wunsch-Satz und Stimmen (Nils, 18.12.2026: Stimmen sollen schnell kommen, Bild trotzdem einbinden) -->
+            <div class="vaa-stimmen__bild" aria-hidden="true">
+                <img src="/images/optimized/hero-handpan-2-1920.webp" srcset="/images/optimized/hero-handpan-2-1280.webp 1280w, /images/optimized/hero-handpan-2-1920.webp 1920w" sizes="(max-width: 768px) 138vw, min(100vw, 1700px)" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="container-narrow">
+                <div class="vaa-mirror vaa-stimmen__wunsch">
+                    <p class="mirror-wish">Und kennst du diesen Wunsch — <strong>deiner Seele beim Spielen einfach freien Lauf zu lassen?</strong></p>
+                    <p class="mirror-close">Dann bist du hier richtig.</p>
+                </div>
                 <h2 class="section-title">Stimmen aus dem Kurs</h2>
                 <!-- Weitere Stimmen „Ich fange bei null an“ ergänzen; ab der dritten zum Karussell mit Pfeilen wie auf /handpan-path/ ausbauen.
                      Video-Stimmen nur mit Nils' Freigabe (Regeln/Verkaufsseite.md, Skill _VERKAUFSSEITE/References/Testimonials.md). -->
@@ -897,39 +932,10 @@
                     .vaa-voice figcaption small{display:block;margin-top:0.35rem;font-family:var(--font-sans);font-size:0.85rem;line-height:1.45;letter-spacing:0;text-transform:none;color:var(--color-text-muted);}
                     .vaa-voice figcaption span{font-family:var(--font-sans);letter-spacing:0.04em;color:var(--color-text-muted);}
                 </style>
-            </div>
-        </section>
-
-        <!-- Spiel aus dem Moment: wie du lernst (früher „Was dir wirklich gefehlt hat“ und „Spiel, das aus dem Moment entsteht“, zusammengelegt 18.12.2026) -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <h2 class="section-title">Spiel, das aus dem Moment entsteht</h2>
-                <p class="section-intro">
-                    Du spielst nicht ab, was andere sich ausgedacht haben — du lauschst, folgst deinen
-                    Impulsen und lässt Musik entstehen, die es so nur in diesem Moment gibt.
-                </p>
-            </div>
-            <div class="tf-moment">
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>Ein Spielweg und ein Lernweg</h3>
-                        <p>Du lernst nicht nur spielen, sondern auch, wie du lernst: gefühlvoll und in Verbindung
-                           mit deiner eigenen kreativen Kraft. So entwickelst du einen freien Lernstil, indem du
-                           dein eigenes Interesse entdeckst.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Eine künstlerische Haltung</h3>
-                        <p>Es geht darum, wie du an die Sache herangehst. Du wartest nicht, bis du „gut genug" bist:
-                           Vom ersten Ton an erforschst du, was aus dir selbst kommen will.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Technik, ganz neu aufbereitet</h3>
-                        <p>Anschlag, Klang, Rhythmus-Gefühl, Orientierung auf dem Instrument: Ich habe das Material so
-                           aufbereitet, dass du die technischen Grundlagen ganz einfach verstehst, sofort anwendest
-                           und mit deiner Intuition verbindest. <span class="vaa-satz">Ohne Vorwissen, ohne Noten.</span></p>
-                    </div>
+                <div class="vaa-weiter">
+                    <a href="#anmeldung" class="cta cta-primary vaa-gold">Platz sichern</a>
+                    <p class="vaa-weiter__klein">Start 30.&nbsp;Januar · höchstens 13&nbsp;Plätze · sichere Zahlung über Stripe</p>
                 </div>
-                <img class="tf-see" src="/images/optimized/spielszene-see-profil.webp" width="533" height="800" alt="Nils Caspar spielt Handpan in der Natur am See" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -1029,13 +1035,15 @@
                     <p class="vaa-price-main">636&nbsp;€</p>
                     <p class="vaa-price-note">oder 2&nbsp;×&nbsp;345&nbsp;€ <span class="vaa-nw">per Überweisung</span> <span class="vaa-nw">(zusammen 690&nbsp;€)</span></p>
                     <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 30.&nbsp;Januar beginnen.</p>
-                    <ul class="vaa-price-includes">
-                        <li>10 Live-Sessions — jeden Samstag um 10:00&nbsp;Uhr</li>
-                        <li>10 Video-Impulse, die dich durch die Woche tragen</li>
-                        <li>Digitale Unterrichtsmaterialien als PDF — zum Nachschlagen und Üben</li>
-                        <li>Alle Aufzeichnungen inklusive — nichts verpasst</li>
-                        <li>Kleine Gruppe mit persönlichem Feedback — max.&nbsp;13&nbsp;Teilnehmer</li>
-                        <li>Hilfe beim Finden oder Leihen einer Handpan, falls du noch keine hast</li>
+                    <!-- Wertestapel (Nils, 18.12.2026): Live-Sessions 10 × 100 €, Lern-App mit allen Videos und Übungsmaterial 300 €, PDFs und Aufzeichnungen als Geschenk. Keine Ersparnis nennen. -->
+                    <ul class="vaa-price-includes vaa-werte" data-rf-folge>
+                        <li><span class="vaa-was">10 Live-Sessions, jeden Samstag um 10:00&nbsp;Uhr<small>10 × 100&nbsp;€</small></span><span class="vaa-wert">1.000&nbsp;€</span></li>
+                        <li><span class="vaa-was">Die Lern-App mit allen Videos, Video-Impulsen und Übungsmaterialien</span><span class="vaa-wert">300&nbsp;€</span></li>
+                        <li><span class="vaa-was">Digitale Unterrichtsmaterialien als PDF, zum Nachschlagen und Üben</span><span class="vaa-wert">Geschenk</span></li>
+                        <li><span class="vaa-was">Alle Aufzeichnungen der Live-Sessions, nichts verpasst</span><span class="vaa-wert">Geschenk</span></li>
+                        <li><span class="vaa-was">Kleine Gruppe mit persönlichem Feedback, höchstens 13&nbsp;Menschen</span><span class="vaa-wert">unbezahlbar</span></li>
+                        <li><span class="vaa-was">Hilfe beim Finden oder Leihen einer Handpan, falls du noch keine hast</span><span class="vaa-wert">dabei</span></li>
+                        <li class="vaa-summe"><span class="vaa-was">Gesamtwert</span><span class="vaa-wert" data-rf-euro="1300">1.300&nbsp;€</span></li>
                     </ul>
                     <div class="vaa-bonus">
                         <span class="vaa-bonus-label">Ebenfalls dabei</span>
