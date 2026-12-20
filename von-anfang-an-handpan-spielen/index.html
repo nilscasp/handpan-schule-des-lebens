@@ -854,7 +854,7 @@
                 <h2 class="section-title">Stimmen aus dem Kurs</h2>
                 <!-- Weitere Stimmen „Ich fange bei null an“ ergänzen; ab der dritten zum Karussell mit Pfeilen wie auf /handpan-path/ ausbauen.
                      Video-Stimmen nur mit Nils' Freigabe (Regeln/Verkaufsseite.md, Skill _VERKAUFSSEITE/References/Testimonials.md). -->
-                <!-- Stimmen aus dem Kurs (Videos mit Einverständnis: Lisa, Nils 24.10.2026; Tanja, Nils 29.10.2026; Karin, Nils 29.10.2026; Andrea: Bilder, Musik und Text von ihr, Nils 15.12.2026) -->
+                <!-- Stimmen aus dem Kurs (Videos mit Einverständnis: Lisa, Nils 24.10.2026; Tanja, Nils 29.10.2026; Karin, Nils 29.10.2026; Andrea: Bilder, Musik und Text von ihr, Nils 15.12.2026; Carmen, Nils 20.12.2026) -->
                 <div class="vaa-voices">
                                         <div class="vaa-voices__track" tabindex="0" aria-label="Stimmen aus dem Kurs, auf dem Handy seitlich wischen">
                     <figure class="vaa-voice">
@@ -900,6 +900,20 @@
                         <figcaption>Karin <span>· 1:35</span></figcaption>
                     </figure>
                     <figure class="vaa-voice">
+                        <div class="hero-video vaa-voice__video" data-hero-video data-name="VAA-Stimme Carmen">
+                            <video playsinline preload="none" poster="/video/vaa-stimme-carmen-poster.jpg"
+                                   data-src-720="/video/vaa-stimme-carmen.mp4"
+                                   aria-label="Carmen über ihre Erfahrung in Von Anfang an spielen, 1 Minute 42 Sekunden">
+                                <track kind="captions" srclang="de" label="Deutsch" src="/video/vaa-stimme-carmen.vtt" default>
+                            </video>
+                            <button class="hero-video-play" type="button" aria-label="Video abspielen: Carmen über Von Anfang an spielen, 1 Minute 42 Sekunden">
+                                <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                                <span class="vaa-voice__quote">„Und ich spiele. Und das ist schön.“</span>
+                            </button>
+                        </div>
+                        <figcaption>Carmen <span>· 1:42</span></figcaption>
+                    </figure>
+                    <figure class="vaa-voice">
                         <div class="hero-video vaa-voice__video" data-hero-video data-name="VAA-Stimme Andrea">
                             <video playsinline preload="none" poster="/video/vaa-stimme-andrea-poster.jpg"
                                    data-src-720="/video/vaa-stimme-andrea.mp4"
@@ -919,11 +933,11 @@
                     .vaa-voices__overline{font-family:var(--font-logo);letter-spacing:0.22em;text-transform:uppercase;font-size:0.8rem;color:var(--color-accent);margin-bottom:var(--spacing-md);}
                     .vaa-voices__track{display:flex;justify-content:center;gap:var(--spacing-md);outline:none;}
                     .vaa-voice{margin:0;width:300px;max-width:78%;flex:0 0 auto;}
-                    /* Vier Videos nebeneinander: breiter als die Textspalte, mittig im Fenster */
+                    /* Fünf Videos nebeneinander: breiter als die Textspalte, mittig im Fenster */
                     @media (min-width:981px){
-                        .vaa-voices__track{width:min(1180px,calc(100vw - 64px));margin-left:50%;transform:translateX(-50%);gap:20px;}
+                        .vaa-voices__track{width:min(1380px,calc(100vw - 64px));margin-left:50%;transform:translateX(-50%);gap:20px;}
                         .vaa-voice{width:auto;max-width:280px;flex:1 1 0;min-width:0;}
-                        .vaa-voice .vaa-voice__quote{font-size:clamp(0.92rem,1.35vw,1.05rem);}
+                        .vaa-voice .vaa-voice__quote{font-size:clamp(0.92rem,1.35vw,1.05rem);min-height:4.2em;display:flex;align-items:flex-start;justify-content:center;}
                     }
                     /* Wischleiste, solange die Videos nicht nebeneinander passen: sonst ragt die Reihe links und rechts aus dem Bild (z. B. Tablet hochkant, 768 px) */
                     @media (max-width:980px){
