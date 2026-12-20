@@ -4448,7 +4448,8 @@
         /* ============================================
            ANGEBOTE-MENÜ, gegliedert (15.10.2026)
            Desktop: öffnet beim Drüberfahren, zwei Spalten mit Gruppen.
-           Handy (≤1100): im Hamburger immer aufgeklappt.
+           Handy (≤1100): im Hamburger zugeklappt, Antippen klappt auf (20.12.2026).
+           „Angebote“ ist nur Aufklapper; zur Angebotsseite führt der letzte Eintrag.
            ============================================ */
         .nav-dropdown-arrow { font-size: 0.85rem; }
         .nav-dropdown-toggle { color: var(--color-accent); }
@@ -4481,16 +4482,10 @@
             .nav-dropdown.nav-dropdown--groups::before {
                 content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
             }
-            .has-dropdown:hover > .nav-dropdown--groups,
-            .has-dropdown:focus-within > .nav-dropdown--groups,
             .has-dropdown.open > .nav-dropdown--groups {
                 visibility: visible; opacity: 1; pointer-events: auto; transform: translate(-50%, 0);
                 transition: opacity 0.18s ease 0.08s, transform 0.18s ease 0.08s, visibility 0s linear 0s;
             }
-            /* Öffnet beim Drüberfahren: der Pfeil-Knopf wird am Desktop nicht mehr gebraucht
-               (ein Klick darauf setzte .open und machte das Panel einspaltig lang) */
-            .has-dropdown > .nav-dropdown-toggle { display: none; }
-            .has-dropdown > .nav-link { padding-right: 0; }
             .has-dropdown.open > .nav-dropdown.nav-dropdown--groups { display: grid; }
             .nav-dd-col { display: flex; flex-direction: column; }
             .nav-dd-all {
@@ -4498,10 +4493,16 @@
                 border-top: 1px solid rgba(191, 161, 111, 0.15);
             }
         }
+        /* Mit der Maus öffnet schon das Drüberfahren; auf Touch-Geräten nur das Antippen (.open) */
+        @media (min-width: 1101px) and (hover: hover) {
+            .has-dropdown:hover > .nav-dropdown--groups {
+                visibility: visible; opacity: 1; pointer-events: auto; transform: translate(-50%, 0);
+                transition: opacity 0.18s ease 0.08s, transform 0.18s ease 0.08s, visibility 0s linear 0s;
+            }
+        }
 
         @media (max-width: 1100px) {
-            .has-dropdown > .nav-dropdown.nav-dropdown--groups { display: flex; flex-direction: column; padding: 6px 0 4px 6px; }
-            .has-dropdown > .nav-dropdown-toggle { display: none; }
+            .has-dropdown.open > .nav-dropdown.nav-dropdown--groups { display: flex; flex-direction: column; padding: 6px 0 4px 6px; }
             .nav-dd-col { display: flex; flex-direction: column; }
             .nav-dd-heading { margin-top: 12px; }
             .nav-dropdown--groups .nav-dropdown-link { padding: 5px 12px; }
@@ -4548,8 +4549,23 @@ nav a.nav-link.active::after {
     transform: translateX(-50%);
     background: var(--color-accent);
 }
-.nav-dropdown-toggle { display: none; }
-.has-dropdown > .nav-link { padding-right: 10px; }
+/* „Angebote“ ist ein Knopf (nur Aufklapper), sieht aber aus wie die anderen Menüpunkte */
+nav .nav-link.nav-dropdown-toggle {
+    margin: 0; padding: 6px 10px; gap: 0.5em;
+    line-height: inherit; text-align: left;
+    color: rgba(232, 230, 227, 0.6);
+    position: relative;
+}
+nav .nav-link.nav-dropdown-toggle:hover { color: var(--color-text); }
+nav .nav-link.nav-dropdown-toggle.active,
+nav .has-dropdown.open > .nav-link.nav-dropdown-toggle { color: var(--color-accent); }
+nav .nav-link.nav-dropdown-toggle.active::after {
+    content: '';
+    position: absolute; left: 50%; bottom: -4px;
+    width: 3px; height: 3px; border-radius: 50%;
+    transform: translateX(-50%);
+    background: var(--color-accent);
+}
 
 @media (max-width: 1100px) {
     /* Höhe so, dass die Leiste genau bis zum Hero reicht (Hero beginnt bei 89 px, am Handy bei 74 px) */
@@ -4561,8 +4577,9 @@ nav a.nav-link.active::after {
     .mobile-menu-toggle { right: 12px; border: 0; background: transparent; border-radius: 0; }
     .mobile-menu-toggle::before { width: 22px; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
     .mobile-menu-toggle:hover { background: transparent; }
-    .nav-dropdown-toggle { display: inline-flex; }
-    nav a.nav-link.active::after { display: none; } /* im aufgeklappten Menü reicht das Gold */
+    nav .nav-link.nav-dropdown-toggle { justify-content: space-between; }
+    nav a.nav-link.active::after,
+    nav .nav-link.nav-dropdown-toggle.active::after { display: none; } /* im aufgeklappten Menü reicht das Gold */
 }
 @media (max-width: 768px) {
     nav .container { min-height: 73px; }
