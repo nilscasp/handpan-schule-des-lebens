@@ -93,13 +93,15 @@
 
 /* ---------- Hero: Erklärsatz und beide Knöpfe im ersten Bildschirm (06.12.2026) ----------
    Foto und Mandala behalten Maße und Lage; nur der Textblock rückt.
-   Desktop: Der Erklärsatz folgt direkt auf die Unterzeile, oberhalb des Doms. Die Knöpfe stehen wie auf main
-   am unteren Rand des Kopfes, unter dem Mandala, damit kein Knopf auf der Gravur liegt (Nils, 08.12.2026). */
+   Desktop: Der Erklärsatz folgt direkt auf die Unterzeile, oberhalb des Doms. Seit 21.12.2026 stehen die Knöpfe
+   direkt darunter, noch über dem Mandala, damit der Hauptknopf zum Jahresweg ohne Scrollen sichtbar ist
+   (Nils, 21.12.2026: Startseite auf Handeln, Vorbild acquisition.com). Vorher standen sie unter dem Mandala (08.12.2026). */
 @media (min-width: 769px) {
     #page-home .hero-photo .hero-content { padding-top: clamp(2rem, 4vw, 4.5rem); }
     #page-home .hero-photo .hero-subtitle { margin-bottom: 1.1rem; }
     #page-home .hero-photo .hero-description { margin-top: 0; color: rgba(232, 230, 227, 0.86); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
-    #page-home .hero-photo .hero-cta-row { margin-top: auto; }
+    #page-home .hero-photo .hero-cta-row { margin-top: clamp(0.6rem, 1.6vw, 1.6rem); }
+    #page-home .hero-photo .hero-cta-row a.cta { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 }
 
 /* ---------- Kleinschrift der Startseite auf mindestens 12 px ---------- */
