@@ -63,7 +63,7 @@
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-10-16-termine">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
 
     <!-- Structured Data: Course + FAQPage -->
@@ -544,6 +544,9 @@
         #page-rhythmus-fundament .wa-card { width: 320px !important; }
     }
 
+    /* „Join now“: goldener Punkt wäre auf Gold unsichtbar und schiebt den Text nach rechts */
+    .floating-cta.cta--primary::before { display: none; }
+
     /* === WhatsApp-Stil Chat-Bubbles — englische Testimonials (aus dem Deutschen übersetzt) === */
     #page-rhythmus-fundament .wa-gallery {
         display: flex; flex-wrap: wrap; gap: 1.2rem;
@@ -557,7 +560,7 @@
             radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
         background-size: 24px 24px, 24px 24px;
         background-position: 0 0, 12px 12px;
-        border-radius: 16px; padding: 14px 12px 12px;
+        border-radius: 8px; padding: 14px 12px 12px;
         border: 1px solid rgba(212,165,116,0.2);
     }
     #page-rhythmus-fundament .wa-bubble {

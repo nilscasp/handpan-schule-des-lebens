@@ -9,7 +9,7 @@
         // ============================================
         // Setzt das richtige Menü-Element als aktiv basierend auf der URL.
         // Angebotsseiten (Kurse, Jahresweg samt Stufen, Mentoring, Kaufberatung, Retreats)
-        // heben den "Angebote"-Link hervor.
+        // heben den "Angebote"-Aufklapper hervor.
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('#nav-menu .nav-link');
             if (!navLinks.length) return;
@@ -22,6 +22,7 @@
 
             // Programm-Unterseiten auf /programm/ mappen
             const programmSubpages = [
+                '/programm/',
                 '/von-anfang-an-handpan-spielen/',
                 '/rhythmus-fundament/',
                 '/mitgliedschaft/',
