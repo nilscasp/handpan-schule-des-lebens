@@ -275,3 +275,6 @@
     #page-home .hero-photo .hero-description { margin-left: 0; text-shadow: none; }
     #page-home .hero-photo .hero-cta-row { flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.8rem; }
 }
+
+/* ---------- Kreativität vor Technik (unter der Zahlenleiste, 21.12.2026) ---------- */
+#page-home .home-grundidee-intro { max-width: 40rem; text-wrap: balance; margin: 0 auto var(--spacing-lg); text-align: center; color: rgba(232, 230, 227, 0.86); line-height: 1.7; }
