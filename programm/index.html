@@ -175,8 +175,8 @@
             animation-delay: calc(3.2s + var(--i, 0) * 1.6s);
         }
         .orb-node--h { --fw: 42px; --fh: 30px; }
-        .orb-node--sw .orb-dot { rotate: 60deg; }
-        .orb-node--se .orb-dot { rotate: -60deg; }
+        .orb-node--sw .orb-dot, .orb-node--no .orb-dot { rotate: 45deg; }
+        .orb-node--se .orb-dot, .orb-node--nw .orb-dot { rotate: -45deg; }
         /* Klangwelle beim Anschlag */
         .orb-dot::after {
             content: ''; position: absolute; inset: -2px; border-radius: 50%;
@@ -506,6 +506,7 @@
                             <p class="nav-dd-heading" aria-hidden="true">Kurse</p>
                             <a href="/von-anfang-an-handpan-spielen/" class="nav-dropdown-link"><span class="nav-dd-title">Von Anfang an spielen</span><span class="nav-dd-meta">10 Wochen live · Anfänger</span></a>
                             <a href="/rhythmus-fundament/" class="nav-dropdown-link"><span class="nav-dd-title">Rhythmus Fundament 1.0</span><span class="nav-dd-meta">Videokurs · 6,5 Wochen</span></a>
+                            <a href="/klang-der-elemente/" class="nav-dropdown-link"><span class="nav-dd-title">Klang der Elemente</span><span class="nav-dd-meta">Storytelling-Kurs · 5 Wochen</span></a>
                             <p class="nav-dd-heading" aria-hidden="true">Vor Ort</p>
                             <a href="/retreats/" class="nav-dropdown-link"><span class="nav-dd-title">Retreats</span><span class="nav-dd-meta">2–3 Tage · Warteliste</span></a>
                         </li>
@@ -565,9 +566,10 @@
                             <ellipse class="orb-far orb-far--2" cx="50" cy="50" rx="45" ry="13" transform="rotate(24 50 50)"/>
                             <!-- Speichen vom Zentrum zu den Wegen -->
                             <g class="orb-spokes">
-                                <line x1="50" y1="35" x2="50" y2="17"/>
-                                <line x1="63" y1="57.5" x2="78.6" y2="66.5"/>
-                                <line x1="37" y1="57.5" x2="21.4" y2="66.5"/>
+                                <line x1="39.4" y1="39.4" x2="26.7" y2="26.7"/>
+                                <line x1="60.6" y1="39.4" x2="73.3" y2="26.7"/>
+                                <line x1="60.6" y1="60.6" x2="73.3" y2="73.3"/>
+                                <line x1="39.4" y1="60.6" x2="26.7" y2="73.3"/>
                             </g>
                             <!-- der Kreis der Gruppenwege -->
                             <circle class="orb-ring" cx="50" cy="50" r="33" pathLength="100" transform="rotate(180 50 50)"/>
@@ -586,15 +588,19 @@
                             <span class="orb-center-meta">kostenlos · 5&nbsp;Minuten</span>
                         </a>
 
-                        <a href="/von-anfang-an-handpan-spielen/" class="orb-node orb-node--above" style="--x:50%; --y:17%; --i:0">
+                        <a href="/von-anfang-an-handpan-spielen/" class="orb-node orb-node--above orb-node--nw" style="--x:26.7%; --y:26.7%; --i:0">
                             <span class="orb-dot"></span>
                             <span class="orb-label"><span class="orb-title">Von Anfang an spielen</span><span class="orb-meta">10&nbsp;Wochen · Anfänger</span></span>
                         </a>
-                        <a href="/rhythmus-fundament/" class="orb-node orb-node--below orb-node--se" style="--x:78.6%; --y:66.5%; --i:1">
+                        <a href="/rhythmus-fundament/" class="orb-node orb-node--above orb-node--no" style="--x:73.3%; --y:26.7%; --i:1">
                             <span class="orb-dot"></span>
-                            <span class="orb-label"><span class="orb-title">Rhythmus Fundament 1.0</span><span class="orb-meta">Videokurs · 6,5&nbsp;Wochen</span></span>
+                            <span class="orb-label"><span class="orb-title">Rhythmus Fundament&nbsp;1.0</span><span class="orb-meta">Videokurs · 6,5&nbsp;Wochen</span></span>
                         </a>
-                        <a href="/mitgliedschaft/" class="orb-node orb-node--below orb-node--sw" style="--x:21.4%; --y:66.5%; --i:2">
+                        <a href="/klang-der-elemente/" class="orb-node orb-node--below orb-node--se" style="--x:73.3%; --y:73.3%; --i:2">
+                            <span class="orb-dot"></span>
+                            <span class="orb-label"><span class="orb-title">Klang der Elemente</span><span class="orb-meta">Storytelling-Kurs · 5&nbsp;Wochen</span></span>
+                        </a>
+                        <a href="/mitgliedschaft/" class="orb-node orb-node--below orb-node--sw" style="--x:26.7%; --y:73.3%; --i:3">
                             <span class="orb-dot"></span>
                             <span class="orb-label"><span class="orb-title">Der Jahresweg</span><span class="orb-meta">zwei Stufen · ein&nbsp;Jahr&nbsp;mit&nbsp;mir</span></span>
                         </a>
@@ -744,6 +750,7 @@
                     <li><a class="ww-row" href="/kaufberatung/"><span class="ww-stand">Du hast noch keine Handpan</span><span class="ww-angebot">Kaufberatung</span><span class="ww-fakten">Find your Instrument · 390&nbsp;€</span></a></li>
                     <li><a class="ww-row" href="/von-anfang-an-handpan-spielen/"><span class="ww-stand">Du fängst bei null an</span><span class="ww-angebot">Von Anfang an spielen</span><span class="ww-fakten">10 Wochen live online · 505&nbsp;€</span></a></li>
                     <li><a class="ww-row" href="/rhythmus-fundament/"><span class="ww-stand">Du spielst schon und willst sicher im Rhythmus werden</span><span class="ww-angebot">Rhythmus Fundament 1.0</span><span class="ww-fakten">Videokurs · jederzeit · 279&nbsp;€</span></a></li>
+                    <li><a class="ww-row" href="/klang-der-elemente/"><span class="ww-stand">Du willst eigene Texte schreiben und mit deinem Spiel Geschichten erzählen</span><span class="ww-angebot">Klang der Elemente</span><span class="ww-fakten">Storytelling-Kurs · jederzeit · 179&nbsp;€</span></a></li>
                     <li><a class="ww-row" href="/mitgliedschaft/"><span class="ww-stand">Du willst dranbleiben und deinen eigenen Ausdruck finden</span><span class="ww-angebot">Der Jahresweg</span><span class="ww-fakten">zwei Stufen · 725&nbsp;€ oder 1.525&nbsp;€</span></a></li>
                 </ul>
             </div>
@@ -835,6 +842,7 @@
                         <li><a href="/klangprofil/?utm_source=website&amp;utm_content=fusszeile">Dein Klangprofil</a></li>
                         <li><a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a></li>
                         <li><a href="/rhythmus-fundament/">Rhythmus Fundament 1.0</a></li>
+                        <li><a href="/klang-der-elemente/">Klang der Elemente</a></li>
                         <li><a href="/mitgliedschaft/">Der Jahresweg</a></li>
                         <li><a href="/kaufberatung/">Kaufberatung</a></li>
                         <li><a href="/retreats/">Retreats</a></li>
