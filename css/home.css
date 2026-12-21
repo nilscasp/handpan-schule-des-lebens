@@ -233,3 +233,45 @@
 @media (max-width: 768px) {
     #page-home .hero-photo h1.hero-frage { font-size: 1.75rem; }
 }
+
+/* ---------- Kopf am Rechner: Nils freigestellt, niedriger Kopf, Zahlenleiste im ersten Bildschirm ----------
+   (Nils, 21.12.2026: „Entwurf mit mir freigestellt, wie ich da mit der Handpan stehe“, Vorbild acquisition.com)
+   Am Handy bleibt der Kopf mit dem Hochformat-Foto. */
+#page-home .hero-nils { display: none; }
+@media (min-width: 769px) {
+    #page-home .hero-photo {
+        padding-top: 0;
+        height: clamp(440px, calc(100vh - 79px - 160px), 760px);
+        height: clamp(440px, calc(100svh - 79px - 160px), 760px);
+        background:
+            radial-gradient(ellipse 38% 70% at 74% 62%, rgba(212, 165, 116, 0.10), transparent 70%),
+            var(--color-bg);
+    }
+    #page-home .hero-photo picture,
+    #page-home .hero-photo .hero-mandala,
+    #page-home .hero-photo .bg-overlay { display: none; }
+    #page-home .hero-nils {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        right: max(2rem, calc(50% - 600px));
+        height: min(94%, 52vw);
+        width: auto;
+        z-index: 2;
+        -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    }
+    #page-home .hero-photo .hero-content {
+        left: max(2rem, calc(50% - 600px));
+        right: auto;
+        width: min(46rem, 56%);
+        max-width: none;
+        padding: 0;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+    }
+    #page-home .hero-photo h1.hero-frage { margin-left: 0; max-width: 15ch; font-size: clamp(2.2rem, 4vw, 3.8rem); }
+    #page-home .hero-photo .hero-description { margin-left: 0; text-shadow: none; }
+    #page-home .hero-photo .hero-cta-row { flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.8rem; }
+}
