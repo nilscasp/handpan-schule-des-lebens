@@ -223,3 +223,13 @@
     #page-home .hero-cta-row a.cta,
     #page-home .hero-cta-row a.cta--ghost::before { transition: none; }
 }
+
+/* ---------- Hero als Frage (Nils, 21.12.2026: „Willst du deiner Seele eine Stimme geben?“) ---------- */
+#page-home .hero-photo h1.hero-frage { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1.12; max-width: 16ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+#page-home .hero-photo .hero-description { max-width: 34rem; margin-left: auto; margin-right: auto; text-wrap: balance; }
+@media (min-width: 769px) {
+    #page-home .hero-photo .hero-description { margin-top: 1.1rem; }
+}
+@media (max-width: 768px) {
+    #page-home .hero-photo h1.hero-frage { font-size: 1.75rem; }
+}
