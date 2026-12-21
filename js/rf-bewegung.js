@@ -9,7 +9,7 @@
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (ruhig.matches || !('IntersectionObserver' in window)) return;
     /* Auch auf /von-anfang-an-handpan-spielen/ (18.12.2026), gleiche data-rf-Attribute */
-    var seite = document.getElementById('page-rhythmus-fundament') || document.getElementById('page-von-anfang-an');
+    var seite = document.getElementById('page-rhythmus-fundament') || document.getElementById('page-von-anfang-an') || document.getElementById('page-klang-der-elemente');
     if (!seite) return;
     document.documentElement.classList.add('rf-bewegt');
 
