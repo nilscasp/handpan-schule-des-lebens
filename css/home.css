@@ -289,3 +289,12 @@
     #page-home .social-proof-num { font-size: 1.4rem; }
     #page-home .social-proof-label { letter-spacing: 0.05em; font-size: clamp(0.62rem, 2.9vw, 0.69rem); }
 }
+
+/* ---------- Zweiter Knopf „Wo stehst du gerade?“ im Kopf (Nils, 22.12.2026) ---------- */
+#page-home .hero-cta-row a.cta--primary.hero-cta-stand { border-color: rgba(212, 165, 116, 0.35); color: rgba(234, 215, 190, 0.85); }
+@media (min-width: 769px) {
+    #page-home .hero-photo .hero-cta-row { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0.9rem 1rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--primary { padding-left: 1.6rem; padding-right: 1.6rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost { flex-basis: 100%; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+    #page-home .hero-photo .hero-cta-row a.cta--ghost::before { width: 1.8rem; }
+}
