@@ -329,3 +329,48 @@
     #page-home .social-proof-grid--4z .social-proof-item:nth-child(2n) { border-left: 1px solid rgba(212, 165, 116, 0.3); }
     #page-home .social-proof-grid--4z .social-proof-item:nth-child(n+3) { border-top: 1px solid rgba(212, 165, 116, 0.3); }
 }
+
+/* Hero-Knopf „Ich bin bereit für meine Stimme“: geschwungene Schrift, runder Knopf mit Goldschimmer (Nils 22.12.2026, Entwurf A ohne Welle) */
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+#page-home .hero-photo .hero-cta-row a.cta--primary,
+#page-home .hero-cta-row a.cta--primary {
+    font-family: 'Cormorant Garamond', 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: #f1dcc0;
+    padding: 0.85rem 2.2rem 0.95rem;
+    min-width: 0;
+    width: auto;
+    white-space: nowrap;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(#11131a, #11131a) padding-box,
+        linear-gradient(120deg, rgba(212,165,116,0.25), #e9c79d, rgba(212,165,116,0.25)) border-box;
+    box-shadow: 0 0 28px rgba(212,165,116,0.18), inset 0 0 18px rgba(212,165,116,0.08);
+    text-shadow: none;
+    backdrop-filter: none;
+    transition: box-shadow .35s ease, color .35s ease;
+}
+#page-home .hero-photo .hero-cta-row a.cta--primary:hover,
+#page-home .hero-cta-row a.cta--primary:hover,
+#page-home .hero-cta-row a.cta--primary:focus-visible {
+    color: #fff3e2;
+    background:
+        linear-gradient(#151821, #151821) padding-box,
+        linear-gradient(120deg, rgba(212,165,116,0.45), #f3d6ae, rgba(212,165,116,0.45)) border-box;
+    box-shadow: 0 0 40px rgba(212,165,116,0.32), inset 0 0 22px rgba(212,165,116,0.12);
+}
+@media (max-width: 380px) {
+    #page-home .hero-cta-row a.cta--primary { font-size: 1.2rem; padding: 0.8rem 1.5rem 0.9rem; }
+}
