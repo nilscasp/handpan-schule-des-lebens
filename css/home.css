@@ -289,3 +289,43 @@
     #page-home .social-proof-label { letter-spacing: 0.05em; font-size: clamp(0.62rem, 2.9vw, 0.69rem); }
 }
 
+
+/* ---------- Handy: Kopf mit Nils freigestellt statt Foto, Zahlen klar getrennt (Nils, 22.12.2026) ---------- */
+@media (max-width: 768px) {
+    #page-home .hero-photo {
+        padding-top: 0;
+        padding-bottom: 0;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background:
+            radial-gradient(ellipse 70% 40% at 50% 85%, rgba(212, 165, 116, 0.10), transparent 70%),
+            var(--color-bg);
+    }
+    #page-home .hero-photo picture,
+    #page-home .hero-photo .bg-overlay { display: none; }
+    #page-home .hero-photo .hero-content {
+        position: static;
+        padding: var(--spacing-lg) var(--spacing-md) 0;
+    }
+    #page-home .hero-photo .hero-description { color: rgba(232, 230, 227, 0.86); text-shadow: none; }
+    #page-home .hero-photo .hero-cta-row { margin-top: var(--spacing-md); }
+    #page-home .hero-photo .hero-cta-row a.cta { text-shadow: none; }
+    #page-home .hero-photo .hero-cta-row a.cta--primary,
+    #page-home .hero-photo .hero-cta-row a.cta--primary:hover { background: transparent; }
+    #page-home .hero-nils {
+        display: block;
+        order: 2;
+        position: static;
+        width: min(80vw, 360px);
+        height: auto;
+        margin: var(--spacing-md) auto 0;
+        -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    }
+    /* Zahlen zwei mal zwei: senkrechte und waagerechte Goldlinie wie ein Kreuz */
+    #page-home .social-proof-grid--4z { row-gap: 0; }
+    #page-home .social-proof-grid--4z .social-proof-item { padding: var(--spacing-sm) 0.3rem; border-left: 0; }
+    #page-home .social-proof-grid--4z .social-proof-item:nth-child(2n) { border-left: 1px solid rgba(212, 165, 116, 0.3); }
+    #page-home .social-proof-grid--4z .social-proof-item:nth-child(n+3) { border-top: 1px solid rgba(212, 165, 116, 0.3); }
+}
