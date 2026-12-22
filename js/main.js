@@ -137,8 +137,6 @@
                 backdrop.classList.add('active');
                 document.body.style.overflow = 'hidden';
                 loadEvents();
-                // Zählt, wie oft die Termine-Leiste geöffnet wird (nur mit Cookie-Zustimmung)
-                if (window.gtag) gtag('event', 'termine_geoeffnet', { seite: location.pathname });
             } else {
                 sidebar.classList.remove('active');
                 backdrop.classList.remove('active');
