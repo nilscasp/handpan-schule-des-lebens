@@ -280,12 +280,11 @@
 #page-home .home-grundidee-intro { max-width: 40rem; text-wrap: balance; margin: 0 auto var(--spacing-lg); text-align: center; color: rgba(232, 230, 227, 0.86); line-height: 1.7; }
 
 /* ---------- Zahlenleiste mit fünf Punkten (Nils, 22.12.2026: + 20 Jahre Percussion, Bachelor Expressive Arts) ---------- */
-#page-home .social-proof-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1100px; }
+#page-home .social-proof-grid--4z { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 960px; }
 @media (max-width: 768px) {
-    /* Handy: drei oben, zwei mittig darunter */
-    #page-home .social-proof-grid--5 { display: flex; flex-wrap: wrap; justify-content: center; row-gap: var(--spacing-sm); column-gap: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
-    #page-home .social-proof-grid--5 .social-proof-item { flex: 0 0 33.333%; padding: 0 0.3rem; }
-    #page-home .social-proof-grid--5 .social-proof-item:nth-child(4) { border-left: 0; }
+    /* Handy: zwei mal zwei */
+    #page-home .social-proof-grid--4z { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--spacing-sm); column-gap: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
+    #page-home .social-proof-grid--4z .social-proof-item:nth-child(3) { border-left: 0; }
     #page-home .social-proof-num { font-size: 1.4rem; }
     #page-home .social-proof-label { letter-spacing: 0.05em; font-size: clamp(0.62rem, 2.9vw, 0.69rem); }
 }
