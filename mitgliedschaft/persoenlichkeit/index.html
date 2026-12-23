@@ -58,7 +58,7 @@
     <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
-    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-23g">
+    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-23h">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -309,7 +309,13 @@
                 <ul class="sl-vertrauen">
                     <!-- Google-Bewertung der Schule, geprüft am 18.12.2026: 4,9 bei 24 Rezensionen. Zahl wird nicht automatisch aktualisiert. -->
                     <li><span class="sl-sterne" aria-hidden="true">★★★★★</span><span><strong>4,9 bei Google</strong><a href="https://share.google/Ba3Udt5Ql1dMFnv4f" target="_blank" rel="noopener">24 Rezensionen lesen</a></span></li>
-                    <li><svg class="sl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12h5"/></svg><span><strong>Ich wähle genau aus,</strong>wen ich in die Gruppe lasse</span></li>
+                    <li class="sl-info"><svg class="sl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12h5"/></svg><span><strong>Ich wähle genau aus,</strong>wen ich in die Gruppe lasse</span>
+                        <button type="button" class="sl-info__knopf" aria-expanded="false" aria-controls="sl-info-gruppe" aria-label="Warum ich genau auswähle"><i aria-hidden="true">i</i></button>
+                        <div class="sl-info__fenster" id="sl-info-gruppe" role="note" hidden>
+                            <p>Die Qualität der Gruppe bestimmt sehr stark, wie gut du dich selbst beim Wort nehmen kannst. Und wie sehr du in einem natürlichen Prozess am Handpan-Spielen gehalten und getragen wirst.</p>
+                            <p>Deshalb wähle ich genau aus, wen ich in die Gruppe lasse, damit wir gemeinsam intensiv in eine Richtung gehen können.</p>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -715,6 +721,19 @@
     </footer>
 
     <script src="/js/main.js?v=2026-12-20-angebote"></script>
+
+    <script>
+    // Info-Fenster über dem „i“: Klick öffnet und schließt, auch Klick daneben und Esc
+    (function () {
+        var box = document.querySelector('.sl-info');
+        if (!box) return;
+        var knopf = box.querySelector('.sl-info__knopf'), fenster = box.querySelector('.sl-info__fenster');
+        function setzen(auf) { fenster.hidden = !auf; knopf.setAttribute('aria-expanded', auf ? 'true' : 'false'); }
+        knopf.addEventListener('click', function () { setzen(fenster.hidden); });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) setzen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fenster.hidden) { setzen(false); knopf.focus(); } });
+    })();
+    </script>
 
     <script>
     // Logo Flip Animation – nach 30 Sekunden
