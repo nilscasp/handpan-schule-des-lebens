@@ -169,6 +169,8 @@
         .ms-schluss { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.9rem; color: var(--color-accent); margin: 0 0 0.4rem; }
         .ms-tor-start { color: var(--color-text); margin: 0 0 var(--spacing-md); }
         .ms-tor-knoepfe { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .ms-hero-direkt { margin: 0.9rem 0 0; color: var(--color-text-muted); font-size: 0.95rem; }
+        .ms-hero-direkt a { color: var(--color-accent); }
         .ms-tor-hinweis { color: var(--color-text-muted); margin: var(--spacing-md) auto 0; max-width: 520px; line-height: 1.7; text-wrap-style: balance; }
         /* 8 · Fragen */
         .ms-faq { border-bottom: 1px solid rgba(212, 165, 116, 0.15); padding: 1rem 0; }
@@ -237,11 +239,6 @@
         </div>
     </div>
 
-    <!-- Floating Calendar Button -->
-    <button class="floating-cta" id="calendar-toggle" aria-label="Termine anzeigen" onclick="toggleCalendarSidebar()">
-        <span class="floating-cta-icon">📅</span>
-        Termine
-    </button>
 
     <!-- Calendar Sidebar -->
     <div class="calendar-backdrop" id="calendar-backdrop" onclick="toggleCalendarSidebar()"></div>
@@ -334,12 +331,12 @@
             </picture>
             <div class="bg-overlay"></div>
             <div class="page-hero-photo__content container-narrow">
-                <p class="ms-kicker">Ein Jahr · zwei Stufen · Start am 7. Januar 2027</p>
+                <p class="ms-kicker">Ein Jahr · zwei Stufen</p>
                 <h1>Der <em class="ms-gold">Jahresweg</em></h1>
                 <p class="hero-subtitle">Ein Jahr, in dem du mit der Handpan zu dir findest. In zwei Stufen: erst das Fundament, dann die Entfaltung.</p>
                 <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>ab 725&nbsp;€</span></p>
-                <p class="preisfrist" data-preisfrist style="margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu den jetzigen Preisen, auch wenn wir erst am 7.&nbsp;Januar beginnen. Ab 1.&nbsp;Januar 2027 kostet Stufe&nbsp;1 995&nbsp;€ und Stufe&nbsp;2 1.995&nbsp;€.</p>
                 <a class="cta cta--primary" href="#stufen">Wo stehst du gerade?</a>
+                <p class="ms-hero-direkt">Lieber gleich persönlich? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">15 Minuten mit mir sprechen</a></p>
             </div>
         </section>
         <!-- 2 · Wo stehst du gerade? Die zwei Stufen als Treppe, je mit VON, Themen, ZU und Preis -->
@@ -356,7 +353,7 @@
                         <p class="ms-stufe-von">Du weißt nicht, <em>was du tust</em></p>
                         <p class="ms-stufe-satz">Du übst wahllos und hast noch keine Struktur für dein Üben entwickelt. Dir fehlt eine Anleitung, wie du dich systematisch weiterentwickeln kannst.</p>
                         <p class="ms-mini">Deine drei Themen</p>
-                        <p class="ms-stufe-themen">Regelmäßigkeit · Ausrichtung · Freude am Spielen</p>
+                        <p class="ms-stufe-themen">Regelmäßigkeit · Ausrichtung · Lebendigkeit</p>
                         <p class="ms-mini">Am Ende des Jahres</p>
                         <p class="ms-stufe-zu">Du gestaltest deinen Fortschritt selbstständig.</p>
                         <div class="ms-stufe-luft"></div>
@@ -394,7 +391,7 @@
                     </div>
                     <div class="ms-vg-zeile" role="row">
                         <span class="ms-vg-name" role="rowheader">Themen</span>
-                        <span role="cell">Regelmäßigkeit · Ausrichtung · Freude am Spielen</span>
+                        <span role="cell">Regelmäßigkeit · Ausrichtung · Lebendigkeit</span>
                         <span role="cell">Emotionen · Freiheit · Wahrhaftigkeit</span>
                     </div>
                     <div class="ms-vg-zeile" role="row">
@@ -408,7 +405,7 @@
                         <span role="cell" class="ms-vg-preis">1.525&nbsp;€</span>
                     </div>
                 </div>
-                <p class="ms-weg-grund">Beide Stufen trägt das <em>ekstatische Lernen</em>, allem voran das Forschen: So wird aus Wissen Erfahrung. <a href="/images/community/themenbaum-gross.jpg" target="_blank" rel="noopener">Den Themenbaum ansehen →</a></p>
+                <p class="ms-weg-grund">Beide Stufen trägt das <em>ekstatische Lernen</em>, allem voran das Forschen: So wird aus Wissen Erfahrung. <a href="/images/community/themenbaum-gross.jpg?v=2026-12-23" target="_blank" rel="noopener">Den Themenbaum ansehen →</a></p>
                 <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> sind die Stufen, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Und wenn du ganz am Anfang stehst, ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg.</p>
                 <p class="ms-wahl-hinweis">Unsicher, welche Stufe passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
             </div>

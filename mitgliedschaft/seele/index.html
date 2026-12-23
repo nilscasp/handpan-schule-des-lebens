@@ -211,7 +211,6 @@
         .ms-tor-hinweis { color: var(--color-text-muted); margin: var(--spacing-md) auto 0; max-width: 520px; line-height: 1.7; text-wrap-style: balance; }
         .ms-schluss { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.7rem; color: var(--color-accent); margin: 0 0 var(--spacing-md); }
         .ms-tor-knoepfe { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .ms-tor-knoepfe .ms-cta-gespraech { background: transparent; color: var(--color-text-muted); border: 1px solid rgba(255,255,255,0.18); }
         /* Fragen */
         .ms-faq { border-bottom: 1px solid rgba(212, 165, 116, 0.15); padding: 1rem 0; }
         .ms-faq summary { cursor: pointer; color: var(--color-text); font-size: 1.05rem; list-style: none; position: relative; padding-right: 2rem; }
@@ -279,11 +278,6 @@
         </div>
     </div>
 
-    <!-- Floating Calendar Button -->
-    <button class="floating-cta" id="calendar-toggle" aria-label="Termine anzeigen" onclick="toggleCalendarSidebar()">
-        <span class="floating-cta-icon">📅</span>
-        Termine
-    </button>
 
     <!-- Calendar Sidebar -->
     <div class="calendar-backdrop" id="calendar-backdrop" onclick="toggleCalendarSidebar()"></div>
@@ -385,13 +379,13 @@
             </picture>
             <div class="bg-overlay"></div>
             <div class="page-hero-photo__content container-narrow">
-                <p class="ms-kicker">Der Jahresweg · die Entfaltung · Start am 7. Januar 2027</p>
+                <p class="ms-kicker">Der Jahresweg · die Entfaltung</p>
                 <h1><span class="ms-h1-stufe">Stufe 2 ·</span> <em class="ms-gold">Seele</em></h1>
                 <p class="ms-slogan">In meinem Klang zuhause.</p>
                 <p class="hero-subtitle">Für alle, die spüren, dass eine Kraft in ihrem Herzen wohnt, für die es sich lohnt, einen Ausdruck zu finden.</p>
                 <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>1.525&nbsp;€</span></p>
                 <p class="preisfrist" data-preisfrist style="margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem;">Preis ab 1.&nbsp;Januar 2027: 1.995&nbsp;€. Dein Preis jetzt, bis 31.&nbsp;Dezember: 1.525&nbsp;€.</p>
-                <a class="cta cta--primary" href="https://buy.stripe.com/4gMdR80zgbvP4TTcHl1ZS0d" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:1525.00,currency:'EUR',content_name:'Stufe 2 Seele'});}">Stufe 2 buchen</a>
+                <a class="cta cta--primary" href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">15 Minuten mit mir sprechen</a>
                 <p class="ms-kopf-zusatz">Stufe 1 enthalten</p>
             </div>
         </section>
@@ -431,7 +425,7 @@
         <section class="section-dark ms-themen-section">
             <div class="container">
                 <h2 class="section-title">Deine drei Themen</h2>
-                <p class="ms-enthalten">Stufe 2 beinhaltet Stufe 1: Regelmäßigkeit, Ausrichtung und Freude am Spielen sind mit dabei.</p>
+                <p class="ms-enthalten">Stufe 2 beinhaltet Stufe 1: Regelmäßigkeit, Ausrichtung und Lebendigkeit sind mit dabei.</p>
                 <div class="ms-themen-grid">
                     <article class="ms-thema">
                         <p class="ms-thema-nr">Thema 4</p>
@@ -693,10 +687,9 @@
                 <p class="ms-raten">Einmal zahlen, ein Jahr dabei. Es verlängert sich nicht von selbst.</p>
                 <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 7.&nbsp;Januar beginnen.</p>
                 <div class="ms-tor-knoepfe">
-                    <a href="https://buy.stripe.com/4gMdR80zgbvP4TTcHl1ZS0d" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:1525.00,currency:'EUR',content_name:'Stufe 2 Seele'});}" class="cta cta--primary">Stufe 2 buchen</a>
-                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta ms-cta-gespraech">Persönlich sprechen</a>
+                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta--primary">15 Minuten mit mir sprechen</a>
                 </div>
-                <p class="ms-tor-hinweis">Wir beginnen am 7. Januar 2027. Nach der Buchung ist dein Platz sicher, ab Neujahr ist deine Stufe auf der Lernplattform freigeschaltet. Lieber in 4 Raten per Überweisung? <a href="mailto:kontakt@handpan.schule?subject=Stufe%202%20Seele">Schreib mir kurz.</a></p>
+                <p class="ms-tor-hinweis">Wir beginnen am 7. Januar 2027. Wenn die Stufe zu dir passt, bekommst du nach unserem Gespräch den Link zur Buchung. Damit ist dein Platz sicher, und ab Neujahr ist deine Stufe auf der Lernplattform freigeschaltet. Lieber in 4 Raten per Überweisung? <a href="mailto:kontakt@handpan.schule?subject=Stufe%202%20Seele">Schreib mir kurz.</a></p>
             </div>
         </section>
         <!-- 9 · Fragen -->
@@ -705,7 +698,7 @@
                 <h2 class="section-title">Fragen</h2>
                 <details class="ms-faq">
                     <summary>Wann geht es los?</summary>
-                    <p>Am 7. Januar 2027. Du kannst jetzt schon buchen, dein Platz ist dann sicher. Steigst du später ein, hast du sofort Zugang, und dein Jahr läuft ab dem Kauf.</p>
+                    <p>Am 7. Januar 2027. Vorher sprechen wir 15 Minuten miteinander. Danach kannst du buchen, und dein Platz ist sicher. Steigst du später ein, hast du sofort Zugang, und dein Jahr läuft ab dem Kauf.</p>
                 </details>
                 <details class="ms-faq">
                     <summary>Wo findet alles statt?</summary>
