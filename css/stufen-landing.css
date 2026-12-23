@@ -19,8 +19,10 @@ nav.sl-kopf .logo { cursor: default; }
 #main-content .sl.gravur .page-hero { padding-top: 120px; }
 @media (max-width: 640px) { #main-content .sl.gravur .page-hero { padding-top: 96px; } }
 .sl .sl-hero { text-align: center; }
-#main-content .sl h1.sl-titel { font-size: clamp(1.95rem, 5vw, 3.4rem); line-height: 1.14; max-width: 15em; margin: 0 auto 1.6rem; text-wrap: balance; }
-#main-content .sl h1.sl-titel .sl-ruf { display: block; color: var(--color-accent); text-wrap: balance; margin-bottom: 0.12em; }
+/* Schriften im Titel: Zielgruppe in kräftigem Fraunces (Gold), Versprechen in Cormorant kursiv (Nils, 23.12.2026, Fassung 6) */
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2'); }
+#main-content .sl h1.sl-titel { font-family: 'Cormorant Garamond', 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(2.3rem, 6.2vw, 4.1rem); line-height: 1.05; max-width: 15em; margin: 0 auto 1.6rem; text-wrap: balance; }
+#main-content .sl h1.sl-titel .sl-ruf { display: block; color: var(--color-accent); font-family: var(--font-serif); font-style: normal; font-weight: 600; font-size: 0.82em; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 0.12em; }
 .sl.gravur .sl-film { margin: 0 auto 1.8rem; max-width: 600px; }
 .sl.gravur .sl-film .tf-bild { aspect-ratio: 16 / 9; border: 1px solid rgba(212,165,116,0.3); border-radius: 14px; -webkit-mask-image: none; mask-image: none; }
 .sl.gravur .sl-film .tf-ton { position: absolute; right: 0.8rem; bottom: 0.8rem; margin: 0; }
