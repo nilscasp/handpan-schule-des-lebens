@@ -90,6 +90,11 @@ nav.sl-kopf .logo { cursor: default; }
 .sl .sl-pruef a, .sl .sl-klein a { color: var(--color-accent); }
 .sl .sl-wahl { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.45rem; line-height: 1.4; color: #E7C49A; text-align: center; max-width: 560px; margin: 0 auto; text-wrap: balance; }
 
+/* Kurze Fußzeile */
+footer.sl-fuss { padding: 2rem 0; }
+footer.sl-fuss .footer-bottom { margin-top: 0; border-top: 0; padding-top: 0; }
+footer.sl-fuss .footer-bottom a { display: inline-block; padding: 0.5rem 0; }
+
 /* Bewegung */
 .rf-bewegt .sl [data-rf-folge] > * { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1); transition-delay: calc(var(--i, 0) * 160ms); }
 .rf-bewegt .sl [data-rf-folge].rf-da > * { opacity: 1; transform: none; }
