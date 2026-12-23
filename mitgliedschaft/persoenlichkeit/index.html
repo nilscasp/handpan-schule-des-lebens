@@ -55,10 +55,10 @@
 
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
     <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
+    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-23k">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -229,12 +229,6 @@
             .ms-mehr a, a.ms-mehr-link { display: inline-flex; align-items: center; min-height: 44px; }
             .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
         }
-        /* Handy: Der Knopf im Kopf endet über den schwebenden Knöpfen (Sprache, Termine), auch bei iPhone-Höhe (rund 664 px) */
-        @media (max-width: 480px) {
-            #main-content #page-stufe-1 .page-hero { padding-top: 88px; }
-            #main-content #page-stufe-1 .page-hero .hero-subtitle { margin-bottom: 1.5rem; }
-            #main-content #page-stufe-1 .page-hero .ms-fakten { margin-bottom: 1.5rem; }
-        }
     </style>
 </head>
 <body>
@@ -257,17 +251,7 @@
     </div>
 
 
-    <!-- Calendar Sidebar -->
-    <div class="calendar-backdrop" id="calendar-backdrop" onclick="toggleCalendarSidebar()"></div>
-    <aside class="calendar-sidebar" id="calendar-sidebar" aria-label="Kommende Termine">
-        <div class="calendar-header">
-            <h3 class="calendar-title">Kommende Termine</h3>
-            <button class="calendar-close" onclick="toggleCalendarSidebar()" aria-label="Schließen">✕</button>
-        </div>
-        <div class="calendar-events" id="calendar-events">
-            <!-- Events loaded via JS -->
-        </div>
-    </aside>
+    <!-- Freistehende Landingpage wie die Kursseiten (Nils, 23.12.2026): kein Angebote-Menü, keine Login-Links. -->
 
     <!-- Skip Navigation Link -->
     <a href="#main-content" class="visually-hidden" style="position:absolute;top:0;left:0;z-index:999;padding:1rem;background:var(--color-accent);color:var(--color-bg);" onfocus="this.style.position='relative'" onblur="this.style.position='absolute'">Zum Inhalt springen</a>
@@ -275,9 +259,10 @@
     <!-- ============================================
          NAVIGATION
          ============================================ -->
-    <nav aria-label="Hauptnavigation">
+    <nav class="sl-kopf" aria-label="Hauptnavigation">
         <div class="container">
-            <a class="logo" href="/">
+            <!-- Bewusst kein Link zur Startseite (Nils, 23.12.2026) -->
+            <div class="logo">
                 <div class="logo-flipper">
                     <div class="logo-flipper-inner" id="logoFlipper">
                         <div class="logo-face logo-face-front">
@@ -299,38 +284,7 @@
                     </div>
                 </div>
                 Handpan Schule des Lebens
-            </a>
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menü öffnen">☰</button>
-            <ul id="nav-menu">
-                <li class="nav-login-mobil"><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a></li>
-                <li><a href="/" class="nav-link">Start</a></li>
-                <li><a href="/ekstatisches-lernen/" class="nav-link">Ekstatisches Lernen</a></li>
-                <li class="has-dropdown">
-                    <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-angebote">Angebote<span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
-                    <ul class="nav-dropdown nav-dropdown--groups" id="nav-angebote">
-                        <li class="nav-dd-col">
-                            <p class="nav-dd-heading" aria-hidden="true">Einstieg</p>
-                            <a href="/klangprofil/?utm_source=website&amp;utm_content=menue" class="nav-dropdown-link"><span class="nav-dd-title">Dein Klangprofil</span><span class="nav-dd-meta">kostenlos · 5 Minuten</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Kurse</p>
-                            <a href="/von-anfang-an-handpan-spielen/" class="nav-dropdown-link"><span class="nav-dd-title">Von Anfang an spielen</span><span class="nav-dd-meta">10 Wochen live · Anfänger</span></a>
-                            <a href="/rhythmus-fundament/" class="nav-dropdown-link"><span class="nav-dd-title">Rhythmus Fundament 1.0</span><span class="nav-dd-meta">Videokurs · 6,5 Wochen</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Vor Ort</p>
-                            <a href="/retreats/" class="nav-dropdown-link"><span class="nav-dd-title">Retreats</span><span class="nav-dd-meta">2–3 Tage · Warteliste</span></a>
-                        </li>
-                        <li class="nav-dd-col">
-                            <p class="nav-dd-heading" aria-hidden="true">Der Jahresweg</p>
-                            <a href="/mitgliedschaft/" class="nav-dropdown-link"><span class="nav-dd-title">Der Jahresweg</span><span class="nav-dd-meta">ein Jahr · zwei Stufen</span></a>
-                            <a href="/mitgliedschaft/persoenlichkeit/" class="nav-dropdown-link"><span class="nav-dd-title">Stufe 1 · Persönlichkeit</span><span class="nav-dd-meta">dranbleiben und mit Freude üben</span></a>
-                            <a href="/mitgliedschaft/seele/" class="nav-dropdown-link"><span class="nav-dd-title">Stufe 2 · Seele</span><span class="nav-dd-meta">spielen, was dich und andere berührt</span></a>
-                            <p class="nav-dd-heading" aria-hidden="true">Einzeln begleitet</p>
-                            <a href="/kaufberatung/" class="nav-dropdown-link"><span class="nav-dd-title">Kaufberatung</span><span class="nav-dd-meta">vor dem Instrumentenkauf</span></a>
-                        </li>
-                        <li class="nav-dd-all"><a href="/programm/" class="nav-dropdown-link nav-dd-all-link">Das gesamte Programm und die Konzeption →</a></li>
-                    </ul>
-                </li>
-                <li><a href="/instrumente/" class="nav-link">Instrumente</a></li>
-            </ul>
-            <div class="nav-konto"><a href="https://lernen.handpan.schule/auth/login" class="nav-einloggen">Einloggen</a><a href="https://lernen.handpan.schule/" class="nav-login">Lernplattform</a></div>
+            </div>
         </div>
     </nav>
 
@@ -338,87 +292,68 @@
          HANDPAN-KAUFBERATUNG
          ============================================ -->
     <main id="main-content">
-    <div id="page-stufe-1" class="page-content active gravur">
-        <!-- 1 · Hero: Stufe, Versprechen, ein Knopf (eigenes Stufen-Video folgt, das Path-Video ist raus) -->
+    <div id="page-stufe-1" class="page-content active gravur sl">
+        <!-- Aufbau wie /von-anfang-an-handpan-spielen/ und /rhythmus-fundament/ (Nils, 23.12.2026) -->
+        <!-- 1 · Hero: Zielgruppe, Versprechen, Film, Knopf, Vertrauen. Sobald das eigene Stufen-Video gedreht ist, ersetzt es den Film. -->
         <section class="page-hero">
-            <div class="hero-content container-narrow">
-                <p class="ms-kicker">Der Jahresweg · das Fundament</p>
-                <h1><span class="ms-h1-stufe">Stufe 1 ·</span> <em class="ms-gold">Persönlichkeit</em></h1>
-                <p class="ms-slogan">Klingen, wie du bist.</p>
-                <p class="hero-subtitle">Regelmäßigkeit, Ausrichtung und Lebendigkeit. Für alle, die wahllos üben und eine Struktur suchen.</p>
-                <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>725&nbsp;€</span></p>
-                <p class="preisfrist" data-preisfrist style="margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem;">Preis ab 1.&nbsp;Januar 2027: 995&nbsp;€. Dein Preis jetzt, bis 31.&nbsp;Dezember: 725&nbsp;€.</p>
-                <a class="cta cta--primary" href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">15 Minuten mit mir sprechen</a>
-            </div>
-        </section>
-        <!-- 1b · Für wen (direkt nach dem Hero, damit du sofort weißt, ob die Stufe zu dir passt) -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Für wen</h2>
-                <p class="ms-fuer-wen">Stufe 1 ist für dich, wenn du dich an die Handpan setzt und nicht recht weißt, was du üben sollst, und eine eigene Praxis daraus noch nicht entstanden ist.</p>
-                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> ist Stufe 1, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Wenn du ganz am Anfang stehst, ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg. Und wenn du schon vieles verinnerlicht hast und spürst, dass dein eigener Ausdruck fehlt, schau dir <a href="/mitgliedschaft/seele/">Stufe 2</a> an.</p>
-                <p class="ms-wahl-hinweis">Unsicher, ob es passt? <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
-            </div>
-        </section>
-        <!-- Nils spielt zu Hause (Musikvideo „Mercury Pan 2“, 1:00–1:19), stumm in Schleife; „Klang an“ spielt die ganze Tonspur (4:06) in Schleife, unabhängig vom Bild -->
-        <div class="tf-buehne"><div class="tf-bild">
+            <div class="hero-content container-narrow sl-hero">
+                <!-- Beide Sätze gleich groß, nur andere Farbe (Nils, 23.12.2026, Vorbild acquisition.com) -->
+                <h1 class="sl-titel"><span class="sl-ruf">Für Menschen, die <span class="sl-nw-mobil">bereit sind</span> zu&nbsp;investieren:</span> Bau dir die Praxis, die dich an dein Ziel&nbsp;führt.</h1>
+                <!-- Nils spielt zu Hause (Musikvideo „Mercury Pan 2“, 1:00–1:19), stumm in Schleife; „Klang an“ spielt die ganze Tonspur (4:06) in Schleife, unabhängig vom Bild -->
+                <div class="tf-buehne sl-film"><div class="tf-bild">
             <video class="tf-film" muted loop playsinline preload="none" poster="/images/stufen-tiefe/stufe1-spiel-poster.webp" width="1600" height="900" aria-label="Nils Caspar spielt Handpan zu Hause"><source src="/video/stufe1-spiel.mp4" type="video/mp4"></video>
             <audio class="tf-klang" loop preload="none" src="/video/stufe1-klang.m4a?v=2"></audio>
         </div><button type="button" class="tf-ton" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.2"/></svg><span>Klang an</span></button></div>
-        <!-- 2 · Kennst du das? VON in Nils' Worten, dann Stimmen -->
-        <section class="section-dark ms-themen-section">
-            <div class="container">
-                <div class="container-narrow" style="padding: 0;">
-                <h2 class="section-title">Kennst du das?</h2>
-                <p class="ms-von-titel">Du weißt nicht, <em>was du tust</em></p>
-                <ul class="ms-von-kurz">
-                    <li>Du weißt nicht, wo du stehst und was du üben sollst.</li>
-                    <li>Du spielst mal viel, mal gar nicht. Eine feste Praxis fehlt.</li>
-                    <li>Du merkst kaum, dass du weiterkommst.</li>
-                    <li>Du weißt nicht, wohin du mit deinem Spiel willst.</li>
-                    <li>Du zweifelst, ob du überhaupt schön spielen kannst.</li>
+                <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
+                <ul class="sl-vertrauen">
+                    <!-- Google-Bewertung der Schule, geprüft am 18.12.2026: 4,9 bei 24 Rezensionen. Zahl wird nicht automatisch aktualisiert. -->
+                    <li><span class="sl-sterne" aria-hidden="true">★★★★★</span><span><strong>4,9 bei Google</strong><a href="https://share.google/Ba3Udt5Ql1dMFnv4f" target="_blank" rel="noopener">24 Rezensionen lesen</a></span></li>
+                    <li class="sl-info"><svg class="sl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12h5"/></svg><span><strong>Ich wähle genau aus,</strong>wen ich in die Gruppe lasse</span>
+                        <button type="button" class="sl-info__knopf" aria-expanded="false" aria-controls="sl-info-gruppe" aria-label="Warum ich genau auswähle"><i aria-hidden="true">i</i></button>
+                        <div class="sl-info__fenster" id="sl-info-gruppe" role="note" hidden>
+                            <p>Die Qualität der Gruppe bestimmt sehr stark, wie gut du dich selbst beim Wort nehmen kannst. Und wie sehr du in einem natürlichen Prozess am Handpan-Spielen gehalten und getragen wirst.</p>
+                            <p>Deshalb wähle ich genau aus, wen ich in die Gruppe lasse, damit wir gemeinsam intensiv in eine Richtung gehen können.</p>
+                        </div>
+                    </li>
                 </ul>
-                <p class="ms-leitsatz">Hier bekommst du zuerst genau das, was du brauchst: eine Praxis, die wiederkehrt, die auf das richtige Lernziel ausgerichtet ist und die von innerer Motivation und Freude getragen wird.</p>
-                </div>
-                <!-- Sonjas Fazit nach ca. 6 Monaten, wörtlich aus ihrer Nachricht in der Community; die Sätze zum Elementekurs sind ausgelassen, weil er nicht zu den Stufen gehört -->
-                <figure class="ms-fazit">
-                    <p class="ms-fazit-kopf">Ein persönliches Fazit nach ca. 6 Monaten</p>
-                    <ul class="ms-fazit-liste">
-                        <li>Ich sage nie mehr, ich kann noch nicht an die Öffentlichkeit mit der Handpan, sondern tu es.</li>
-                        <li>Ich werte mich und mein Spiel nicht ab.</li>
-                        <li>Ich drehe den Wasserhahn beim Zähneputzen zu.</li>
-                        <li>Ich habe eine innige Gemeinschaft mit neuen, tollen Menschen mit gleichem Ziel gefunden, dazu eine neue Freundin, mit der ich gemeinsam spielen kann, sogar aus meinem Wohnort.</li>
-                        <li>Ich habe bereits mehrere wunderschöne Meditationen erfühlen dürfen.</li>
-                        <li>Ich spiele täglich, meist nicht nur einmal, voller Freude und ideenreich Handpan.</li>
-                        <li>Ich habe den Eindruck von deutlich spürbarem Fortschritt.</li>
-                        <li>Ich erzähle heute, ca. 150 Tage nach meinem Beginn hier, meine ersten Märchen und Geschichten, während ich dazu Handpan spiele.</li>
-                        <li>Ich schreibe nach über 25 Jahren wieder: Gedichte, Liedtexte, Musik.</li>
-                        <li>Ich bin noch ausgeglichener und dankbarer wie vorher.</li>
-                    </ul>
-                    <blockquote class="ms-fazit-schluss">
-                        <p>Vielleicht auch deshalb: Keine Handpan an der Wand erinnert mich mehr schmerzhaft täglich daran, dass ich sie gekauft habe, um meine Gefühle auszudrücken, ans Universum abzugeben und zu spielen.</p>
-                        <p class="ms-fazit-klang">Denn heute spiele ich mein unerschöpfliches Inneres nach außen und bringe es zum Klingen.</p>
-                        <footer>Sonja A. <span>nach ca. 6 Monaten in der Schule · Nachricht in der Community</span></footer>
-                    </blockquote>
-                </figure>
-                <div class="ms-stimmen">
-                    <article class="ms-stimme">
-                        <p class="ms-stimme-zitat">„Ich spiele nichts nach, ich spiele nur Eigenes.“</p>
-                        <p>Vor drei Jahren habe ich mir den Traum erfüllt und mir ein Instrument gekauft. Und genauso ist es leider wieder im Sande verlaufen. Ich habe einige Kurse gemacht, jedoch immer wieder angefangen und wieder aufgehört. Ich hatte keine Idee, was ich zu Hause üben kann. Hier hatte ich jeden Tag eine kleine Übungseinheit, und ich habe es wirklich geschafft, die Handpan in mein tägliches Leben zu integrieren. Ich habe so viele Ideen. Ich spiele und ich höre mir zu. Diese innere Ruhe und diese Idee, zu sich selbst zu finden, das ist für mich das große Geschenk.</p>
-                        <footer>Anja <span>Rhythmus Fundament · <a href="/stimmen/">Video auf der Stimmen-Seite</a></span></footer>
-                    </article>
-                    <article class="ms-stimme">
-                        <p class="ms-stimme-zitat">„Es gibt keinen Druck und keinen Zwang.“</p>
-                        <p>Nils macht Angebote, motiviert und begleitet jeden in seinem eigenen Tempo. Dadurch entsteht eine entspannte Atmosphäre, in der Lernen wirklich Freude macht. Jedes Mal, wenn ein neues Video erscheint, freue ich mich darauf. Es fühlt sich ein wenig wie Ankommen an. Für mich ist das Lernen hier eine Reise weit über die Musik hinaus. Ich habe nicht nur den Beginn vom Handpan spielen gelernt, sondern auch viel über mich selbst und für mein Leben mitgenommen.</p>
-                        <footer>Anja S. <span>Rhythmus Fundament · Google</span></footer>
-                    </article>
-                </div>
-                <p class="ms-mehr"><a href="/stimmen/">Alle Stimmen →</a></p>
             </div>
         </section>
-        <!-- 3 · Deine drei Themen -->
-        <section class="section-dark ms-themen-section">
+        <!-- 2 · Fakten -->
+        <section class="section-meta">
+            <div class="container-narrow" style="max-width: 1080px;">
+                <dl class="sl-fakten">
+                    <div class="sl-fakt"><dt>Dauer</dt><dd>Ein Jahr</dd><dd class="sl-fakt-sub">mit mir und der Gruppe</dd></div>
+                    <div class="sl-fakt"><dt>Live</dt><dd>1× im Monat</dd><dd class="sl-fakt-sub">mit Aufnahmen</dd></div>
+                    <div class="sl-fakt"><dt>Für dich</dt><dd>1 Aufgabe</dd><dd class="sl-fakt-sub">jeden Monat</dd></div>
+                    <div class="sl-fakt"><dt>Gemeinsam</dt><dd>1 Aufgabe</dd><dd class="sl-fakt-sub">mit der Gruppe, alle zwei Monate</dd></div>
+                    <div class="sl-fakt"><dt>Format</dt><dd>100&nbsp;% online</dd><dd class="sl-fakt-sub">mit Videobibliothek</dd></div>
+                </dl>
+            </div>
+        </section>
+        <!-- 3 · Kennst du das? → Das eigentliche Problem (Nils' Diktat für das Video, 23.12.2026) -->
+        <section class="section-dark sl-bruecke-oben">
+            <div class="container-narrow">
+                <h2 class="section-title">Kennst du das?</h2>
+                <ul class="sl-symptome" aria-label="Kennst du das?" data-rf-folge>
+                    <li>Du weißt nicht, wo du stehst und <strong>was du üben sollst</strong>.</li>
+                    <li>Du spielst mal viel, mal gar nicht. <strong>Eine feste Praxis fehlt.</strong></li>
+                    <li>Du merkst kaum, dass du <strong>weiterkommst</strong>.</li>
+                    <li>Du weißt nicht, <strong>wohin</strong> du mit deinem Spiel willst.</li>
+                    <li>Du denkst, dass du noch <strong>mehr Wissen</strong> brauchst, bevor du wirklich anfangen kannst.</li>
+                </ul>
+                <div class="sl-kern" role="note" data-rf-kern>
+                    <p class="sl-kern__label">Das eigentliche Problem</p>
+                    <p class="sl-kern__satz">Dir fehlt nicht noch mehr Wissen. Dir fehlt eine Praxis, in der du es anwendest.</p>
+                    <p class="sl-kern__text">Es gibt unendlich viel Material da draußen. Aber das Ansammeln von Wissen war noch nie die Lösung, mittlerweile ist es sogar zum Problem geworden. Du brauchst einen Kompass, an dem du dich ausrichten kannst, um deine eigene, ehrliche Praxis zu entwickeln.</p>
+                </div>
+            </div>
+            <div class="sl-scharnier" aria-hidden="true" data-rf-scharnier><span></span></div>
+        </section>
+        <!-- 4 · Deine drei Themen -->
+        <section class="section-light ms-themen-section sl-bruecke-unten">
             <div class="container">
+                <p class="sl-ueberleitung">Und genau hier setzt Stufe 1 an.</p>
                 <h2 class="section-title">Deine drei Themen</h2>
                 <div class="ms-themen-grid">
                     <article class="ms-thema">
@@ -460,20 +395,53 @@
                         </ul>
                     </article>
                 </div>
+                <div class="sl-weiter">
+                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                    <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
+                </div>
             </div>
         </section>
-        <!-- 4 · Am Ende -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Am Ende des Jahres</h2>
-                <p class="ms-zu-satz">Du gestaltest deinen Fortschritt selbstständig</p>
-                <ul class="ms-zu tf-linie-zu" data-tiefe>
-                    <li>Du weißt, <b>wer du am Instrument bist</b> und wohin du willst.</li>
-                    <li>Du <b>spielst regelmäßig</b>, und es fühlt sich leicht an.</li>
-                    <li>Du erlebst <b>tiefe Momente im Flow</b>.</li>
-                    <li>Du <b>vertraust deinem Gespür</b> für Klang.</li>
-                    <li>Du gestaltest deinen Weg selbst, <b>an der Handpan und darüber hinaus</b>.</li>
-                </ul>
+        <!-- 5 · Stimmen -->
+        <section class="section-dark ms-themen-section sl-stimmen" id="stimmen">
+            <div class="sl-stimmen__bild" aria-hidden="true">
+                <img src="/images/optimized/hero-handpan-2-1920.webp" srcset="/images/optimized/hero-handpan-2-1280.webp 1280w, /images/optimized/hero-handpan-2-1920.webp 1920w" sizes="(max-width: 768px) 138vw, min(100vw, 1700px)" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="container">
+                <h2 class="section-title">Stimmen aus der Schule</h2>
+                <!-- Sonjas Fazit nach ca. 6 Monaten, wörtlich aus ihrer Nachricht in der Community; die Sätze zum Elementekurs sind ausgelassen, weil er nicht zu den Stufen gehört -->
+                <figure class="ms-fazit">
+                    <p class="ms-fazit-kopf">Ein persönliches Fazit nach ca. 6 Monaten</p>
+                    <ul class="ms-fazit-liste">
+                        <li>Ich sage nie mehr, ich kann noch nicht an die Öffentlichkeit mit der Handpan, sondern tu es.</li>
+                        <li>Ich werte mich und mein Spiel nicht ab.</li>
+                        <li>Ich drehe den Wasserhahn beim Zähneputzen zu.</li>
+                        <li>Ich habe eine innige Gemeinschaft mit neuen, tollen Menschen mit gleichem Ziel gefunden, dazu eine neue Freundin, mit der ich gemeinsam spielen kann, sogar aus meinem Wohnort.</li>
+                        <li>Ich habe bereits mehrere wunderschöne Meditationen erfühlen dürfen.</li>
+                        <li>Ich spiele täglich, meist nicht nur einmal, voller Freude und ideenreich Handpan.</li>
+                        <li>Ich habe den Eindruck von deutlich spürbarem Fortschritt.</li>
+                        <li>Ich erzähle heute, ca. 150 Tage nach meinem Beginn hier, meine ersten Märchen und Geschichten, während ich dazu Handpan spiele.</li>
+                        <li>Ich schreibe nach über 25 Jahren wieder: Gedichte, Liedtexte, Musik.</li>
+                        <li>Ich bin noch ausgeglichener und dankbarer wie vorher.</li>
+                    </ul>
+                    <blockquote class="ms-fazit-schluss">
+                        <p>Vielleicht auch deshalb: Keine Handpan an der Wand erinnert mich mehr schmerzhaft täglich daran, dass ich sie gekauft habe, um meine Gefühle auszudrücken, ans Universum abzugeben und zu spielen.</p>
+                        <p class="ms-fazit-klang">Denn heute spiele ich mein unerschöpfliches Inneres nach außen und bringe es zum Klingen.</p>
+                        <footer>Sonja A. <span>nach ca. 6 Monaten in der Schule · Nachricht in der Community</span></footer>
+                    </blockquote>
+                </figure>
+                <div class="ms-stimmen">
+                    <article class="ms-stimme">
+                        <p class="ms-stimme-zitat">„Ich spiele nichts nach, ich spiele nur Eigenes.“</p>
+                        <p>Vor drei Jahren habe ich mir den Traum erfüllt und mir ein Instrument gekauft. Und genauso ist es leider wieder im Sande verlaufen. Ich habe einige Kurse gemacht, jedoch immer wieder angefangen und wieder aufgehört. Ich hatte keine Idee, was ich zu Hause üben kann. Hier hatte ich jeden Tag eine kleine Übungseinheit, und ich habe es wirklich geschafft, die Handpan in mein tägliches Leben zu integrieren. Ich habe so viele Ideen. Ich spiele und ich höre mir zu. Diese innere Ruhe und diese Idee, zu sich selbst zu finden, das ist für mich das große Geschenk.</p>
+                        <footer>Anja <span>Rhythmus Fundament · <a href="/stimmen/">Video auf der Stimmen-Seite</a></span></footer>
+                    </article>
+                    <article class="ms-stimme">
+                        <p class="ms-stimme-zitat">„Es gibt keinen Druck und keinen Zwang.“</p>
+                        <p>Nils macht Angebote, motiviert und begleitet jeden in seinem eigenen Tempo. Dadurch entsteht eine entspannte Atmosphäre, in der Lernen wirklich Freude macht. Jedes Mal, wenn ein neues Video erscheint, freue ich mich darauf. Es fühlt sich ein wenig wie Ankommen an. Für mich ist das Lernen hier eine Reise weit über die Musik hinaus. Ich habe nicht nur den Beginn vom Handpan spielen gelernt, sondern auch viel über mich selbst und für mein Leben mitgenommen.</p>
+                        <footer>Anja S. <span>Rhythmus Fundament · Google</span></footer>
+                    </article>
+                </div>
+                <p class="ms-mehr"><a href="/stimmen/">Alle Stimmen →</a></p>
             </div>
         </section>
         <!-- 5 · So läuft dein Jahr: der Jahreskreis wie in der Lern-App (rhythm-gym app/mitgliedschaft/StufenWeg.tsx, inhalt.ts), Nils 26.11. -->
@@ -594,10 +562,10 @@
                 </div>
                 <h3 class="ms-jk-traeger-titel">Was dich das ganze Jahr trägt</h3>
                 <ol class="ms-jahr-liste">
-                    <li><b>Ein Live-Call im Monat</b> mit mir, mit Aufnahmen.</li>
-                    <li><b>Videos</b>, Schritt für Schritt.</li>
-                    <li><b>Gruppenaufgaben und Challenges</b> mit den anderen.</li>
-                    <li><b>Eigene Forschungsaufgaben</b>, oft über mehrere Wochen.</li>
+                    <li><b>Einmal im Monat live</b> mit mir, mit Aufnahmen.</li>
+                    <li><b>Eine persönliche Aufgabe im Monat</b>.</li>
+                    <li><b>Alle zwei Monate eine Gruppenaufgabe</b>, bei der ich dich und die Gruppe beim Wort nehme.</li>
+                    <li><b>Eine Videobibliothek</b>, die dir jeden Schritt und die Psychologie dahinter erklärt.</li>
                 </ol>
                 <p class="ms-verantwortung">Du übernimmst Verantwortung für dein Üben und teilst dir deine Zeit selbst ein. Live wachsen wir gemeinsam.</p>
             </div>
@@ -618,18 +586,41 @@
             })();
             </script>
         </section>
-        <!-- 7 · Wer dich begleitet -->
+        <!-- 7 · Am Ende -->
+        <section class="section-light">
+            <div class="container-narrow">
+                <h2 class="section-title">Am Ende des Jahres</h2>
+                <p class="ms-zu-satz">Du gestaltest deinen Fortschritt selbstständig</p>
+                <ul class="ms-zu tf-linie-zu" data-tiefe>
+                    <li>Du weißt, <b>wer du am Instrument bist</b> und wohin du willst.</li>
+                    <li>Du <b>spielst regelmäßig</b>, und es fühlt sich leicht an.</li>
+                    <li>Du erlebst <b>tiefe Momente im Flow</b>.</li>
+                    <li>Du <b>vertraust deinem Gespür</b> für Klang.</li>
+                    <li>Du gestaltest deinen Weg selbst, <b>an der Handpan und darüber hinaus</b>.</li>
+                </ul>
+                <div class="sl-weiter">
+                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                    <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
+                </div>
+            </div>
+        </section>
+        <!-- 8 · Für wen -->
         <section class="section-dark">
             <div class="container-narrow">
-                <h2 class="section-title">Wer dich begleitet</h2>
-                <div class="ms-guide">
-                    <img src="/images/optimized/portrait-frontal.webp" alt="Nils Caspar" loading="lazy" decoding="async" width="480" height="320">
-                    <div>
-                        <p class="ms-guide-lead">Ich bin Nils Caspar, Schlagzeuger und Percussionist seit über 20&nbsp;Jahren und Bachelor of Arts in Expressive Arts.</p>
-                        <p>Ich habe die Handpan Schule des Lebens gegründet, damit du hier sein darfst, wie du bist, und deinen eigenen Ausdruck findest.</p>
-                        <p><a href="/nils-caspar/" class="ms-mehr-link">Mehr über mich →</a></p>
-                    </div>
-                </div>
+                <h2 class="section-title">Für wen ist das?</h2>
+                <p class="sl-vorsatz">Für dich, wenn …</p>
+                <ul class="sl-pruef" data-rf-folge>
+                    <li><span>… du dich an die Handpan setzt und <strong>nicht recht weißt, was du üben sollst</strong>.</span></li>
+                    <li><span>… du schon einiges gesammelt hast und daraus <strong>eine eigene Praxis</strong> machen willst.</span></li>
+                    <li><span>… du bereit bist, <strong>ernsthaft in dich zu investieren</strong>, ein Jahr lang.</span></li>
+                </ul>
+                <p class="sl-vorsatz">Nicht der richtige Weg ist es, wenn …</p>
+                <ul class="sl-pruef sl-pruef--nicht" data-rf-folge>
+                    <li><span>… du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst.</span></li>
+                    <li><span>… du ganz am Anfang stehst. Dann ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg.</span></li>
+                    <li><span>… du schon vieles verinnerlicht hast und dein eigener Ausdruck fehlt. Dann schau dir <a href="/mitgliedschaft/seele/">Stufe 2</a> an.</span></li>
+                </ul>
+                <p class="sl-wahl">Ich wähle genau aus, wen ich mitnehme und wen ich in die Gruppe lasse.</p>
             </div>
         </section>
         <!-- 8 · Das Tor -->
@@ -641,7 +632,7 @@
                 <p class="ms-raten">Einmal zahlen, ein Jahr dabei. Es verlängert sich nicht von selbst.</p>
                 <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 7.&nbsp;Januar beginnen.</p>
                 <div class="ms-tor-knoepfe">
-                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta--primary">15 Minuten mit mir sprechen</a>
+                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                 </div>
                 <p class="ms-tor-hinweis">Wir beginnen am 7. Januar 2027. Wenn die Stufe zu dir passt, bekommst du nach unserem Gespräch den Link zur Buchung. Damit ist dein Platz sicher, und ab Neujahr ist deine Stufe auf der Lernplattform freigeschaltet. Lieber in 3 Raten per Überweisung? <a href="mailto:kontakt@handpan.schule?subject=Stufe%201%20Pers%C3%B6nlichkeit">Schreib mir kurz.</a></p>
             </div>
@@ -649,7 +640,15 @@
         <!-- 9 · Fragen -->
         <section class="section-dark ms-faq-section">
             <div class="container-narrow">
-                <h2 class="section-title">Fragen</h2>
+                <h2 class="section-title">Häufige Fragen</h2>
+                <details class="ms-faq">
+                    <summary>Ein ganzes Jahr? Darauf will ich mich nicht festlegen.</summary>
+                    <p>Das geht vielen so. Du musst in diesem Jahr auch nicht jeden Tag gleich präsent sein oder gleich viel geben. Du arbeitest einfach kontinuierlich an deiner Praxis. Bei meinen Anfängern sehe ich schon nach zehn Wochen, wie viel sich verändert.</p>
+                </details>
+                <details class="ms-faq">
+                    <summary>Warum nicht einfach allein?</summary>
+                    <p>Wenn du in der Gruppe lernst, siehst du dich selbst in den anderen. Mit etwas Abstand kannst du deine eigenen Probleme viel besser überwinden. Und du bekommst Ideen und Fragen, die du dir sonst niemals stellen würdest.</p>
+                </details>
                 <details class="ms-faq">
                     <summary>Wann geht es los?</summary>
                     <p>Am 7. Januar 2027. Vorher sprechen wir 15 Minuten miteinander. Danach kannst du buchen, und dein Platz ist sicher. Steigst du später ein, hast du sofort Zugang, und dein Jahr läuft ab dem Kauf.</p>
@@ -672,6 +671,28 @@
                 </details>
             </div>
         </section>
+        <!-- 7 · Wer dich begleitet -->
+        <section class="section-dark">
+            <div class="container-narrow">
+                <h2 class="section-title">Wer dich begleitet</h2>
+                <div class="ms-guide">
+                    <img src="/images/optimized/portrait-frontal.webp" alt="Nils Caspar" loading="lazy" decoding="async" width="480" height="320">
+                    <div>
+                        <p class="ms-guide-lead">Ich bin Nils Caspar, Schlagzeuger und Percussionist seit über 20&nbsp;Jahren und Bachelor of Arts in Expressive Arts.</p>
+                        <p>Ich habe die Handpan Schule des Lebens gegründet, damit du hier sein darfst, wie du bist, und deinen eigenen Ausdruck findest.</p>
+                        <p><a href="/nils-caspar/" class="ms-mehr-link">Mehr über mich →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 12 · Abschluss -->
+        <section class="section-dark">
+            <div class="container-narrow" style="text-align: center;">
+                <h2 class="section-title">Passt du in diese Gruppe?</h2>
+                <p class="sl-vorsatz">15 Minuten, du und ich. Du erzählst mir von dir und deinem Spiel, und ich sage dir ehrlich, ob du reinpasst oder ob etwas anderes besser für dich ist.</p>
+                <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+            </div>
+        </section>
         <!-- 10 · Die andere Stufe -->
         <section class="section-dark">
             <div class="container-narrow">
@@ -687,144 +708,31 @@
          ============================================ -->
     </main>
 
-    <footer>
+    <!-- Kurze Fußzeile ohne Wege zu anderen Seiten (23.12.2026); Impressum, Datenschutz und Cookie-Einstellungen müssen erreichbar bleiben -->
+    <footer class="sl-fuss">
         <div class="container">
-            <div class="newsletter-signup newsletter-still">
-                <div class="newsletter-zeichen" aria-hidden="true"><span></span><img src="/images/logo-mandala-konstruiert.svg" alt="" width="64" height="64"><span></span></div>
-                <p class="newsletter-kicker">Post von Nils</p>
-                <p class="newsletter-title">Kurze Briefe von mir</p>
-                <p class="newsletter-personal">„Manchmal ist es nur ein Satz, der dich wieder an die Handpan bringt. Den schreibe ich dir.“<span>Nils</span></p>
-                <p class="newsletter-text">Ein Gedanke, eine kleine Übung für dein Spiel und die Einladungen zu den nächsten Live-Terminen. Kurz gehalten, mindestens einmal im Monat.</p>
-                <form class="newsletter-form" id="newsletter-form">
-                    <div class="newsletter-input-group">
-                        <input type="email" name="EMAIL" id="newsletter-email" placeholder="Deine E-Mail-Adresse" required>
-                        <button type="submit">Eintragen</button>
-                    </div>
-                    <input type="text" name="email_address_check" value="" style="display:none !important;">
-                    <input type="hidden" name="locale" value="de">
-                </form>
-                <p class="newsletter-hint">Double-Opt-in: Du bestätigst per Mail. Abmelden geht jederzeit. <a href="/datenschutz/">Datenschutz</a></p>
-                <p class="newsletter-success" id="newsletter-success" style="display:none; color: var(--color-accent); margin-top: var(--spacing-sm); font-size: 0.95rem;">
-                    ✓ Fast geschafft — <strong>schau jetzt in dein E-Mail-Postfach!</strong> Erst wenn du den Bestätigungslink in der E-Mail anklickst, ist deine Anmeldung abgeschlossen. Nichts gefunden? Wirf einen Blick in den Spam-Ordner.
-                </p>
-            </div>
-            <!-- Footer Grid -->
-            <div class="footer-grid">
-                <!-- Spalte 1: Schule -->
-                <div class="footer-col">
-                    <p class="footer-brand-name">Handpan Schule des Lebens</p>
-                    <p class="footer-tagline">Handpan lernen mit Tiefe<br>und Bewusstsein</p>
-                    <p class="footer-brand-credit">Nils Caspar<br>BA Expressive Arts &amp; Musiker</p>
-                    <div class="footer-social">
-                        <a href="https://www.facebook.com/nilscasparpoesie" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                        <a href="https://www.instagram.com/nils_caspar_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                        </a>
-                        <a href="https://www.youtube.com/@nilscaspar36" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Spalte 2: Angebote -->
-                <div class="footer-col">
-                    <p class="footer-col-heading">Angebote</p>
-                    <ul>
-                        <li><a href="/klangprofil/?utm_source=website&amp;utm_content=fusszeile">Dein Klangprofil</a></li>
-                        <li><a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a></li>
-                        <li><a href="/rhythmus-fundament/">Rhythmus Fundament 1.0</a></li>
-                        <li><a href="/mitgliedschaft/">Der Jahresweg</a></li>
-                        <li><a href="/kaufberatung/">Kaufberatung</a></li>
-                        <li><a href="/retreats/">Retreats</a></li>
-                    </ul>
-                </div>
-
-                <!-- Spalte 3: Über uns -->
-                <div class="footer-col">
-                    <p class="footer-col-heading">Über uns</p>
-                    <ul>
-                        <li><a href="/nils-caspar/">Nils Caspar</a></li>
-                        <li><a href="/stimmen/">Stimmen</a></li>
-                        <li><a href="/ekstatisches-lernen/">Ekstatisches Lernen</a></li>
-                        <li><a href="/blog/">Blog</a></li>
-                    </ul>
-                </div>
-
-                <!-- Spalte 4: Kontakt -->
-                <div class="footer-col">
-                    <p class="footer-col-heading">Kontakt</p>
-                    <p class="footer-contact-item">
-                        <a href="mailto:kontakt@handpan.schule">kontakt@handpan.schule</a>
-                    </p>
-                    <p class="footer-contact-item">
-                        <a href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener noreferrer">WhatsApp schreiben &rarr;</a>
-                    </p>
-                    <address class="footer-address">
-                        Nederlinger Str. 97<br>
-                        80638 München
-                    </address>
-                </div>
-            </div>
-
-            <!-- Bottom Bar -->
             <div class="footer-bottom">
                 <p>&copy; 2026 Handpan Schule des Lebens</p>
                 <p>
-                    <a href="/impressum/">Impressum</a> &middot; <a href="/datenschutz/">Datenschutz</a> &middot; <a href="#" onclick="hpsResetCookieConsent(); return false;">Cookie-Einstellungen</a>
+                    <a href="/impressum/">Impressum</a> &middot; <a href="/datenschutz/">Datenschutz</a> &middot; <a href="mailto:kontakt@handpan.schule">Kontakt</a> &middot; <a href="#" onclick="hpsResetCookieConsent(); return false;">Cookie-Einstellungen</a>
                 </p>
             </div>
         </div>
     </footer>
 
-    <script src="/js/main.js?v=2026-12-20-angebote"></script>
+    <script src="/js/main.js?v=2026-12-23"></script>
 
-    <!-- Newsletter: Inline-Submit via fetch -->
     <script>
-        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            var form = this;
-            var formData = new FormData(form);
-            var btn = form.querySelector('button');
-            btn.textContent = '...';
-            btn.disabled = true;
-
-            fetch('https://f66d0849.sibforms.com/serve/MUIFAPN93eg9WYcR1uagT5e_vpt7UOB0rjpcvfBZgp-k67OFuWwlmQi--ebh7daQQiSQjQs6GKwVvJO30hnAaYDlq_h6seRaVtLssYLf5GGn1L7czO_WT_w2E_6FeM7ovMOeAcizqv0Vt7NPuXmYQFxsGbX11iJPhQr8OOCf4EjIDs1OQPGaFJ76hna2ksP3UxaZTHpbHMQbDc9M', {
-                method: 'POST',
-                body: formData,
-                mode: 'no-cors'
-            }).then(function() {
-                form.style.display = 'none';
-                document.getElementById('newsletter-success').style.display = '';
-            }).catch(function() {
-                form.style.display = 'none';
-                document.getElementById('newsletter-success').style.display = '';
-            });
-        });
-    </script>
-
-    <div class="lang-switcher" id="lang-switcher">
-        <button class="lang-badge" onclick="document.getElementById('lang-switcher').classList.toggle('open')" aria-label="Sprache wechseln">
-            <span class="lang-badge-icon">🌐</span> DE
-        </button>
-        <div class="lang-dropdown">
-            <a href="/" class="active">Deutsch</a>
-            <a href="/en/">English</a>
-            <a href="/fr/">Français</a>
-            <a href="/pt/">Português</a>
-            <a href="/es/">Español</a>
-            <a href="/ja/">日本語</a>
-            <a href="/zh/">中文</a>
-        </div>
-    </div>
-    <script>
-    document.addEventListener('click', function(e) {
-        var switcher = document.getElementById('lang-switcher');
-        if (switcher && !switcher.contains(e.target)) {
-            switcher.classList.remove('open');
-        }
-    });
+    // Info-Fenster über dem „i“: Klick öffnet und schließt, auch Klick daneben und Esc
+    (function () {
+        var box = document.querySelector('.sl-info');
+        if (!box) return;
+        var knopf = box.querySelector('.sl-info__knopf'), fenster = box.querySelector('.sl-info__fenster');
+        function setzen(auf) { fenster.hidden = !auf; knopf.setAttribute('aria-expanded', auf ? 'true' : 'false'); }
+        knopf.addEventListener('click', function () { setzen(fenster.hidden); });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) setzen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fenster.hidden) { setzen(false); knopf.focus(); } });
+    })();
     </script>
 
     <script>
@@ -860,5 +768,6 @@
     </script>
     <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});document.querySelectorAll("[data-nach-frist]").forEach(function(e){e.hidden=false;});}</script>
     <script src="/js/stufen-tiefe.js?v=2026-12-17a" defer></script>
+    <script src="/js/rf-bewegung.js?v=2026-12-23" defer></script>
 </body>
 </html>

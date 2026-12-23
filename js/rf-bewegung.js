@@ -8,8 +8,8 @@
 (function () {
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (ruhig.matches || !('IntersectionObserver' in window)) return;
-    /* Auch auf /von-anfang-an-handpan-spielen/ (18.12.2026), gleiche data-rf-Attribute */
-    var seite = document.getElementById('page-rhythmus-fundament') || document.getElementById('page-von-anfang-an');
+    /* Auch auf /von-anfang-an-handpan-spielen/ (18.12.2026), gleiche data-rf-Attribute; Stufen-Seiten mit der Klasse „sl“ (23.12.2026) */
+    var seite = document.getElementById('page-rhythmus-fundament') || document.getElementById('page-von-anfang-an') || document.querySelector('.sl');
     if (!seite) return;
     document.documentElement.classList.add('rf-bewegt');
 
