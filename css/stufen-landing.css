@@ -96,3 +96,6 @@ nav .sl-kopf-cta:hover, nav .sl-kopf-cta:focus-visible { background: var(--color
 .rf-bewegt .sl [data-rf-kern] { opacity: 0; transform: scale(0.98); transition: opacity 0.9s ease, transform 0.9s ease; }
 .rf-bewegt .sl [data-rf-kern].rf-da { opacity: 1; transform: none; }
 .rf-bewegt .sl [data-rf-scharnier] span { transform: scaleY(var(--p, 0)); }
+
+/* Sehr schmal (320 px): der Knopf darf umbrechen */
+@media (max-width: 359px) { .sl a.sl-gold { white-space: normal; } }
