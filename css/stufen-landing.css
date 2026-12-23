@@ -6,6 +6,7 @@
 .sl h1, .sl h2, .sl h3 { text-wrap-style: balance; }
 .sl p, .sl li { text-wrap-style: pretty; }
 .sl .sl-nw { white-space: nowrap; }
+@media (max-width: 640px) { .sl .sl-nw-mobil { white-space: nowrap; } }
 .sl .sl-satz { display: inline-block; }
 .sl [id] { scroll-margin-top: 1rem; }
 
