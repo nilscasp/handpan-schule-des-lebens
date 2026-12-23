@@ -42,7 +42,8 @@ nav.sl-kopf .logo { cursor: default; }
 .sl .sl-info__knopf { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; }
 .sl .sl-info__knopf i { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; line-height: 1; transition: background 0.25s ease, color 0.25s ease; }
 .sl .sl-info__knopf:hover i, .sl .sl-info__knopf[aria-expanded="true"] i { background: var(--color-accent); color: #14110d; }
-.sl .sl-info__knopf:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; border-radius: 50%; }
+.sl .sl-info__knopf:focus { outline: none; }
+.sl .sl-info__knopf:focus-visible i { box-shadow: 0 0 0 3px #0A0E14, 0 0 0 5px var(--color-accent); }
 .sl .sl-info__fenster { position: absolute; z-index: 5; right: 0; bottom: calc(100% + 0.7rem); width: 22rem; max-width: 100%; padding: 1.2rem 1.3rem; border: 1px solid rgba(212,165,116,0.55); border-radius: 14px; background: #141A24; box-shadow: 0 18px 50px rgba(0,0,0,0.6); }
 @media (min-width: 521px) { .sl .sl-info__fenster { max-width: none; } }
 .sl .sl-info__fenster[hidden] { display: none; }

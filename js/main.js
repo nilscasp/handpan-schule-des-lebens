@@ -147,7 +147,7 @@
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 const sidebar = document.getElementById('calendar-sidebar');
-                if (sidebar.classList.contains('active')) {
+                if (sidebar && sidebar.classList.contains('active')) {
                     toggleCalendarSidebar();
                 }
             }
