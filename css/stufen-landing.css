@@ -12,6 +12,7 @@
 /* Kopf: nur der Schulname in der Mitte; scrollt mit der Seite weg (Nils, 23.12.2026, wie acquisition.com) */
 nav.sl-kopf { position: absolute; }
 nav.sl-kopf .container { justify-content: center; }
+nav.sl-kopf .logo { cursor: default; }
 @media (max-width: 520px) { nav.sl-kopf .logo { font-size: 0.72rem; letter-spacing: 0.14em; white-space: nowrap; } }
 
 /* Hero */
