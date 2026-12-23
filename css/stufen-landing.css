@@ -19,8 +19,8 @@ nav .sl-kopf-cta:hover, nav .sl-kopf-cta:focus-visible { background: var(--color
 @media (max-width: 640px) { #main-content .sl.gravur .page-hero { padding-top: 96px; } }
 .sl .sl-hero { text-align: center; }
 .sl .sl-marke { font-family: var(--font-nav); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 1rem; }
-.sl .sl-ruf { color: var(--color-accent); font-family: var(--font-serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.65rem); line-height: 1.4; margin: 0 0 0.6rem; }
-#main-content .sl h1.sl-titel { font-size: clamp(2.1rem, 5.6vw, 3.7rem); line-height: 1.12; max-width: 15em; margin: 0 auto 1.6rem; text-wrap: balance; }
+#main-content .sl h1.sl-titel { font-size: clamp(1.95rem, 5vw, 3.4rem); line-height: 1.14; max-width: 15em; margin: 0 auto 1.6rem; text-wrap: balance; }
+#main-content .sl h1.sl-titel .sl-ruf { display: block; color: var(--color-accent); text-wrap: balance; margin-bottom: 0.12em; }
 .sl.gravur .sl-film { margin: 0 auto 1.8rem; }
 .sl.gravur .sl-film .tf-bild { aspect-ratio: 16 / 9; border: 1px solid rgba(212,165,116,0.3); border-radius: 14px; -webkit-mask-image: none; mask-image: none; }
 .sl.gravur .sl-film .tf-ton { position: absolute; right: 0.8rem; bottom: 0.8rem; margin: 0; }
