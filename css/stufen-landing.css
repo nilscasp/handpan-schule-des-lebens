@@ -7,12 +7,12 @@
 .sl p, .sl li { text-wrap-style: pretty; }
 .sl .sl-nw { white-space: nowrap; }
 .sl .sl-satz { display: inline-block; }
-.sl [id] { scroll-margin-top: 5rem; }
+.sl [id] { scroll-margin-top: 1rem; }
 
-/* Kopf: nur Logo und ein Knopf */
-nav .sl-kopf-cta { margin-left: auto; padding: 0.55rem 1.1rem; border: 1px solid rgba(212,165,116,0.6); border-radius: 2px; color: var(--color-accent); text-decoration: none; font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; transition: background 0.3s ease, color 0.3s ease; }
-nav .sl-kopf-cta:hover, nav .sl-kopf-cta:focus-visible { background: var(--color-accent); color: var(--color-bg); }
-@media (max-width: 520px) { nav .logo { font-size: 0; gap: 0; } nav .sl-kopf-cta { padding: 0.6rem 0.8rem; letter-spacing: 0.12em; } }
+/* Kopf: nur der Schulname in der Mitte; scrollt mit der Seite weg (Nils, 23.12.2026, wie acquisition.com) */
+nav.sl-kopf { position: absolute; }
+nav.sl-kopf .container { justify-content: center; }
+@media (max-width: 520px) { nav.sl-kopf .logo { font-size: 0.72rem; letter-spacing: 0.14em; white-space: nowrap; } }
 
 /* Hero */
 #main-content .sl.gravur .page-hero { padding-top: 120px; }
