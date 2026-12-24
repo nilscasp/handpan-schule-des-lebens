@@ -37,7 +37,7 @@ try {
   try { if (localStorage.getItem(key)) return; } catch(e) {}
   var angebot = new URLSearchParams(window.location.search).get('angebot');
   var bundle = angebot === 'bundle', live = angebot === 'live', liveBundle = angebot === 'live-bundle';
-  fbq('track', 'Purchase', {value: liveBundle ? 499.00 : (bundle ? 379.00 : (live ? 399.00 : 279.00)), currency: 'EUR', content_name: liveBundle ? 'Rhythmus Fundament Live Bundle' : (bundle ? 'Rhythmus Fundament Bundle' : (live ? 'Rhythmus Fundament Live' : 'Rhythmus Fundament'))}, {eventID: sid});
+  fbq('track', 'Purchase', {value: liveBundle ? 605.00 : (bundle ? 459.00 : (live ? 495.00 : 349.00)), currency: 'EUR', content_name: liveBundle ? 'Rhythmus Fundament Live Bundle' : (bundle ? 'Rhythmus Fundament Bundle' : (live ? 'Rhythmus Fundament Live' : 'Rhythmus Fundament'))}, {eventID: sid});
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
