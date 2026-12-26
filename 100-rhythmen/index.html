@@ -147,7 +147,7 @@ $('play').onclick = () => st.laeuft ? stop() : start();
 const setBpm = v => { st.bpm = Math.max(40, Math.min(240, v)); $('bpm').value = st.bpm; $('bpm-o').innerHTML = st.bpm + '<i> Schläge</i> / min'; };
 $('bpm').oninput = e => setBpm(+e.target.value); $('lang').onclick = () => setBpm(st.bpm - 4); $('schnell').onclick = () => setBpm(st.bpm + 4);
 $('klick').onclick = () => { st.klick = !st.klick; $('klick').setAttribute('aria-pressed', st.klick); };
-function anker() { const h = location.hash; let nr = null; if (/^#nr-\d+$/.test(h)) nr = +h.slice(4); else if (/^#stufe-\d+$/.test(h)) { const s = STUFEN.find(x => x.nr === +h.slice(7)); nr = s && s.gruppen[0].rh[0][0]; } if (nr && alle[nr]) { waehle(nr, false); setTimeout(() => document.getElementById(h.slice(1))?.scrollIntoView({ block: "start" }), 120); } }
+function anker() { const h = location.hash; let nr = null; if (/^#nr-\d+$/.test(h)) nr = +h.slice(4); else if (/^#stufe-\d+$/.test(h)) { const s = STUFEN.find(x => x.nr === +h.slice(7)); nr = s && s.gruppen[0].rh[0][0]; } if (nr && alle[nr]) { waehle(nr, false); const hin = () => document.getElementById(h.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' }); hin(); setTimeout(hin, 120); document.fonts?.ready.then(hin); } }
 history.scrollRestoration = 'manual'; window.addEventListener('hashchange', anker); anker(); knopf();
 </script>
 </body>
