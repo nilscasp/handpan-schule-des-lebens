@@ -428,12 +428,51 @@
 #page-home .home-kurs__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.55rem); line-height: 1.2; color: var(--color-text); margin: 0; min-height: 2.4em; display: flex; align-items: center; }
 #page-home .home-kurs__zeile { font-family: var(--font-nav); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 0.6rem; }
 #page-home .home-kurs__bild {
-    display: block; width: min(100%, 230px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 1.1rem;
-    border: 1px solid rgba(212,165,116,0.35); box-shadow: 0 0 0 6px rgba(212,165,116,0.05), 0 16px 36px rgba(0,0,0,0.45);
+    position: relative; display: flex; align-items: flex-end; justify-content: center;
+    width: 100%; max-width: 280px; aspect-ratio: 1 / 0.95; margin: 0.4rem 0 1.4rem;
 }
-#page-home .home-kurs__bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#page-home .home-kurs__bild--logo { background: radial-gradient(circle at 50% 45%, rgba(212,165,116,0.16), #0e1016 70%); display: flex; align-items: center; justify-content: center; }
-#page-home .home-kurs__bild--logo img { width: 62%; height: 62%; object-fit: contain; opacity: 0.9; }
+/* dunkler Kreis hinter dem Buch, wie im Vorbild */
+#page-home .home-kurs__bild::before {
+    content: ""; position: absolute; left: 50%; bottom: 0; width: 86%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(212,165,116,0.16), rgba(20,22,30,0.95) 68%);
+    border: 1px solid rgba(212,165,116,0.22);
+}
+
+/* Buch-Mockup: Deckel leicht gedreht, Rücken links, Seitenschnitt rechts */
+.buch {
+    position: relative; display: block; z-index: 1;
+    transform: perspective(1100px) rotateY(-16deg) rotateX(2deg); transform-origin: 30% 50%;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 18px 22px 36px rgba(0,0,0,0.6), 2px 2px 6px rgba(0,0,0,0.4);
+    transition: transform .5s ease;
+}
+.buch img { display: block; width: 100%; height: auto; border-radius: 2px 5px 5px 2px; }
+.buch::before { /* Rücken und Falz */
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; z-index: 2; border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.12) 45%, rgba(0,0,0,0.25) 70%, transparent);
+}
+.buch::after { /* Seitenschnitt */
+    content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -9px; width: 9px; z-index: -1;
+    background: repeating-linear-gradient(90deg, #e9e2d4 0 1px, #cfc6b4 1px 2px);
+    transform: skewY(-18deg); transform-origin: left; border-radius: 0 2px 2px 0;
+}
+a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-8deg) rotateX(1deg) translateY(-4px); }
+.home-kurs__bild .buch--quer { width: 86%; margin-bottom: 14%; }
+.home-kurs__bild .buch--hoch { width: 56%; margin-bottom: 6%; }
+#page-home .home-neu__bild .buch { width: 92%; margin: 4% auto; }
+
+/* Klangprofil: kleines Heft, gesetzt im Stil der Kursbücher */
+.buch--klangprofil .buch__deckel {
+    display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 216 / 303; padding: 14% 12% 10%;
+    border-radius: 2px 5px 5px 2px; text-align: left;
+    background: radial-gradient(ellipse at 70% 75%, rgba(212,165,116,0.18), transparent 60%), linear-gradient(160deg, #15171f, #0b0d12);
+    border: 1px solid rgba(212,165,116,0.25);
+}
+.buch__kicker { font-family: var(--font-nav); font-size: 0.42rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); }
+.buch__titel { font-family: 'Cormorant Garamond', var(--font-serif); font-size: 1.35rem; line-height: 1.05; color: #f1e8da; margin-top: 18%; letter-spacing: 0.04em; text-transform: uppercase; }
+.buch__titel em { font-style: italic; text-transform: none; color: var(--color-accent); letter-spacing: 0; }
+.buch--klangprofil .buch__deckel img { width: 46%; height: auto; margin: auto auto 0; opacity: 0.85; border-radius: 0; }
+.buch__fuss { font-family: var(--font-nav); font-size: 0.4rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(241,232,218,0.6); margin-top: 12%; align-self: center; }
 #page-home .home-kurs .home-knopf { margin-top: auto; }
 
 @media (max-width: 1024px) {
@@ -450,6 +489,8 @@
     #page-home .home-kurs .home-marke { align-self: center; font-size: 0.82rem; padding: 0.32rem 0.7rem 0.36rem; }
     #page-home .home-kurs__titel { font-size: 1.1rem; min-height: 2.5em; justify-content: center; }
     #page-home .home-kurs__zeile { font-size: 0.6rem; letter-spacing: 0.12em; min-height: 2.4em; }
-    #page-home .home-kurs__bild { width: min(100%, 150px); margin-bottom: 0.8rem; }
+    #page-home .home-kurs__bild { max-width: 170px; margin-bottom: 0.9rem; }
+    .buch__titel { font-size: 0.95rem; }
+    .buch__kicker, .buch__fuss { font-size: 0.3rem; }
     #page-home .home-kurs .home-knopf { font-size: 1.05rem; padding: 0.5rem 1.1rem 0.6rem; }
 }
