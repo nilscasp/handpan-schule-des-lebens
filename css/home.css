@@ -498,3 +498,29 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 #page-home .home-neu__zeile { font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem); letter-spacing: 0.2em; }
 #page-home .home-neu__text { gap: 0.8rem; }
 #page-home .home-neu__titel { margin-bottom: 0.8rem; }
+/* Neu-Kasten in den Maßen des Vorbilds (acquisition.com „Brand new“, ausgemessen 26.12.2026):
+   etwa 1000 × 255 px am Rechner, flach und breit, Bild links, Titel und Knopf mittig rechts,
+   Marke als Ecke oben rechts bündig an der Kante, kein Rahmen, nur leicht abgesetzter Grund. */
+#page-home .home-neu { padding: clamp(2rem, 4vw, 3.5rem) 0; }
+#page-home .home-neu__kasten {
+    grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; min-height: 255px;
+    padding: 1.6rem 2.5rem; border-radius: 6px; border: 0;
+    background: rgba(255,255,255,0.035);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+#page-home .home-neu__kasten:hover { border: 0; box-shadow: 0 0 30px rgba(212,165,116,0.10); background: rgba(255,255,255,0.045); }
+#page-home .home-neu__marke {
+    top: 1.25rem; right: 0; border-radius: 3px 0 0 3px; padding: 0.45rem 1.1rem 0.5rem;
+    font-size: 1.05rem;
+}
+#page-home .home-neu__bild { display: flex; justify-content: center; align-items: center; box-shadow: none; border-radius: 0; overflow: visible; }
+#page-home .home-neu__bild .buch { width: min(100%, 290px); margin: 0; }
+#page-home .home-neu__text { align-items: center; text-align: center; gap: 0.55rem; }
+#page-home .home-neu__zeile { font-size: 0.95rem; letter-spacing: 0.22em; }
+#page-home .home-neu__titel { font-size: clamp(1.8rem, 1.4rem + 1vw, 2.3rem); margin-bottom: 0.6rem; }
+@media (max-width: 768px) {
+    #page-home .home-neu__kasten { grid-template-columns: 1fr; min-height: 0; padding: 2.4rem 1.25rem 1.6rem; gap: 1.4rem; }
+    #page-home .home-neu__marke { top: 0.9rem; }
+    #page-home .home-neu__bild .buch { width: min(80%, 260px); }
+    #page-home .home-neu .home-knopf { white-space: normal; }
+}
