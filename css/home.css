@@ -374,3 +374,70 @@
 @media (max-width: 380px) {
     #page-home .hero-cta-row a.cta--primary { font-size: 1.2rem; padding: 0.8rem 1.5rem 0.9rem; }
 }
+
+/* ============ Neu-Kasten (Vorbild acquisition.com, Nils 26.12.2026) ============ */
+#page-home .home-neu { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); background: var(--color-bg); }
+#page-home .home-neu__kasten {
+    position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+    max-width: 1040px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 18px; text-decoration: none; color: inherit;
+    background: linear-gradient(160deg, rgba(212,165,116,0.07), rgba(255,255,255,0.015) 60%);
+    border: 1px solid rgba(212,165,116,0.22);
+    transition: border-color .35s ease, box-shadow .35s ease;
+}
+#page-home .home-neu__kasten:hover { border-color: rgba(212,165,116,0.5); box-shadow: 0 0 40px rgba(212,165,116,0.12); }
+#page-home .home-neu__marke { position: absolute; top: -0.9rem; right: clamp(1rem, 3vw, 2rem); }
+#page-home .home-neu__bild { display: block; }
+#page-home .home-neu__bild img { display: block; width: 100%; height: auto; }
+#page-home .home-neu__text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+#page-home .home-neu__zeile { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent); }
+#page-home .home-neu__titel { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); line-height: 1.1; color: var(--color-text); }
+#page-home .home-neu__satz { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.6; color: var(--color-text-muted, rgba(232,226,214,0.78)); margin-bottom: 0.6rem; }
+
+/* Marken (Neu, Kostenlos, …) */
+#page-home .home-marke {
+    display: inline-block; font-family: 'Cormorant Garamond', var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1;
+    padding: 0.4rem 0.95rem 0.45rem; border-radius: 999px; color: #f1dcc0;
+    background: rgba(212,165,116,0.12); border: 1px solid rgba(212,165,116,0.45);
+}
+#page-home .home-marke--neu { background: linear-gradient(110deg, #b98a57, #f0d3a8 50%, #c99866); color: #1a140d; border-color: transparent; }
+
+/* Knopf im Stil des Hero-Knopfs, etwas kleiner */
+#page-home .home-knopf {
+    display: inline-block; font-family: 'Cormorant Garamond', var(--font-serif); font-style: italic;
+    font-size: 1.25rem; line-height: 1.2; color: #f1dcc0; text-decoration: none; white-space: nowrap;
+    padding: 0.65rem 1.7rem 0.75rem; border-radius: 999px; border: 1px solid transparent;
+    background: linear-gradient(#11131a, #11131a) padding-box, linear-gradient(120deg, rgba(212,165,116,0.25), #e9c79d, rgba(212,165,116,0.25)) border-box;
+    box-shadow: 0 0 22px rgba(212,165,116,0.14);
+    transition: box-shadow .35s ease, color .35s ease;
+}
+#page-home .home-knopf:hover, #page-home .home-neu__kasten:hover .home-knopf, #page-home .home-knopf:focus-visible {
+    color: #fff3e2; box-shadow: 0 0 34px rgba(212,165,116,0.3);
+}
+
+/* Buch-Mockup: Deckel leicht gedreht, Rücken links, Seitenschnitt rechts */
+.buch {
+    position: relative; display: block; z-index: 1;
+    transform: perspective(1100px) rotateY(-16deg) rotateX(2deg); transform-origin: 30% 50%;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 18px 22px 36px rgba(0,0,0,0.6), 2px 2px 6px rgba(0,0,0,0.4);
+    transition: transform .5s ease;
+}
+.buch img { display: block; width: 100%; height: auto; border-radius: 2px 5px 5px 2px; }
+.buch::before { /* Rücken und Falz */
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; z-index: 2; border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.12) 45%, rgba(0,0,0,0.25) 70%, transparent);
+}
+.buch::after { /* Seitenschnitt */
+    content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -9px; width: 9px; z-index: -1;
+    background: repeating-linear-gradient(90deg, #e9e2d4 0 1px, #cfc6b4 1px 2px);
+    transform: skewY(-18deg); transform-origin: left; border-radius: 0 2px 2px 0;
+}
+a:hover .buch { transform: perspective(1100px) rotateY(-8deg) rotateX(1deg) translateY(-4px); }
+#page-home .home-neu__bild .buch { width: 90%; margin: 4% auto; }
+
+@media (max-width: 768px) {
+    #page-home .home-neu__kasten { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 1.75rem; }
+    #page-home .home-neu__text { align-items: center; text-align: center; }
+    #page-home .home-neu__marke { right: 1.25rem; }
+}
