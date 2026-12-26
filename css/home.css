@@ -494,3 +494,7 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
     .buch__kicker, .buch__fuss { font-size: 0.3rem; }
     #page-home .home-kurs .home-knopf { font-size: 1.05rem; padding: 0.5rem 1.1rem 0.6rem; }
 }
+/* Neu-Kasten: „Storytelling-Kurs“ größer, ohne Beschreibung (Nils 26.12.2026) */
+#page-home .home-neu__zeile { font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem); letter-spacing: 0.2em; }
+#page-home .home-neu__text { gap: 0.8rem; }
+#page-home .home-neu__titel { margin-bottom: 0.8rem; }
