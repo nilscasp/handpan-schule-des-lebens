@@ -52,7 +52,7 @@ h3 { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var
 .tempo { display:flex; align-items:center; gap:8px } .tempo input { width:130px; accent-color:var(--ac) } .tempo output { font-family:Fraunces,serif; min-width:8em; white-space:nowrap } .tempo output i { font-style:normal }
 .rund { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--tx); font-size:1.1rem; cursor:pointer }
 .klick { font:inherit; font-size:.85rem; color:var(--tx); background:transparent; border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer } .klick[aria-pressed="true"] { border-color:var(--ac); color:var(--ac) }
-.fuss { text-align:center; color:var(--mu); font-size:.9rem; margin-top:3rem } .fuss a { color:var(--ac) }
+.fuss { text-align:center; color:var(--mu); font-size:.9rem; margin-top:3rem } .fuss a { color:var(--ac) } .recht { margin-top:.5rem } .recht a { display:inline-block; padding:12px 10px }
 @media (max-width:560px) { .leiste .in { gap:8px 10px } .tempo { flex:1; gap:6px } .tempo input { width:auto; flex:1; min-width:60px } .tempo output { min-width:auto; font-size:.9rem } .tempo output i { display:none } .klick { padding:5px 9px } .titel { order:-1; flex-basis:calc(100% - 64px) } }
 </style>
 </head>
@@ -71,6 +71,7 @@ h3 { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var
   </div>
   <div id="stufen"></div>
   <p class="fuss">Die Rhythmen kommen aus meinem Kurs „Von Anfang an spielen“. Mehr auf <a href="/">handpan.schule</a>.<br>Trommelklänge: Versilian Community Sample Library (CC0).</p>
+  <p class="fuss recht"><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></p>
 </main>
 <div class="leiste"><div class="in">
   <button class="play" id="play" aria-label="Abspielen"></button>
