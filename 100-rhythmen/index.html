@@ -8,148 +8,442 @@
 <meta name="theme-color" content="#0A0E14">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://handpan.schule/100-rhythmen/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Spectral:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" as="image" href="/100-rhythmen/bild/handpan.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root { --bg:#0A0E14; --bg2:#141922; --tx:#E8E6E3; --mu:#A0A0A0; --ac:#D4A574; --ac2:#B8956C; --line:rgba(212,165,116,.18); --soft:rgba(212,165,116,.08) }
+:root { --bg:#0A0E14; --tx:#E8E6E3; --hell:#F5F0E8; --mu:#A0A0A0; --ac:#D4A574; --ac2:#B8956C; --ac3:#EAD7BE; --line:rgba(212,165,116,.28); --fein:rgba(212,165,116,.15);
+  --pl:max(16px, env(safe-area-inset-left)); --pr:max(16px, env(safe-area-inset-right)) }
 * { margin:0; padding:0; box-sizing:border-box }
-html { scroll-behavior:smooth; scroll-padding-top:16px }
-body { background:var(--bg); color:var(--tx); font-family:Spectral,Georgia,serif; font-weight:300; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden }
-main { max-width:860px; margin:0 auto; padding:clamp(2rem,6vh,4rem) 16px calc(150px + env(safe-area-inset-bottom)) }
-.logo { display:block; width:64px; height:64px; margin:0 auto 1.4rem; opacity:.85 }
-.pill { display:table; margin:0 auto 1rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ac2) }
-h1 { font-family:Fraunces,Georgia,serif; font-weight:300; font-size:clamp(2rem,6vw,3rem); line-height:1.15; text-align:center; margin-bottom:.8rem }
-.lead { text-align:center; color:var(--mu); max-width:560px; margin:0 auto 1.6rem }
-.steuer { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:grid; gap:10px; margin-bottom:2.4rem }
-.reihe { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px }
-.reihe > span { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--mu); min-width:5.5em }
-.wahl { display:flex; flex-wrap:wrap; gap:6px }
-.wahl button { font:inherit; font-size:.88rem; color:var(--tx); background:transparent; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer }
-.wahl button[aria-pressed="true"] { background:var(--ac); color:var(--bg); border-color:var(--ac) }
-.stufe { margin-bottom:2.6rem }
-.stufe h2 { font-family:Fraunces,Georgia,serif; font-weight:400; font-size:1.55rem; line-height:1.25 }
-.stufe .k { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ac2) }
-.stufe p { color:var(--mu); margin:.3rem 0 1rem; max-width:640px }
-h3 { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); font-weight:500; margin:1.2rem 0 .6rem }
-.karten { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px }
-.karte { font:inherit; color:inherit; text-align:left; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:10px 12px 8px; cursor:pointer; width:100% }
-.karte:hover { border-color:rgba(212,165,116,.45) }
-.karte.an { border-color:var(--ac); box-shadow:0 0 0 1px var(--ac) inset }
-.kk { display:flex; gap:10px; align-items:baseline; margin-bottom:4px } .nr { font-family:Fraunces,serif; color:var(--ac); min-width:2em } .nm { font-size:.92rem }
-.takt { display:grid; grid-template-columns:repeat(8,1fr); text-align:center }
-.takt svg { width:22px; height:22px; margin:0 auto; display:block }
-.takt small { display:block; font-size:.72rem; color:var(--mu); line-height:1.6 }
-.takt .hd { display:block; font-size:.8rem; font-weight:500; line-height:1.5; color:var(--tx) } .takt .hd.L { color:var(--ac) }
-.hinweis { color:var(--mu); font-size:.88rem; line-height:1.55 }
-.takt .z.jetzt small { color:var(--ac); font-weight:500 }
-.takt .z.jetzt svg { transform:scale(1.2) }
-.leiste { position:fixed; left:0; right:0; bottom:0; background:rgba(10,14,20,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); z-index:5 }
-.leiste .in { max-width:860px; margin:0 auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap }
-.play { width:52px; height:52px; border-radius:50%; border:0; background:var(--ac); color:var(--bg); cursor:pointer; flex:none; display:grid; place-items:center }
-.play svg { width:22px; height:22px }
-.titel { flex:1; min-width:140px; line-height:1.3 } .titel b { font-weight:500; display:block } .titel small { color:var(--mu); font-size:.8rem }
-.tempo { display:flex; align-items:center; gap:8px } .tempo input { width:130px; accent-color:var(--ac) } .tempo output { font-family:Fraunces,serif; min-width:8em; white-space:nowrap } .tempo output i { font-style:normal }
-.rund { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--tx); font-size:1.1rem; cursor:pointer }
-.klick { font:inherit; font-size:.85rem; color:var(--tx); background:transparent; border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer } .klick[aria-pressed="true"] { border-color:var(--ac); color:var(--ac) }
-.fuss { text-align:center; color:var(--mu); font-size:.9rem; margin-top:3rem } .fuss a { color:var(--ac) } .recht { margin-top:.5rem } .recht a { display:inline-block; padding:12px 10px }
-@media (max-width:560px) { .leiste .in { gap:8px 10px } .tempo { flex:1; gap:6px } .tempo input { width:auto; flex:1; min-width:60px } .tempo output { min-width:auto; font-size:.9rem } .tempo output i { display:none } .klick { padding:5px 9px } .titel { order:-1; flex-basis:calc(100% - 64px) } }
+html { background:var(--bg); -webkit-text-size-adjust:100% }
+body { background:var(--bg); color:var(--tx); font-family:Spectral,Georgia,serif; font-weight:300; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden }
+button { font:inherit; color:inherit; background:none; border:0; border-radius:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+a { color:var(--ac) }
+:focus-visible { outline:2px solid var(--ac3); outline-offset:3px; border-radius:2px }
+.kv { font-family:Jost,system-ui,sans-serif; font-weight:400; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase }
+h1, h2, h3 { font-weight:300 }
+
+/* ---------- Abspielansicht ---------- */
+.spieler { height:100svh; min-height:560px; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; grid-template-areas:"kopf" "titel" "buehne" "takt" "lauf";
+  padding:env(safe-area-inset-top) var(--pr) max(14px, env(safe-area-inset-bottom)) var(--pl); max-width:1240px; margin:0 auto }
+.pult { display:contents }
+.kopf { grid-area:kopf; display:flex; align-items:center; justify-content:space-between; height:52px }
+.kopf a.logo { display:grid; place-items:center; width:44px; height:44px; margin-left:-5px }
+.kopf a.logo img { width:36px; height:36px; display:block }
+.kopf .buchtitel { display:none; font-family:Fraunces,Georgia,serif; font-weight:300; font-size:1.3rem; color:var(--hell); font-variant-numeric:lining-nums; margin:0 auto 0 16px }
+.kopf nav { display:flex; margin-right:-8px }
+.kopf nav button { display:inline-flex; align-items:center; height:44px; padding:0 8px; color:var(--ac3) }
+
+.titel { grid-area:titel; display:grid; grid-template-columns:44px 1fr 44px; align-items:center; text-align:center; padding-bottom:8px }
+.titel .ort { color:var(--ac); display:block; white-space:nowrap }
+.titel > div { min-width:0 }
+.titel h2 { font-family:Fraunces,Georgia,serif; font-size:1.72rem; height:1.2em; line-height:1.2; display:grid; place-items:center; color:var(--hell); letter-spacing:-.005em; font-variant-numeric:lining-nums }
+.titel h2 span { white-space:nowrap }
+.titel h2 b { font-weight:300; color:var(--ac); margin-right:.36em }
+.pfeil { width:44px; height:52px; display:grid; place-items:center; color:var(--ac3) }
+.pfeil svg { width:26px; height:26px }
+.pfeil:disabled { opacity:.25; cursor:default }
+
+.buehne { grid-area:buehne; container-type:size; display:grid; place-items:center; min-height:0; min-width:0; touch-action:pan-y }
+.pan { position:relative; width:min(100cqw, 100cqh); height:min(100cqw, 100cqh) }
+.pan::before { content:""; position:absolute; inset:0; border-radius:50%; border:1px solid var(--line) }
+.pan .foto { position:absolute; inset:9px; border-radius:50%; overflow:hidden; background:#151a22 }
+.pan .foto img { width:100%; height:100%; display:block; object-fit:cover; filter:brightness(.94) contrast(1.06) saturate(.84); transition:filter .5s }
+.pan .foto::after { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(10,14,20,.7) }
+.laeuft .pan .foto img { filter:brightness(.78) contrast(1.05) saturate(.76) }
+.zaehlt .pan .foto img { filter:brightness(.42) contrast(1.04) saturate(.6) }
+.pan svg.zeig { position:absolute; inset:9px; width:calc(100% - 18px); height:calc(100% - 18px); overflow:visible }
+.zeig .karte { transition:opacity .4s }
+.zeig .schrift { font-family:Jost,system-ui,sans-serif; font-weight:500; font-size:50px; letter-spacing:9px; fill:#FFFCF6; text-anchor:middle }
+.zeig .worte { filter:drop-shadow(0 0 5px rgba(10,14,20,.9)) drop-shadow(0 0 16px rgba(10,14,20,.75)) }
+.zeig .worte { transition:opacity .35s }
+.laeuft .zeig .worte { opacity:0 }
+.zeig .ruhe { stroke:var(--ac3); fill:none; stroke-width:8; transition:opacity .3s }
+.zeig .grund { stroke:rgba(10,14,20,.55); fill:none; stroke-width:20 }
+.laeuft .zeig .ruhe { opacity:.45 } .laeuft .zeig .grund { opacity:.4 }
+.zeig .nur-t { display:none } .hat-t .zeig .nur-t { display:inline }
+.zeig .m { opacity:0; transform-box:fill-box; transform-origin:center }
+.zeig .m.an { opacity:1 }
+.zeig .welle { opacity:0; fill:none; stroke:var(--ac3); stroke-width:7; transform-box:fill-box; transform-origin:center }
+.einzahl { position:absolute; inset:0; display:grid; place-items:center; font-family:Fraunces,Georgia,serif; font-weight:300; font-variant-numeric:lining-nums; color:var(--hell); font-size:min(46cqw, 46cqh); line-height:1; pointer-events:none; opacity:0 }
+.einzahl.wort { font-size:min(26cqw, 26cqh) }
+.zaehlt .einzahl { opacity:1 }
+.zaehlt .zeig { opacity:0 }
+
+.takt { grid-area:takt; display:grid; grid-template-columns:repeat(8,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:12px; position:relative }
+.takt::after { content:""; position:absolute; left:50%; top:0; height:8px; border-left:1px solid var(--ac2) }
+.z { display:grid; justify-items:center; padding:9px 0 6px; position:relative; box-shadow:inset 0 0 0 0 var(--ac) }
+.z svg { width:min(100%,40px); height:auto; aspect-ratio:1; display:block }
+.z .za { font-family:Jost,system-ui,sans-serif; font-size:1.06rem; line-height:1.4; color:var(--mu) }
+.z .hd { font-family:Jost,system-ui,sans-serif; font-weight:500; font-size:1.06rem; line-height:1.3; color:var(--tx) } .z .hd.L { color:var(--ac) }
+.z.jetzt { background:var(--ac) }
+.z.jetzt svg { transform:scale(1.14) }
+.z.jetzt :is(.za,.hd) { color:var(--bg); font-weight:500 }
+.z.jetzt svg [stroke] { stroke:var(--bg) } .z.jetzt svg .voll { fill:var(--bg) } .z.jetzt svg .gh { fill:var(--bg); r:1.3px }
+.z.vor { box-shadow:inset 0 0 0 2px var(--ac) } .z.vor .za { color:var(--hell) }
+
+.lauf { grid-area:lauf; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:0 18px; padding-top:12px }
+.play { width:72px; height:72px; border-radius:50%; background:var(--ac); color:var(--bg); display:grid; place-items:center }
+.play svg { width:32px; height:32px }
+.tempo { display:grid; grid-template-columns:44px 1fr 44px; align-items:center }
+.tempo output { text-align:center; line-height:1; white-space:nowrap }
+.tempo output b { font-family:Fraunces,Georgia,serif; font-weight:300; font-size:1.9rem; color:var(--hell); font-variant-numeric:lining-nums tabular-nums }
+.tempo output span { color:var(--mu); margin-left:.7em; letter-spacing:.12em }
+.tempo output br { display:none }
+.rund { width:44px; height:44px; display:grid; place-items:center; color:var(--ac3) } .rund svg { width:22px; height:22px }
+.tempo input { grid-column:1 / -1; width:100%; height:44px; margin:-8px 0 -10px; -webkit-appearance:none; appearance:none; background:transparent; cursor:pointer; touch-action:pan-y }
+.tempo input::-webkit-slider-runnable-track { height:1px; background:var(--ac2) }
+.tempo input::-moz-range-track { height:1px; background:var(--ac2) }
+.tempo input::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--bg); border:1.5px solid var(--ac); margin-top:-11px }
+.tempo input::-moz-range-thumb { width:19px; height:19px; border-radius:50%; background:var(--bg); border:1.5px solid var(--ac) }
+
+@media (min-width:860px), (orientation:landscape) and (min-width:640px) {
+  .spieler { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); grid-template-areas:"kopf kopf" "buehne pult"; column-gap:clamp(24px,5vw,72px); padding-bottom:max(18px, env(safe-area-inset-bottom)); min-height:0 }
+  .pult { grid-area:pult; display:flex; flex-direction:column; justify-content:center; min-width:0; gap:clamp(8px,3.8vh,36px) }
+  .titel { padding:0 } .takt { margin:0 } .lauf { padding:0 }
+}
+@media (min-width:860px) and (min-height:560px) {
+  .spieler { padding-left:max(40px, env(safe-area-inset-left)); padding-right:max(40px, env(safe-area-inset-right)); padding-bottom:36px; max-height:940px }
+  .kopf .buchtitel { display:block }
+  .kopf { height:76px } .kopf a.logo img { width:44px; height:44px } .kopf nav { gap:18px } .kv { font-size:.78rem }
+  .titel h2 { font-size:2.7rem } .titel .ort { margin-bottom:.5em } .pfeil svg { width:32px; height:32px }
+  .z { padding:20px 0 14px } .z svg { width:50px } .z :is(.za,.hd) { font-size:1.2rem } .z .za { margin-top:6px }
+  .play { width:92px; height:92px } .play svg { width:40px; height:40px } .lauf { gap:0 32px }
+  .tempo output b { font-size:2.6rem }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .spieler { min-height:0; padding-bottom:max(10px, env(safe-area-inset-bottom)) } .kopf { height:44px }
+  .titel h2 { font-size:1.5rem } .z { padding:6px 0 4px } .play { width:64px; height:64px }
+}
+@media (orientation:landscape) and (max-height:330px) { /* iPhone quer mit offener Tableiste */
+  .kopf { height:40px } .pult { gap:6px } .titel .ort { line-height:1.3 } .titel h2 { font-size:1.35rem } .pfeil { height:44px } .z { padding:4px 0 2px } .z svg { width:32px } .z :is(.za,.hd) { font-size:.98rem; line-height:1.25 } .play { width:56px; height:56px }
+}
+@media (max-width:374px), (orientation:landscape) and (max-width:780px) {
+  .kopf .breit { display:none } .tempo output { display:flex; align-items:center; justify-content:center } .tempo output span { text-align:left; line-height:1.25 } .tempo output br { display:inline }
+}
+@media (hover:hover) { .kopf nav button:hover, .pfeil:hover, .rund:hover, .dkopf button:hover { color:var(--hell) } .play:hover { background:#DDB286 } }
+
+/* ---------- kleine Leiste, wenn man im Register blättert ---------- */
+.mini-leiste { position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--bg); border-top:1px solid var(--ac2); padding:8px max(var(--pr), min(40px, 5vw - 12px), calc((100vw - 1160px) / 2)) max(8px, env(safe-area-inset-bottom)) max(var(--pl), min(40px, 5vw - 12px), calc((100vw - 1160px) / 2)); display:none; grid-template-columns:1fr auto; align-items:center; gap:14px }
+.mini-leiste.da { display:grid }
+.mini-leiste .hin { min-height:52px; text-align:left; font-family:Fraunces,Georgia,serif; font-size:1.2rem; line-height:1.2; color:var(--hell); font-variant-numeric:lining-nums } .mini-leiste .hin b { font-weight:300; color:var(--ac); margin-right:.4em }
+.mini-leiste .play { width:52px; height:52px } .mini-leiste .play svg { width:24px; height:24px }
+
+/* ---------- Einstellungen ---------- */
+dialog { margin:auto auto 0; width:100%; max-width:560px; max-height:88svh; background:var(--bg); color:var(--tx); border:0; border-top:1px solid var(--ac2); padding:6px var(--pr) max(18px, env(safe-area-inset-bottom)) var(--pl); overflow:auto }
+dialog::backdrop { background:rgba(10,14,20,.62) }
+@media (min-width:640px) { dialog { margin:auto; border:1px solid var(--ac2); padding:12px 28px 20px } }
+.dkopf { display:flex; justify-content:space-between; align-items:center; height:52px }
+.dkopf h2:focus { outline:none }
+.dkopf h2 { font-family:Fraunces,Georgia,serif; font-size:1.4rem; color:var(--hell) }
+.dkopf button { height:44px; padding:0 4px 0 14px; color:var(--ac3) }
+.reihe { display:grid; grid-template-columns:104px 1fr; align-items:center; border-top:1px solid var(--fein); padding:3px 0 }
+.reihe > span { color:var(--mu); letter-spacing:.12em }
+.wahl { display:flex; flex-wrap:wrap }
+.wahl button { min-width:44px; height:44px; padding:0 9px; font-family:Jost,system-ui,sans-serif; font-size:1.02rem; color:var(--tx); position:relative }
+.wahl button::after { content:""; position:absolute; left:9px; right:9px; bottom:8px; height:1.5px; background:transparent }
+.wahl button[aria-pressed="true"] { color:var(--ac) } .wahl button[aria-pressed="true"]::after { background:var(--ac) }
+.klein { color:var(--mu); font-size:.96rem; line-height:1.5; padding:8px 0 12px }
+
+/* ---------- darunter ---------- */
+.unten { max-width:1240px; margin:0 auto; padding:0 var(--pr) 0 var(--pl) }
+.einleitung { border-top:1px solid var(--line); padding-top:clamp(2.8rem,8vh,5rem); text-align:center }
+.einleitung .kv { color:var(--ac) }
+h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); line-height:1.12; color:var(--hell); margin:.35em 0 .45em; font-variant-numeric:lining-nums }
+.einleitung > p { color:var(--mu); max-width:34em; margin:0 auto; text-wrap:balance }
+.zeichen { display:grid; margin:clamp(2rem,5vh,3.2rem) auto 1.6rem; text-align:left }
+.zeichen > div { display:grid; grid-template-columns:52px 1fr; align-items:start; gap:0 14px; border-top:1px solid var(--fein); padding:16px 0 }
+.zeichen svg { width:46px; height:46px; display:block }
+.zeichen h2 { font-family:Fraunces,Georgia,serif; font-size:1.24rem; line-height:1.3; color:var(--hell) }
+.zeichen p { font-size:1rem; line-height:1.5; color:var(--tx) }
+@media (min-width:860px) { .unten { padding:0 40px } .zeichen { grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line) } .zeichen > div { border-top:0; border-left:1px solid var(--line); padding:26px 22px 10px; display:block } .zeichen > div:first-child { border-left:0; padding-left:0 } .zeichen > div:last-child { padding-right:0 } .zeichen svg { width:54px; height:54px; margin:0 0 12px -8px } }
+
+.register { margin-top:clamp(3rem,9vh,5.5rem) }
+.register > h2 { font-family:Fraunces,Georgia,serif; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.15; color:var(--hell); text-align:center; margin-bottom:1.3rem }
+.kap { border-top:1px solid var(--line); scroll-margin-top:0 } .kap:last-child { border-bottom:1px solid var(--line) }
+.kap > h3 { font:inherit }
+.kap > h3 button { width:100%; display:grid; grid-template-columns:2.4rem 1fr auto; gap:0 12px; align-items:center; text-align:left; padding:14px 0; min-height:84px }
+.ziffer { font-family:Fraunces,Georgia,serif; font-weight:300; font-size:2.5rem; line-height:1; color:var(--ac); font-variant-numeric:lining-nums }
+.kt { font-family:Fraunces,Georgia,serif; font-weight:300; font-size:1.36rem; line-height:1.25; color:var(--hell); display:block }
+.kr { color:var(--mu); letter-spacing:.14em }
+.gewebe { width:56px; display:block }
+.inhalt { display:none; padding:0 0 26px }
+.offen .inhalt { display:block }
+.inhalt > p { max-width:38em; color:var(--tx); padding-bottom:10px }
+.inhalt h4 { font-family:Jost,system-ui,sans-serif; font-weight:400; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ac); padding:22px 0 6px }
+.liste { display:grid; border-top:1px solid var(--fein) }
+.reg { width:100%; display:grid; grid-template-columns:2.4rem 160px 1fr; gap:0 10px; align-items:center; min-height:48px; text-align:left; border-bottom:1px solid var(--fein) }
+.reg .n { font-family:Fraunces,Georgia,serif; font-size:1.2rem; color:var(--ac); font-variant-numeric:lining-nums }
+.reg svg { width:160px; height:20px; display:block }
+.reg .nm { font-size:.96rem; line-height:1.2; color:var(--tx) }
+.reg[aria-current="true"] { background:linear-gradient(var(--ac),var(--ac)) bottom/100% 2px no-repeat } .reg[aria-current="true"] .nm { color:var(--hell); font-weight:400 }
+@media (min-width:860px) { .liste { grid-template-columns:1fr 1fr; column-gap:72px } .inhalt { padding-left:calc(2.4rem + 12px) } .reg { grid-template-columns:2.4rem 200px 1fr; gap:0 18px } .reg svg { width:200px; height:25px } .gewebe { width:72px } }
+@media (hover:hover) { .reg:hover .nm, .kap > h3 button:hover .kt { color:var(--ac3) } }
+
+.fuss { text-align:center; color:var(--mu); font-size:.96rem; margin-top:clamp(3rem,8vh,5rem); padding-bottom:calc(5.5rem + env(safe-area-inset-bottom)) }
+.fuss a[href="/"] { display:inline-block; padding:10px 0; margin:-10px 0 } .fuss .recht a { display:inline-block; padding:12px }
+
+@media (min-width:1500px) and (min-height:860px) { .spieler, .unten { max-width:1400px } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }
 </style>
 </head>
 <body>
 <main>
-  <a href="/" aria-label="Zur Startseite"><img class="logo" src="/images/logo-mandala.svg" alt="Handpan Schule des Lebens"></a>
-  <span class="pill">Zum Buch · Anhören und mitspielen</span>
-  <h1>100 Rhythmen zum Anfangen</h1>
-  <p class="lead">Tipp einen Rhythmus an, er läuft in Schleife, bis du stoppst. Stell dein Tempo ein und spiel mit.</p>
-  <div class="steuer">
-    <div class="reihe"><span>Zählen</span><div class="wahl" id="zaehlen"></div></div>
-    <div class="reihe"><span>Handsatz</span><div class="wahl" id="hand"></div></div>
-    <p class="hinweis" id="hand-name"></p>
-    <div class="reihe"><span>Klang</span><div class="wahl" id="klang"></div></div>
-    <p class="hinweis">Du hörst hier eine Trommel, damit der Rhythmus klar wird. Auf deiner Handpan klingt er anders. Der Zählklick unten macht die 1 hörbar.</p>
+<section class="spieler" id="spieler" aria-label="Takt anhören und mitspielen">
+  <div class="kopf">
+    <a class="logo" href="/" aria-label="Zur Startseite"><img src="/images/logo-mandala.svg" alt="Handpan Schule des Lebens"></a>
+    <span class="buchtitel" aria-hidden="true">100 Rhythmen zum Anfangen</span>
+    <nav aria-label="Auf dieser Seite">
+      <button class="kv" id="zu-alle">Alle 100<span class="breit">&nbsp;Rhythmen</span></button>
+      <button class="kv" id="zu-einst" aria-haspopup="dialog">Einstellungen</button>
+    </nav>
   </div>
-  <div id="stufen"></div>
-  <p class="fuss">Die Rhythmen kommen aus meinem Kurs „Von Anfang an spielen“. Mehr auf <a href="/">handpan.schule</a>.<br>Trommelklänge: Versilian Community Sample Library (CC0).</p>
-  <p class="fuss recht"><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></p>
+
+  <div class="buehne" id="buehne">
+    <div class="pan">
+      <div class="foto"><img src="/100-rhythmen/bild/handpan.jpg" width="1040" height="1040" alt="Handpan von oben, aus deiner Sicht beim Spielen" decoding="async"></div>
+      <svg class="zeig" viewBox="0 0 1520 1520" aria-hidden="true">
+        <g class="karte">
+          <ellipse class="grund" cx="814" cy="596" rx="140" ry="160"/><path class="grund" d="M594 721A254 254 0 0 0 1034 721" stroke-linecap="round"/>
+          <ellipse class="ruhe" cx="814" cy="596" rx="140" ry="160"/><path class="ruhe" d="M594 721A254 254 0 0 0 1034 721" stroke-linecap="round"/>
+          <g class="nur-t"><path class="grund" d="M1309 450L1387 586L1231 586Z" stroke-linejoin="round"/><path class="ruhe" d="M1309 450L1387 586L1231 586Z" stroke-linejoin="round"/></g>
+          <g class="worte">
+            <text class="schrift" x="819" y="396">DING</text>
+            <path id="bogen" d="M474 594A340 340 0 0 0 1154 594" fill="none"/><text class="schrift"><textPath href="#bogen" startOffset="50%">SLAP · GHOST NOTE</textPath></text>
+          </g>
+        </g>
+        <g transform="translate(814 594)">
+          <ellipse class="welle" id="w-D" rx="146" ry="166"/>
+          <g class="m" id="m-D"><ellipse cy="2" rx="144" ry="164" fill="#D4A574"/><circle r="88" fill="none" stroke="#0A0E14" stroke-width="18"/><circle r="32" fill="#0A0E14"/></g>
+        </g>
+        <g id="o-S" transform="translate(814 848)">
+          <circle class="welle" id="w-S" r="118"/>
+          <g class="m" id="m-S"><circle r="116" fill="#D4A574"/><path d="M-50-50L50 50M50-50L-50 50" stroke="#0A0E14" stroke-width="22" stroke-linecap="round"/></g>
+        </g>
+        <g id="o-g" transform="translate(814 848)">
+          <g class="m" id="m-g"><circle r="58" fill="#D4A574"/><circle r="17" fill="#0A0E14"/></g>
+        </g>
+        <g transform="translate(1309 540)">
+          <circle class="welle" id="w-T" r="130"/>
+          <g class="m" id="m-T"><path d="M0-112L108 76L-108 76Z" fill="#D4A574" stroke="#D4A574" stroke-width="22" stroke-linejoin="round"/><path d="M0-50L50 37L-50 37Z" fill="none" stroke="#0A0E14" stroke-width="14" stroke-linejoin="round"/></g>
+        </g>
+      </svg>
+      <div class="einzahl" id="einzahl" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="pult">
+    <div class="titel">
+      <button class="pfeil" id="zurueck" aria-label="Voriger Rhythmus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+      <div aria-live="polite"><span class="kv ort" id="t-ort"></span><h2 id="t-name"></h2></div>
+      <button class="pfeil" id="weiter" aria-label="Nächster Rhythmus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+    </div>
+    <div class="takt" id="takt" role="img"></div>
+    <div class="lauf">
+      <button class="play" id="play" aria-label="Abspielen"></button>
+      <div class="tempo">
+        <button class="rund" id="lang" aria-label="Langsamer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <output id="bpm-o" for="bpm"></output>
+        <button class="rund" id="schnell" aria-label="Schneller"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        <input type="range" id="bpm" min="40" max="240" step="2" value="80" aria-label="Tempo in Schlägen je Minute">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="unten">
+  <section class="einleitung">
+    <span class="kv">Zum Buch · Anhören und mitspielen</span>
+    <h1>100 Rhythmen zum Anfangen</h1>
+    <p>Tipp einen Rhythmus an, er läuft in Schleife, bis du stoppst. Stell dein Tempo ein und spiel mit.</p>
+    <div class="zeichen" id="zeichen"></div>
+    <p>Du hörst hier eine Trommel, damit der Rhythmus klar wird. Auf deiner Handpan klingt er anders.</p>
+  </section>
+
+  <section class="register" id="alle" aria-labelledby="reg-t">
+    <h2 id="reg-t">Die sieben Stufen</h2>
+    <div id="kapitel"></div>
+  </section>
+</div>
 </main>
-<div class="leiste"><div class="in">
-  <button class="play" id="play" aria-label="Abspielen"></button>
-  <div class="titel"><b id="t-name">Rhythmus 1</b><small id="t-sub">Läuft in Schleife, bis du stoppst</small></div>
-  <div class="tempo"><button class="rund" id="lang" aria-label="Langsamer">−</button><input type="range" id="bpm" min="40" max="240" step="2" value="80" aria-label="Tempo in Schlägen pro Minute"><button class="rund" id="schnell" aria-label="Schneller">+</button><output id="bpm-o">80<i> Schläge</i> / min</output></div>
-  <button class="klick" id="klick" aria-pressed="false">Zählklick</button>
-</div></div>
+
+<footer class="fuss unten">
+  <p>Die Rhythmen kommen aus meinem Kurs „Von Anfang an spielen“. Mehr auf <a href="/">handpan.schule</a>.<br>Trommelklänge: Versilian Community Sample Library (CC0).</p>
+  <p class="recht"><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></p>
+</footer>
+
+<div class="mini-leiste" id="ml"><button class="hin" id="ml-hin"></button><button class="play" id="ml-play"></button></div>
+
+<dialog id="einst" aria-labelledby="einst-t">
+  <div class="dkopf"><h2 id="einst-t" tabindex="-1" autofocus>Einstellungen</h2><button class="kv" id="einst-zu">Fertig</button></div>
+  <div class="reihe"><span class="kv">Handsatz</span><div class="wahl" id="hand" role="group" aria-label="Handsatz"></div></div>
+  <p class="klein" id="hand-name" aria-live="polite"></p>
+  <div class="reihe"><span class="kv">Zählen</span><div class="wahl" id="zaehlen" role="group" aria-label="Zählen"></div></div>
+  <div class="reihe"><span class="kv">Einzählen</span><div class="wahl" id="vor" role="group" aria-label="Einzählen"></div></div>
+  <div class="reihe"><span class="kv">Zählklick</span><div class="wahl" id="klick" role="group" aria-label="Zählklick"></div></div>
+  <div class="reihe"><span class="kv">Klang</span><div class="wahl" id="klang" role="group" aria-label="Klang"></div></div>
+</dialog>
+
 <script>
 const STUFEN = [{"nr":1,"titel":"Der Slap wandert","text":"Das Ding bleibt auf der 1. Der Slap geht nacheinander auf jeden anderen Platz. Rhythmus 4 kennst du schon.","gruppen":[{"titel":null,"rh":[[1,"DSgggggg","Slap auf 2"],[2,"DgSggggg","Slap auf 3"],[3,"DggSgggg","Slap auf 4"],[4,"DgggSggg","Slap auf 5"],[5,"DggggSgg","Slap auf 6"],[6,"DgggggSg","Slap auf 7"],[7,"DggggggS","Slap auf 8"]]}]},{"nr":2,"titel":"Das Ding wandert","text":"Der Slap bleibt auf der 5. Jetzt verschiebst du das Ding. Platz 1 wird dabei zur Ghost Note.","gruppen":[{"titel":null,"rh":[[8,"gDggSggg","Ding auf 2"],[9,"ggDgSggg","Ding auf 3"],[10,"gggDSggg","Ding auf 4"],[11,"ggggSDgg","Ding auf 6"],[12,"ggggSgDg","Ding auf 7"],[13,"ggggSggD","Ding auf 8"]]}]},{"nr":3,"titel":"Beide wandern","text":"Alle übrigen Takte mit einem Ding und einem Slap, sortiert nach dem Abstand vom Ding zum Slap. In einer Gruppe ist es derselbe Rhythmus, nur liegt die 1 woanders. Zähl laut mit, dann merkst du den Unterschied. Der Takt läuft im Kreis: Ein Slap am Ende der Zeile liegt vor dem Ding des nächsten Takts. Nimm dir aus jeder Gruppe einen und geh weiter, wenn du magst.","gruppen":[{"titel":"Slap 1 Platz nach dem Ding","rh":[[14,"gDSggggg","Ding 2 · Slap 3"],[15,"ggDSgggg","Ding 3 · Slap 4"],[16,"ggggDSgg","Ding 5 · Slap 6"],[17,"gggggDSg","Ding 6 · Slap 7"],[18,"ggggggDS","Ding 7 · Slap 8"],[19,"SggggggD","Ding 8 · Slap 1"]]},{"titel":"Slap 2 Plätze nach dem Ding","rh":[[20,"gDgSgggg","Ding 2 · Slap 4"],[21,"gggDgSgg","Ding 4 · Slap 6"],[22,"ggggDgSg","Ding 5 · Slap 7"],[23,"gggggDgS","Ding 6 · Slap 8"],[24,"SgggggDg","Ding 7 · Slap 1"],[25,"gSgggggD","Ding 8 · Slap 2"]]},{"titel":"Slap 3 Plätze nach dem Ding","rh":[[26,"ggDggSgg","Ding 3 · Slap 6"],[27,"gggDggSg","Ding 4 · Slap 7"],[28,"ggggDggS","Ding 5 · Slap 8"],[29,"SggggDgg","Ding 6 · Slap 1"],[30,"gSggggDg","Ding 7 · Slap 2"],[31,"ggSggggD","Ding 8 · Slap 3"]]},{"titel":"Slap 4 Plätze nach dem Ding","rh":[[32,"gDgggSgg","Ding 2 · Slap 6"],[33,"ggDgggSg","Ding 3 · Slap 7"],[34,"gggDgggS","Ding 4 · Slap 8"],[35,"SgggDggg","Ding 5 · Slap 1"],[36,"gSgggDgg","Ding 6 · Slap 2"],[37,"ggSgggDg","Ding 7 · Slap 3"],[38,"gggSgggD","Ding 8 · Slap 4"]]},{"titel":"Slap 3 Plätze vor dem Ding","rh":[[39,"gDggggSg","Ding 2 · Slap 7"],[40,"ggDggggS","Ding 3 · Slap 8"],[41,"SggDgggg","Ding 4 · Slap 1"],[42,"gSggDggg","Ding 5 · Slap 2"],[43,"ggSggDgg","Ding 6 · Slap 3"],[44,"gggSggDg","Ding 7 · Slap 4"]]},{"titel":"Slap 2 Plätze vor dem Ding","rh":[[45,"gDgggggS","Ding 2 · Slap 8"],[46,"SgDggggg","Ding 3 · Slap 1"],[47,"gSgDgggg","Ding 4 · Slap 2"],[48,"ggSgDggg","Ding 5 · Slap 3"],[49,"gggSgDgg","Ding 6 · Slap 4"],[50,"gggggSgD","Ding 8 · Slap 6"]]},{"titel":"Slap 1 Platz vor dem Ding","rh":[[51,"SDgggggg","Ding 2 · Slap 1"],[52,"gSDggggg","Ding 3 · Slap 2"],[53,"ggSDgggg","Ding 4 · Slap 3"],[54,"gggSDggg","Ding 5 · Slap 4"],[55,"gggggSDg","Ding 7 · Slap 6"],[56,"ggggggSD","Ding 8 · Slap 7"]]}]},{"nr":4,"titel":"Ein drittes Element","text":"Ding auf der 1, Slap auf der 5, dazu ein drittes Element, das Dreieck. Was es ist, entscheidest du: eine Bassnote, ein Ton der Melodie, ein Akkord oder noch ein perkussiver Schlag.","gruppen":[{"titel":null,"rh":[[57,"DTggSggg","Dreieck auf 2"],[58,"DgTgSggg","Dreieck auf 3"],[59,"DggTSggg","Dreieck auf 4"],[60,"DgggSTgg","Dreieck auf 6"],[61,"DgggSgTg","Dreieck auf 7"],[62,"DgggSggT","Dreieck auf 8"]]}]},{"nr":5,"titel":"Zwei Slaps","text":"Das Ding bleibt auf der 1. Dazu kommen zwei Slaps. Hier findest du alle Paare auf den Plätzen 2 bis 8.","gruppen":[{"titel":null,"rh":[[63,"DSSggggg","Slaps auf 2 und 3"],[64,"DSgSgggg","Slaps auf 2 und 4"],[65,"DSggSggg","Slaps auf 2 und 5"],[66,"DSgggSgg","Slaps auf 2 und 6"],[67,"DSggggSg","Slaps auf 2 und 7"],[68,"DSgggggS","Slaps auf 2 und 8"],[69,"DgSSgggg","Slaps auf 3 und 4"],[70,"DgSgSggg","Slaps auf 3 und 5"],[71,"DgSggSgg","Slaps auf 3 und 6"],[72,"DgSgggSg","Slaps auf 3 und 7"],[73,"DgSggggS","Slaps auf 3 und 8"],[74,"DggSSggg","Slaps auf 4 und 5"],[75,"DggSgSgg","Slaps auf 4 und 6"],[76,"DggSggSg","Slaps auf 4 und 7"],[77,"DggSgggS","Slaps auf 4 und 8"],[78,"DgggSSgg","Slaps auf 5 und 6"],[79,"DgggSgSg","Slaps auf 5 und 7"],[80,"DgggSggS","Slaps auf 5 und 8"],[81,"DggggSSg","Slaps auf 6 und 7"],[82,"DggggSgS","Slaps auf 6 und 8"],[83,"DgggggSS","Slaps auf 7 und 8"]]}]},{"nr":6,"titel":"Das Ding zweimal","text":"Ding auf der 1, Slap auf der 5, und ein zweiter Schlag aufs Ding wandert durch den Takt.","gruppen":[{"titel":null,"rh":[[84,"DDggSggg","Ding auch auf 2"],[85,"DgDgSggg","Ding auch auf 3"],[86,"DggDSggg","Ding auch auf 4"],[87,"DgggSDgg","Ding auch auf 6"],[88,"DgggSgDg","Ding auch auf 7"],[89,"DgggSggD","Ding auch auf 8"]]}]},{"nr":7,"titel":"Alles zusammen","text":"Jetzt kommt alles zusammen: mal mehrere Schläge aufs Ding, mal mehrere Slaps, ab Rhythmus 96 auch das Dreieck. Nimm dir einen und bleib eine Weile bei ihm.","gruppen":[{"titel":null,"rh":[[90,"DggDggSg","Drei, drei, zwei"],[91,"DgSgDgSg","Ding, Slap, Ding, Slap"],[92,"DggDSgDg","Dreimal Ding"],[93,"DgSgDgSS","Zwei Slaps am Ende"],[94,"DgSgDDSg","Das Ding verdoppelt"],[95,"DgSDgDSg","Ding um die Mitte"],[96,"DgSgTgSg","Dreieck in der Mitte"],[97,"DgTSgTSg","Dreieck vor dem Slap"],[98,"DgSTgDSg","Dreieck auf 4"],[99,"DTSgDTSg","Ding, dann Dreieck"],[100,"DgSTDgST","Slap, dann Dreieck"]]}]}];
-const ZAEHL = { acht:{l:'1 bis 8',t:['1','2','3','4','5','6','7','8']}, und:{l:'1 und 2 und',t:['1','und','2','und','3','und','4','und']}, e:{l:'1 e und e',t:['1','e','und','e','2','e','und','e']} };
 const HAND = [{"m":"RLRLRLRL","name":"Wechselschlag, rechts beginnend"},{"m":"LRLRLRLR","name":"Wechselschlag, links beginnend"},{"m":"RRLLRRLL","name":"Doppelschlag, rechts beginnend"},{"m":"LLRRLLRR","name":"Doppelschlag, links beginnend"},{"m":"RLRRLRLL","name":"Paradiddle"}];
+const ZAEHL = { acht:{l:'1 bis 8',t:['1','2','3','4','5','6','7','8']}, und:{l:'1 und 2 und',t:['1','und','2','und','3','und','4','und']}, e:{l:'1 e und e',t:['1','e','und','e','2','e','und','e']} };
 const HWAHL = { aus:'aus', h1:'1', h2:'2', h3:'3', h4:'4', h5:'5' };
 const KITS = { darbuka:'Darbuka', cajon:'Cajón', rahmen:'Rahmentrommel' };
+const ANAUS = { an:'an', aus:'aus' };
 const LAUT = { D:.9, S:.75, g:.22, T:.6 }, DATEI = { D:'D', S:'S', g:'G', T:'T' };
-const SYM = {
-  D:'<svg viewBox="-5 -5 10 10"><circle r="3.6" fill="none" stroke="#D4A574" stroke-width=".8"/><circle r="1.2" fill="#E8E6E3"/></svg>',
-  S:'<svg viewBox="-5 -5 10 10"><path d="M-2.7-2.7L2.7 2.7M2.7-2.7L-2.7 2.7" stroke="#E8E6E3" stroke-width=".95" stroke-linecap="round"/></svg>',
-  T:'<svg viewBox="-5 -5 10 10"><path d="M0-3.4L3.3 2.4L-3.3 2.4Z" fill="rgba(212,165,116,.3)" stroke="#D4A574" stroke-width=".8" stroke-linejoin="round"/></svg>',
-  g:'<svg viewBox="-5 -5 10 10"><circle r=".9" fill="#7d7a74"/></svg>' };
-const PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>', STOP = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 6h4v12H7zm6 0h4v12h-4z"/></svg>';
-const st = { zaehl:'acht', hand:'aus', kit:'darbuka', bpm:80, klick:false, nr:1, laeuft:false };
-const alle = {}; STUFEN.forEach(s => s.gruppen.forEach(g => g.rh.forEach(([nr,m,name]) => alle[nr] = { m, name, stufe:s.nr })));
-const $ = id => document.getElementById(id);
+const WORT = { D:'Ding', S:'Slap', g:'Ghost Note', T:'Dreieck' };
+const FORM = {
+  D:'<circle r="3.6" fill="none" stroke="#D4A574" stroke-width=".8"/><circle class="voll" r="1.2" fill="#E8E6E3"/>',
+  S:'<path d="M-2.7-2.7L2.7 2.7M2.7-2.7L-2.7 2.7" stroke="#E8E6E3" stroke-width=".95" stroke-linecap="round"/>',
+  T:'<path d="M0-3.4L3.3 2.4L-3.3 2.4Z" fill="rgba(212,165,116,.3)" stroke="#D4A574" stroke-width=".8" stroke-linejoin="round"/>',
+  g:'<circle class="gh" r=".95" fill="#9a968e"/>' };
+const sym = c => '<svg viewBox="-5 -5 10 10" aria-hidden="true">' + FORM[c] + '</svg>';
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.5 4.8v14.4l11.3-7.2z"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 6.5h11v11h-11z"/></svg>';
+const st = { zaehl:'acht', hand:'aus', kit:'darbuka', klick:'aus', vor:'an', bpm:80, nr:1, laeuft:false };
+const alle = {}; STUFEN.forEach(s => s.gruppen.forEach(g => g.rh.forEach(([nr,m,name]) => alle[nr] = { m, name, stufe:s })));
+const ANZ = Object.keys(alle).length;
+const $ = id => document.getElementById(id), sp = $('spieler');
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)'), gleiten = () => ruhig.matches ? 'instant' : 'smooth';
+
+/* Ort auf dem Instrument: Ding-Mitte 814/594, Rand des Tonfelds Radius 254 (Bildmaß 1520). Ohne Handsatz unten in der Mitte. */
+const RAND = w => { const a = w * Math.PI / 180; return 'translate(' + (814 + 254 * Math.cos(a)).toFixed(1) + ' ' + (594 + 254 * Math.sin(a)).toFixed(1) + ')'; };
+const WINKEL = { L:112, R:68, x:90 };
 
 function wahl(el, opts, key, nach) {
-  el.innerHTML = Object.entries(opts).map(([k,v]) => '<button data-k="'+k+'" aria-pressed="'+(st[key]===k)+'">'+(v.l||v)+'</button>').join('');
+  el.innerHTML = Object.entries(opts).map(([k,v]) => '<button type="button" data-k="'+k+'" aria-pressed="'+(st[key]===k)+'">'+(v.l||v)+'</button>').join('');
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.k; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); nach && nach(); };
 }
 const handsatz = () => st.hand === 'aus' ? null : HAND[+st.hand[1] - 1];
 function handName() { const h = handsatz(); $('hand-name').textContent = h ? 'Handsatz ' + st.hand[1] + ': ' + h.name + '. R ist rechts, L ist links.' : 'Wähl einen Handsatz, dann steht unter jedem Platz, welche Hand dran ist.'; }
-function taktHtml(m) { const h = handsatz(); return '<div class="takt">'+[...m].map((c,i) => '<div class="z" data-i="'+i+'">'+SYM[c]+'<small>'+ZAEHL[st.zaehl].t[i]+'</small>'+(h ? '<span class="hd '+h.m[i]+'">'+h.m[i]+'</span>' : '')+'</div>').join('')+'</div>'; }
-function zeichne() {
-  $('stufen').innerHTML = STUFEN.map(s => { const r = s.gruppen.flatMap(g => g.rh);
-    return '<section class="stufe" id="stufe-'+s.nr+'"><div class="k">Stufe '+s.nr+' · Rhythmen '+r[0][0]+'–'+r[r.length-1][0]+'</div><h2>'+s.titel+'</h2><p>'+s.text+'</p>'+
-      s.gruppen.map(g => (g.titel ? '<h3>'+g.titel+'</h3>' : '')+'<div class="karten">'+g.rh.map(([nr,m,name]) =>
-        '<button class="karte'+(nr===st.nr?' an':'')+'" id="nr-'+nr+'" data-nr="'+nr+'"><div class="kk"><span class="nr">'+nr+'</span><span class="nm">'+name+'</span></div>'+taktHtml(m)+'</button>').join('')+'</div>').join('')+'</section>'; }).join('');
-}
-wahl($('zaehlen'), ZAEHL, 'zaehl', zeichne);
-wahl($('hand'), HWAHL, 'hand', () => { handName(); zeichne(); }); handName();
-wahl($('klang'), KITS, 'kit', () => klang && klang.lade(st.kit));
-zeichne();
 
+let zellen = [];
+function takt() {
+  const r = alle[st.nr], h = handsatz(), z = ZAEHL[st.zaehl].t;
+  $('takt').innerHTML = [...r.m].map((c,i) => '<div class="z">'+sym(c)+'<span class="za">'+z[i]+'</span>'+(h ? '<span class="hd '+h.m[i]+'">'+h.m[i]+'</span>' : '')+'</div>').join('');
+  zellen = [...$('takt').children];
+  $('takt').setAttribute('aria-label', 'Takt: ' + [...r.m].map((c,i) => z[i] + ' ' + WORT[c] + (h ? ' ' + (h.m[i]==='R'?'rechts':'links') : '')).join(', '));
+  sp.classList.toggle('hat-t', r.m.includes('T'));
+}
+function passend() { const s = $('t-name').firstChild; if (!s) return; s.style.fontSize = ''; const q = $('t-name').clientWidth / s.offsetWidth; if (q < 1) s.style.fontSize = Math.floor(q * 98) + '%'; }
+new ResizeObserver(passend).observe($('t-name')); document.fonts.ready.then(passend);
+function kopf() {
+  const r = alle[st.nr], name = '<span><b>' + st.nr + '</b>' + r.name + '</span>';
+  $('t-ort').textContent = 'Stufe ' + r.stufe.nr + ' · ' + r.stufe.titel;
+  $('t-name').innerHTML = name; $('ml-hin').innerHTML = name; passend();
+  $('zurueck').disabled = st.nr <= 1; $('weiter').disabled = st.nr >= ANZ;
+}
+function knopf() { for (const id of ['play','ml-play']) { $(id).innerHTML = st.laeuft ? STOP : PLAY; $(id).setAttribute('aria-label', st.laeuft ? 'Stoppen' : 'Abspielen'); } leiste(); }
+
+/* ---------- Register: je Stufe ein Gewebe aus ihren Takten ---------- */
+const reihe = m => '<svg viewBox="0 0 80 10" aria-hidden="true">' + [...m].map((c,i) => '<g transform="translate('+(5+i*10)+' 5)">'+FORM[c]+'</g>').join('') + '</svg>';
+function gewebe(rh) { const h = rh.length * (rh.length > 30 ? 2 : rh.length > 15 ? 3 : 4);
+  return '<svg class="gewebe" viewBox="0 0 8 '+rh.length+'" height="'+h+'" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">' + rh.map(([,m],y) => [...m].map((c,x) => c==='g' ? '' : '<rect x="'+(x+.1)+'" y="'+y+'" width=".8" height="'+(rh.length > 30 ? .5 : .67)+'" fill="'+(c==='S'?'#E8E6E3':'#D4A574')+'"'+(c==='T'?' opacity=".5"':'')+'/>').join('')).join('') + '</svg>'; }
+$('kapitel').innerHTML = STUFEN.map(s => { const rh = s.gruppen.flatMap(g => g.rh);
+  return '<section class="kap" data-s="'+s.nr+'"><h3><button type="button" aria-expanded="false" aria-controls="inh-'+s.nr+'"><span class="ziffer">'+s.nr+'</span><span><span class="kt">'+s.titel+'</span><span class="kv kr">'+rh[0][0]+' bis '+rh[rh.length-1][0]+'</span></span>'+gewebe(rh)+'</button></h3><div class="inhalt" id="inh-'+s.nr+'"><p>'+s.text+'</p>'+
+    s.gruppen.map(g => (g.titel ? '<h4>'+g.titel+'</h4>' : '')+'<div class="liste">'+g.rh.map(([nr,m,name]) => '<button type="button" class="reg" data-nr="'+nr+'" aria-label="Rhythmus '+nr+': '+name+'"><span class="n">'+nr+'</span>'+reihe(m)+'<span class="nm">'+name+'</span></button>').join('')+'</div>').join('')+'</div></section>'; }).join('');
+const kaps = [...document.querySelectorAll('.kap')], regs = [...document.querySelectorAll('.reg')];
+function oeffne(k, an) { k.classList.toggle('offen', an); k.querySelector('h3 button').setAttribute('aria-expanded', an); }
+function register() { const s = alle[st.nr].stufe.nr; kaps.forEach(k => oeffne(k, +k.dataset.s === s)); regs.forEach(b => b.setAttribute('aria-current', +b.dataset.nr === st.nr)); }
+$('kapitel').onclick = e => {
+  const r = e.target.closest('.reg'); if (r) { waehle(+r.dataset.nr); oben(); $('play').focus({ preventScroll:true }); if (!st.laeuft) start(); return; }
+  const k = e.target.closest('.kap > h3 button'); if (!k) return; const kap = k.closest('.kap'), an = !kap.classList.contains('offen'), vorher = k.getBoundingClientRect().top;
+  kaps.forEach(x => oeffne(x, x === kap && an)); window.scrollBy({ top:k.getBoundingClientRect().top - vorher, behavior:'instant' });
+};
+$('zeichen').innerHTML = [['D','Ding','Mitten auf dem Ding, auf der Kuppel.'],['S','Slap','Am unteren Rand des Dings, kräftig, mit Zeige- oder Mittelfinger.'],['g','Ghost Note','Am unteren Rand des Dings, mit Zeige- oder Mittelfinger ganz sanft angetippt.'],['T','Drittes Element','Frei wählbar: eine Bassnote, ein Ton der Melodie, ein Akkord oder noch ein perkussiver Schlag.']]
+  .map(([c,n,t]) => '<div>'+sym(c)+'<div><h2>'+n+'</h2><p>'+t+'</p></div></div>').join('');
+
+/* ---------- Klang: Vorausplanung mit WebAudio ---------- */
 class Klang {
-  constructor() { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.m = this.ctx.createGain(); this.m.gain.value = .85; const c = this.ctx.createDynamicsCompressor(); this.m.connect(c); c.connect(this.ctx.destination); this.p = {}; this.l = {}; this.letzte = {}; }
+  constructor() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} /* iPhone: auch bei stummgeschaltetem Klingelton hörbar */
+    const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.m = this.ctx.createGain(); this.m.gain.value = .85; const c = this.ctx.createDynamicsCompressor(); this.m.connect(c); c.connect(this.ctx.destination); this.p = {}; this.l = {}; this.letzte = {}; }
   lade(kit) { return this.l[kit] ??= (async () => { const z = {}; await Promise.all(['D','S','g','T'].flatMap(s => [1,2].map(async n => { try { const r = await fetch('/100-rhythmen/klang/'+kit+'-'+DATEI[s]+n+'.mp3'); if (!r.ok) return; (z[s] ??= []).push(await this.ctx.decodeAudioData(await r.arrayBuffer())); } catch {} }))); this.p[kit] = z; })(); }
+  async laeuft() { const t = this.ctx.currentTime; for (let i = 0; i < 40 && this.ctx.currentTime < t + .02; i++) await new Promise(r => setTimeout(r, 15)); } /* die Uhr steht nach dem Start kurz; sonst zeigt der Einzähler zu früh */
   schlag(s, t) { const L = this.p[st.kit]?.[s]; if (!L?.length) return; let i = Math.floor(Math.random()*L.length); if (L.length>1 && i===this.letzte[s]) i=(i+1)%L.length; this.letzte[s]=i; const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = L[i]; g.gain.value = LAUT[s]; q.connect(g); g.connect(this.m); q.start(t); }
   klick(t, stark) { const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.frequency.value = stark ? 1600 : 1100; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(stark?.25:.12,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+.05); o.connect(g); g.connect(this.m); o.start(t); o.stop(t+.08); }
 }
-let klang = null, naechste = 0, schritt = 0, timer = null;
+let klang = null, naechste = 0, schritt = 0, timer = null, lauf = 0, wach = null;
+
+function zeige(i) {
+  const m = alle[st.nr].m, c = m[i], h = handsatz(), hd = h ? h.m[i] : 'x';
+  zellen.forEach((z,k) => { z.classList.toggle('jetzt', k === i); z.classList.remove('vor'); });
+  document.querySelectorAll('.zeig .m.an').forEach(x => x.classList.remove('an'));
+  if (c === 'S' || c === 'g') $('o-' + c).setAttribute('transform', RAND(WINKEL[hd]));
+  const mk = $('m-' + c); mk.classList.add('an');
+  if (ruhig.matches) return;
+  const dt = 60000 / st.bpm;
+  mk.animate([{ transform:'scale(1.18)' }, { transform:'scale(1)' }], { duration:Math.min(190, dt * .6), easing:'cubic-bezier(.2,.7,.3,1)' });
+  const w = $('w-' + c); if (w) w.animate([{ opacity:.9, transform:'scale(1)' }, { opacity:0, transform:'scale(1.6)' }], { duration:Math.min(520, dt * .9), easing:'cubic-bezier(.15,.6,.3,1)' });
+}
+function zaehleVor(i) { const t = ZAEHL[st.zaehl].t[i]; sp.classList.add('zaehlt'); $('einzahl').textContent = t; $('einzahl').classList.toggle('wort', t.length > 1); zellen.forEach((z,k) => z.classList.toggle('vor', k === i)); }
+function vorbei() { sp.classList.remove('zaehlt'); $('einzahl').textContent = ''; }
+function leer() { zellen.forEach(z => z.classList.remove('jetzt','vor')); document.querySelectorAll('.zeig .m.an').forEach(x => x.classList.remove('an')); vorbei(); }
+
 function plane() {
   const dt = 60 / st.bpm, ctx = klang.ctx;
+  if (naechste < ctx.currentTime - .15) naechste = ctx.currentTime + .05; /* nach einer Pause nichts nachholen */
   while (naechste < ctx.currentTime + .12) {
-    const m = alle[st.nr].m, i = schritt % 8, s = m[i];
-    klang.schlag(s, naechste);
-    if (st.klick && (st.zaehl === 'acht' || i % (st.zaehl === 'und' ? 2 : 4) === 0)) klang.klick(naechste, i === 0);
-    const nr = st.nr, wann = (naechste - ctx.currentTime) * 1000;
-    setTimeout(() => { if (nr !== st.nr) return; document.querySelectorAll('#nr-'+nr+' .z').forEach(z => z.classList.toggle('jetzt', +z.dataset.i === i)); }, Math.max(0, wann));
+    const vor = schritt < 0, i = ((schritt % 8) + 8) % 8, L = lauf, nr = st.nr, wann = Math.max(0, (naechste - ctx.currentTime + Math.min(.4, ctx.outputLatency || 0)) * 1000);
+    if (vor) { klang.klick(naechste, i === 4); setTimeout(() => { if (L === lauf) zaehleVor(i); }, wann); }
+    else {
+      klang.schlag(alle[nr].m[i], naechste);
+      if (st.klick === 'an' && (st.zaehl === 'acht' || i % (st.zaehl === 'und' ? 2 : 4) === 0)) klang.klick(naechste, i === 0);
+      setTimeout(() => { if (L !== lauf || nr !== st.nr) return; vorbei(); zeige(i); }, wann);
+    }
     naechste += dt; schritt++;
   }
 }
+async function wachHalten() { try { wach = await navigator.wakeLock?.request('screen'); if (!st.laeuft) { wach?.release(); wach = null; } } catch {} }
 async function start() {
-  klang ??= new Klang(); await klang.ctx.resume(); await klang.lade(st.kit);
-  naechste = klang.ctx.currentTime + .08; schritt = 0; st.laeuft = true; timer = setInterval(plane, 25); plane(); knopf();
+  if (st.laeuft) return;
+  st.laeuft = true; const L = ++lauf; sp.classList.add('laeuft'); knopf(); wachHalten();
+  klang ??= new Klang(); klang.ctx.resume(); await klang.lade(st.kit); await klang.laeuft();
+  if (L !== lauf) return;
+  naechste = klang.ctx.currentTime + .08; schritt = st.vor === 'an' ? -4 : 0; timer = setInterval(plane, 25); plane();
 }
-function stop() { st.laeuft = false; clearInterval(timer); document.querySelectorAll('.z.jetzt').forEach(z => z.classList.remove('jetzt')); knopf(); }
-function knopf() { $('play').innerHTML = st.laeuft ? STOP : PLAY; $('play').setAttribute('aria-label', st.laeuft ? 'Stoppen' : 'Abspielen'); $('t-name').textContent = st.nr + ' · ' + alle[st.nr].name; }
-function waehle(nr, spielen) {
-  document.querySelector('.karte.an')?.classList.remove('an'); document.querySelectorAll('.z.jetzt').forEach(z => z.classList.remove('jetzt'));
-  st.nr = nr; document.getElementById('nr-'+nr)?.classList.add('an'); schritt = 0; knopf();
-  if (spielen && !st.laeuft) start();
+function stop() { st.laeuft = false; lauf++; clearInterval(timer); sp.classList.remove('laeuft'); leer(); knopf(); wach?.release().catch(() => {}); wach = null; }
+const umschalten = () => st.laeuft ? stop() : start();
+document.addEventListener('visibilitychange', () => { if (st.laeuft && document.visibilityState === 'visible') { klang?.ctx.resume(); wachHalten(); } });
+
+function waehle(nr) {
+  if (!alle[nr]) return;
+  st.nr = nr; if (schritt >= 0) { leer(); schritt = 0; }
+  kopf(); takt(); register(); history.replaceState(null, '', '#nr-' + nr);
 }
-$('stufen').onclick = e => { const k = e.target.closest('.karte'); if (k) waehle(+k.dataset.nr, true); };
-$('play').onclick = () => st.laeuft ? stop() : start();
-const setBpm = v => { st.bpm = Math.max(40, Math.min(240, v)); $('bpm').value = st.bpm; $('bpm-o').innerHTML = st.bpm + '<i> Schläge</i> / min'; };
+const oben = () => window.scrollTo({ top:0, behavior:gleiten() });
+$('play').onclick = $('ml-play').onclick = umschalten; $('ml-hin').onclick = oben;
+$('zurueck').onclick = () => waehle(st.nr - 1); $('weiter').onclick = () => waehle(st.nr + 1);
+const setBpm = v => { st.bpm = Math.max(40, Math.min(240, v)); $('bpm').value = st.bpm; $('bpm-o').innerHTML = '<b>' + st.bpm + '</b><span class="kv">Schläge <br>je Minute</span>'; };
 $('bpm').oninput = e => setBpm(+e.target.value); $('lang').onclick = () => setBpm(st.bpm - 4); $('schnell').onclick = () => setBpm(st.bpm + 4);
-$('klick').onclick = () => { st.klick = !st.klick; $('klick').setAttribute('aria-pressed', st.klick); };
-function anker() { const h = location.hash; let nr = null; if (/^#nr-\d+$/.test(h)) nr = +h.slice(4); else if (/^#stufe-\d+$/.test(h)) { const s = STUFEN.find(x => x.nr === +h.slice(7)); nr = s && s.gruppen[0].rh[0][0]; } if (nr && alle[nr]) { waehle(nr, false); const hin = () => document.getElementById(h.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' }); hin(); setTimeout(hin, 120); document.fonts?.ready.then(hin); } }
-history.scrollRestoration = 'manual'; window.addEventListener('hashchange', anker); anker(); knopf();
+$('zu-alle').onclick = () => $('alle').scrollIntoView({ behavior:gleiten(), block:'start' });
+$('zu-einst').onclick = () => $('einst').showModal(); $('einst-zu').onclick = () => $('einst').close();
+$('einst').onclick = e => { if (e.target === $('einst')) $('einst').close(); };
+wahl($('klick'), ANAUS, 'klick'); wahl($('vor'), ANAUS, 'vor'); wahl($('zaehlen'), ZAEHL, 'zaehl', takt);
+wahl($('hand'), HWAHL, 'hand', () => { handName(); takt(); }); handName();
+wahl($('klang'), KITS, 'kit', () => klang && klang.lade(st.kit));
+
+/* Blättern: Wischen auf der Handpan, Pfeiltasten, Leertaste */
+let wx = 0, wy = 0;
+$('buehne').addEventListener('touchstart', e => { wx = e.touches[0].clientX; wy = e.touches[0].clientY; }, { passive:true });
+$('buehne').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - wx, dy = e.changedTouches[0].clientY - wy; if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) waehle(st.nr + (dx < 0 ? 1 : -1)); }, { passive:true });
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,dialog')) return;
+  if (e.key === 'ArrowLeft') waehle(st.nr - 1); else if (e.key === 'ArrowRight') waehle(st.nr + 1);
+  else if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); umschalten(); }
+});
+
+/* Kleine Leiste: nur wenn etwas läuft und die Abspielansicht nicht zu sehen ist */
+let sichtbar = true; function leiste() { $('ml').classList.toggle('da', st.laeuft && !sichtbar); }
+new IntersectionObserver(([x]) => { sichtbar = x.intersectionRatio > .35; leiste(); }, { threshold:[0,.35,.6] }).observe(sp);
+
+/* Anker aus dem Buch: #stufe-N und #nr-N landen in der Abspielansicht */
+function anker() {
+  const [, art, n] = location.hash.match(/^#(nr|stufe)-(\d+)$/) ?? [];
+  const nr = art === 'nr' ? +n : art === 'stufe' ? STUFEN.find(s => s.nr === +n)?.gruppen[0].rh[0][0] : null;
+  if (!alle[nr]) return; waehle(nr); const hin = () => window.scrollTo({ top:0, behavior:'instant' }); hin(); setTimeout(hin, 120);
+}
+history.scrollRestoration = 'manual'; window.addEventListener('hashchange', anker);
+setBpm(80); kopf(); takt(); register(); knopf(); anker();
 </script>
 </body>
 </html>
