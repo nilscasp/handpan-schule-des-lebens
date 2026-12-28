@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>100 Rhythmen zum Anfangen · Anhören und mitspielen · handpan.schule</title>
-<meta name="description" content="Die 100 Rhythmen aus dem Geschenk-Buch zum Anhören: jeder Takt in Schleife, in deinem Tempo, mit Handsatz und Zählklick.">
+<title>100 Rhythmen zum Anfangen · Kostenloses Buch zum Mitspielen · handpan.schule</title>
+<meta name="description" content="Das kostenlose Buch mit 100 Rhythmen für deine Handpan: als PDF herunterladen, jeden Rhythmus hier anhören und in deinem Tempo mitspielen.">
 <meta name="theme-color" content="#0A0E14">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://handpan.schule/100-rhythmen/">
@@ -22,6 +22,40 @@ a { color:var(--ac) }
 :focus-visible { outline:2px solid var(--ac3); outline-offset:3px; border-radius:2px }
 .kv { font-family:Jost,system-ui,sans-serif; font-weight:400; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase }
 h1, h2, h3 { font-weight:300 }
+
+/* ---------- Anfang: das Buch zum Herunterladen, danach drei Schritte ---------- */
+.anfang { max-width:1240px; margin:0 auto; padding:env(safe-area-inset-top) var(--pr) 0 var(--pl) }
+.anfang .marke { display:inline-flex; align-items:center; min-height:52px; gap:12px; color:var(--hell); text-decoration:none; font-family:Fraunces,Georgia,serif; font-weight:300; font-size:1.05rem }
+.anfang .marke img { width:36px; height:36px; display:block }
+.buchkopf { display:grid; justify-items:center; text-align:center; gap:18px; padding:4px 0 clamp(2.4rem,6vh,4rem) }
+.buchkopf .kv { color:var(--ac) }
+.buchkopf h1 { margin:.3em 0 .4em; text-wrap:balance }
+.buchkopf .worum { max-width:31em; margin:0 auto; font-size:1.1rem; text-wrap:pretty }
+.knoepfe { display:grid; gap:4px; justify-items:center; margin-top:1.5rem }
+.laden { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:58px; padding:12px 26px; background:var(--ac); color:var(--bg); border-radius:2px; text-decoration:none; font-family:Jost,system-ui,sans-serif; font-weight:500; font-size:1.06rem; letter-spacing:.03em }
+.laden svg { width:22px; height:22px; flex:none }
+.buchkopf .dazu { color:var(--mu); font-size:.96rem }
+.hinab { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 8px; color:var(--ac3); text-underline-offset:5px; text-decoration-thickness:1px }
+.hinab svg { width:18px; height:18px; flex:none }
+.buecher { position:relative; display:block; width:min(56vw,230px); aspect-ratio:640/906; margin:14px 0 6px }
+.buecher img { position:absolute; inset:0; width:100%; height:100%; display:block; border-radius:2px; box-shadow:0 14px 34px rgba(0,0,0,.55) }
+.buecher .innen { filter:brightness(.86) } .buecher .i1 { transform:translate(-19%,3%) rotate(-7deg) } .buecher .i2 { transform:translate(19%,3%) rotate(7deg) }
+.buecher .deckel { outline:1px solid var(--line) }
+.schritte { list-style:none; display:grid; border-top:1px solid var(--line); border-bottom:1px solid var(--line) }
+.schritte li { display:grid; grid-template-columns:2.4rem 1fr; gap:0 12px; padding:18px 0 } .schritte li + li { border-top:1px solid var(--fein) }
+.schritte h3 { font-family:Fraunces,Georgia,serif; font-size:1.24rem; line-height:1.3; color:var(--hell) }
+.schritte p { line-height:1.5 }
+.zwischen { font-family:Fraunces,Georgia,serif; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.15; color:var(--hell); text-align:center; margin-bottom:1.3rem }
+.hoerhin { text-align:center; padding:clamp(2.6rem,7vh,4.5rem) 0 clamp(1.2rem,3vh,2rem) } .hoerhin .zwischen { margin-bottom:.5rem } .hoerhin p { max-width:34em; margin:0 auto; text-wrap:balance }
+@media (min-width:860px) {
+  .anfang { padding-left:40px; padding-right:40px } .anfang .marke { min-height:76px } .anfang .marke img { width:44px; height:44px }
+  .buchkopf { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; justify-items:start; text-align:left; column-gap:clamp(24px,5vw,72px); padding:clamp(1rem,4vh,3rem) 0 clamp(3rem,8vh,5rem) }
+  .buchkopf .worum { margin:0 } .knoepfe { justify-items:start } .hinab { padding-left:0 }
+  .buecher { width:min(320px,42svh); min-width:220px; justify-self:center; margin:0 }
+  .schritte { grid-template-columns:repeat(3,1fr) } .schritte li { padding:26px 22px } .schritte li + li { border-top:0; border-left:1px solid var(--line) } .schritte li:first-child { padding-left:0 }
+}
+@media (min-width:1500px) and (min-height:860px) { .anfang { max-width:1400px } }
+@media (hover:hover) { .laden:hover { background:#DDB286 } .hinab:hover { color:var(--hell) } }
 
 /* ---------- Abspielansicht ---------- */
 .spieler { height:100svh; min-height:560px; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; grid-template-areas:"kopf" "titel" "buehne" "takt" "lauf";
@@ -148,18 +182,18 @@ dialog::backdrop { background:rgba(10,14,20,.62) }
 /* ---------- darunter ---------- */
 .unten { max-width:1240px; margin:0 auto; padding:0 var(--pr) 0 var(--pl) }
 .einleitung { border-top:1px solid var(--line); padding-top:clamp(2.8rem,8vh,5rem); text-align:center }
-.einleitung .kv { color:var(--ac) }
 h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); line-height:1.12; color:var(--hell); margin:.35em 0 .45em; font-variant-numeric:lining-nums }
 .einleitung > p { color:var(--mu); max-width:34em; margin:0 auto; text-wrap:balance }
 .zeichen { display:grid; margin:clamp(2rem,5vh,3.2rem) auto 1.6rem; text-align:left }
 .zeichen > div { display:grid; grid-template-columns:52px 1fr; align-items:start; gap:0 14px; border-top:1px solid var(--fein); padding:16px 0 }
 .zeichen svg { width:46px; height:46px; display:block }
-.zeichen h2 { font-family:Fraunces,Georgia,serif; font-size:1.24rem; line-height:1.3; color:var(--hell) }
+.zeichen h3 { font-family:Fraunces,Georgia,serif; font-size:1.24rem; line-height:1.3; color:var(--hell) }
 .zeichen p { font-size:1rem; line-height:1.5; color:var(--tx) }
 @media (min-width:860px) { .unten { padding:0 40px } .zeichen { grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line) } .zeichen > div { border-top:0; border-left:1px solid var(--line); padding:26px 22px 10px; display:block } .zeichen > div:first-child { border-left:0; padding-left:0 } .zeichen > div:last-child { padding-right:0 } .zeichen svg { width:54px; height:54px; margin:0 0 12px -8px } }
 
 .register { margin-top:clamp(3rem,9vh,5.5rem) }
 .register > h2 { font-family:Fraunces,Georgia,serif; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.15; color:var(--hell); text-align:center; margin-bottom:1.3rem }
+.register > .tipp { text-align:center; color:var(--mu); margin:-.5rem 0 1.6rem }
 .kap { border-top:1px solid var(--line); scroll-margin-top:0 } .kap:last-child { border-bottom:1px solid var(--line) }
 .kap > h3 { font:inherit }
 .kap > h3 button { width:100%; display:grid; grid-template-columns:2.4rem 1fr auto; gap:0 12px; align-items:center; text-align:left; padding:14px 0; min-height:84px }
@@ -189,9 +223,40 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
 </head>
 <body>
 <main>
+<section class="anfang" id="buch" aria-labelledby="buch-t">
+  <a class="marke" href="/"><img src="/images/logo-mandala.svg" alt="">Handpan Schule des Lebens</a>
+  <div class="buchkopf">
+    <div>
+      <span class="kv">Kostenloses Buch</span>
+      <h1 id="buch-t">100 Rhythmen zum Anfangen</h1>
+      <p class="worum">In diesem Buch findest du 100 Rhythmen für deine Handpan, als Bilder gezeichnet. Du brauchst keine Noten. Lade es dir herunter und hör dir jeden Rhythmus hier auf der Seite an.</p>
+      <div class="knoepfe">
+        <a class="laden" href="/100-rhythmen/100-rhythmen-zum-anfangen.pdf" download="100 Rhythmen zum Anfangen.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14"/></svg>Buch herunterladen</a>
+        <span class="dazu">PDF, 17 Seiten, zum Ausdrucken oder fürs Tablet</span>
+        <a class="hinab" href="#spieler" id="zum-hoeren">Rhythmen anhören<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <div class="buecher" role="img" aria-label="Das Buch 100 Rhythmen zum Anfangen, dahinter zwei Seiten daraus">
+      <img class="innen i1" src="/100-rhythmen/bild/seite-handpan.webp" width="640" height="906" alt="" decoding="async">
+      <img class="innen i2" src="/100-rhythmen/bild/seite-rhythmen.webp" width="640" height="906" alt="" decoding="async">
+      <img class="deckel" src="/images/optimized/buch-100-rhythmen.webp" width="640" height="906" alt="" decoding="async">
+    </div>
+  </div>
+  <h2 class="zwischen">So funktioniert es</h2>
+  <ol class="schritte">
+    <li><span class="ziffer" aria-hidden="true">1</span><div><h3>Buch herunterladen</h3><p>Auf den ersten Seiten erkläre ich dir die Zeichen und wo du auf der Handpan spielst.</p></div></li>
+    <li><span class="ziffer" aria-hidden="true">2</span><div><h3>Rhythmus aussuchen</h3><p>Jeder Rhythmus im Buch hat eine Nummer. Unter derselben Nummer findest du ihn hier.</p></div></li>
+    <li><span class="ziffer" aria-hidden="true">3</span><div><h3>Anhören und mitspielen</h3><p>Der Rhythmus läuft immer weiter, bis du stoppst. Du stellst ein, wie schnell.</p></div></li>
+  </ol>
+  <div class="hoerhin">
+    <h2 class="zwischen">Hier hörst du die Rhythmen</h2>
+    <p>Drück auf den runden goldenen Knopf. Mit den Pfeilen neben dem Namen kommst du zum nächsten Rhythmus.</p>
+  </div>
+</section>
+
 <section class="spieler" id="spieler" aria-label="Takt anhören und mitspielen">
   <div class="kopf">
-    <a class="logo" href="/" aria-label="Zur Startseite"><img src="/images/logo-mandala.svg" alt="Handpan Schule des Lebens"></a>
+    <a class="logo" href="#buch" id="zum-buch" aria-label="Zum Buch, nach oben"><img src="/images/logo-mandala.svg" alt="Handpan Schule des Lebens"></a>
     <span class="buchtitel" aria-hidden="true">100 Rhythmen zum Anfangen</span>
     <nav aria-label="Auf dieser Seite">
       <button class="kv" id="zu-alle">Alle 100<span class="breit">&nbsp;Rhythmen</span></button>
@@ -253,15 +318,15 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
 
 <div class="unten">
   <section class="einleitung">
-    <span class="kv">Zum Buch · Anhören und mitspielen</span>
-    <h1>100 Rhythmen zum Anfangen</h1>
-    <p>Tipp einen Rhythmus an, er läuft in Schleife, bis du stoppst. Stell dein Tempo ein und spiel mit.</p>
+    <h2 class="zwischen">Was die Zeichen bedeuten</h2>
+    <p>Jeder Rhythmus hat acht Plätze. Das Zeichen auf einem Platz sagt dir, was du dort spielst.</p>
     <div class="zeichen" id="zeichen"></div>
     <p>Du hörst hier eine Trommel, damit der Rhythmus klar wird. Auf deiner Handpan klingt er anders.</p>
   </section>
 
   <section class="register" id="alle" aria-labelledby="reg-t">
-    <h2 id="reg-t">Die sieben Stufen</h2>
+    <h2 id="reg-t">Alle 100 Rhythmen in sieben Stufen</h2>
+    <p class="tipp">Tipp auf eine Stufe und dann auf einen Rhythmus. Er spielt sofort.</p>
     <div id="kapitel"></div>
   </section>
 </div>
@@ -351,7 +416,7 @@ $('kapitel').onclick = e => {
   kaps.forEach(x => oeffne(x, x === kap && an)); window.scrollBy({ top:k.getBoundingClientRect().top - vorher, behavior:'instant' });
 };
 $('zeichen').innerHTML = [['D','Ding','Mitten auf dem Ding, auf der Kuppel.'],['S','Slap','Am unteren Rand des Dings, kräftig, mit Zeige- oder Mittelfinger.'],['g','Ghost Note','Am unteren Rand des Dings, mit Zeige- oder Mittelfinger ganz sanft angetippt.'],['T','Drittes Element','Frei wählbar: eine Bassnote, ein Ton der Melodie, ein Akkord oder noch ein perkussiver Schlag.']]
-  .map(([c,n,t]) => '<div>'+sym(c)+'<div><h2>'+n+'</h2><p>'+t+'</p></div></div>').join('');
+  .map(([c,n,t]) => '<div>'+sym(c)+'<div><h3>'+n+'</h3><p>'+t+'</p></div></div>').join('');
 
 /* ---------- Klang: Vorausplanung mit WebAudio ---------- */
 class Klang {
@@ -410,7 +475,9 @@ function waehle(nr) {
   st.nr = nr; if (schritt >= 0) { leer(); schritt = 0; }
   kopf(); takt(); register(); history.replaceState(null, '', '#nr-' + nr);
 }
-const oben = () => window.scrollTo({ top:0, behavior:gleiten() });
+const hoehe = () => sp.getBoundingClientRect().top + scrollY, oben = () => window.scrollTo({ top:hoehe(), behavior:gleiten() }); /* Abspielansicht; darüber steht das Buch */
+$('zum-hoeren').onclick = e => { e.preventDefault(); oben(); $('play').focus({ preventScroll:true }); };
+$('zum-buch').onclick = e => { e.preventDefault(); window.scrollTo({ top:0, behavior:gleiten() }); };
 $('play').onclick = $('ml-play').onclick = umschalten; $('ml-hin').onclick = oben;
 $('zurueck').onclick = () => waehle(st.nr - 1); $('weiter').onclick = () => waehle(st.nr + 1);
 const setBpm = v => { st.bpm = Math.max(40, Math.min(240, v)); $('bpm').value = st.bpm; $('bpm-o').innerHTML = '<b>' + st.bpm + '</b><span class="kv">Schläge <br>je Minute</span>'; };
@@ -440,7 +507,7 @@ new IntersectionObserver(([x]) => { sichtbar = x.intersectionRatio > .35; leiste
 function anker() {
   const [, art, n] = location.hash.match(/^#(nr|stufe)-(\d+)$/) ?? [];
   const nr = art === 'nr' ? +n : art === 'stufe' ? STUFEN.find(s => s.nr === +n)?.gruppen[0].rh[0][0] : null;
-  if (!alle[nr]) return; waehle(nr); const hin = () => window.scrollTo({ top:0, behavior:'instant' }); hin(); setTimeout(hin, 120);
+  if (!alle[nr]) return; waehle(nr); const hin = () => window.scrollTo({ top:hoehe(), behavior:'instant' }); hin(); setTimeout(hin, 120); document.fonts.ready.then(() => { if (Math.abs(sp.getBoundingClientRect().top) < 300) hin(); });
 }
 history.scrollRestoration = 'manual'; window.addEventListener('hashchange', anker);
 setBpm(80); kopf(); takt(); register(); knopf(); anker();
