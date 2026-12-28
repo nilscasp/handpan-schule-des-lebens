@@ -541,15 +541,6 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 .buch--blatt img { border-radius: 1px; }
 .buch--blatt::before { width: 3%; background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent); }
 .buch--blatt::after { width: 3px; right: -3px; }
-#page-home .home-kurs__bild--foto::after {
-    content: ""; position: absolute; left: 50%; bottom: 0; width: 86%; aspect-ratio: 1; transform: translateX(-50%);
-    border-radius: 50%; overflow: hidden;
-}
-#page-home .home-kurs__bild--foto img {
-    position: absolute; left: 50%; bottom: 0; width: 86%; height: auto; aspect-ratio: 1; transform: translateX(-50%);
-    border-radius: 50%; object-fit: cover; object-position: 60% 40%; z-index: 1;
-    border: 1px solid rgba(212,165,116,0.35); box-shadow: 0 16px 36px rgba(0,0,0,0.45);
-}
 #page-home .home-frei { padding-top: clamp(2rem, 4vw, 3.5rem); }
 #page-home .home-frei .home-kurse__intro { max-width: 44rem; }
 
@@ -595,14 +586,10 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 .buch__herz { fill: #f3d9b4; filter: drop-shadow(0 0 3px rgba(243,217,180,0.9)); }
 .buch--chakren .buch__fuss { margin-top: 9%; }
 
-/* Jahresweg: Foto als Bild vor dem Kreis, wie das Workshop-Foto im Vorbild */
-#page-home .home-frei .home-kurs__bild--foto::after { content: none; }
-#page-home .home-frei .home-kurs__bild--foto img {
-    position: relative; left: auto; bottom: auto; transform: none; z-index: 1;
-    width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; object-position: 50% 50%;
-    border: 0; box-shadow: 0 16px 34px rgba(0,0,0,0.55); transition: transform .5s ease;
-}
-#page-home .home-frei .home-kurs:hover .home-kurs__bild--foto img { transform: translateY(-4px); }
+/* Jahresweg: geschlossener Jahreskreis mit den sechs Themen, ersetzt den dunklen Kreis hinter den Büchern (Nils 28.12.2026) */
+#page-home .home-frei .home-kurs__bild--jahr::before { content: none; }
+#page-home .home-frei .home-kurs__bild--jahr img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.5)); transition: transform .5s ease; }
+#page-home .home-frei .home-kurs:hover .home-kurs__bild--jahr img { transform: translateY(-4px); }
 
 /* Fragen (Vorbild „FAQs“): Band, mittige Überschrift, breite Zeilen mit Pfeil rechts und gestrichelter Linie */
 #page-home .home-fragen { background: var(--home-band); padding: clamp(3.25rem, 6vw, 5.25rem) 0 clamp(3.5rem, 6vw, 5.5rem); border-top: 1px solid rgba(255,255,255,0.035); border-bottom: 1px solid rgba(255,255,255,0.035); }
