@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://handpan.schule/100-rhythmen/">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="preload" as="image" href="/100-rhythmen/bild/handpan.jpg">
+<link rel="preload" as="image" href="/100-rhythmen/bild/figur.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root { --bg:#0A0E14; --tx:#E8E6E3; --hell:#F5F0E8; --mu:#A0A0A0; --ac:#D4A574; --ac2:#B8956C; --ac3:#EAD7BE; --line:rgba(212,165,116,.28); --fein:rgba(212,165,116,.15);
@@ -79,7 +79,14 @@ h1, h2, h3 { font-weight:300 }
 .pfeil:disabled { opacity:.25; cursor:default }
 
 .buehne { grid-area:buehne; container-type:size; display:grid; place-items:center; min-height:0; min-width:0; touch-action:pan-y }
-.pan { position:relative; width:min(100cqw, 100cqh); height:min(100cqw, 100cqh) }
+.schau { position:relative; width:min(100cqw, 100cqh); height:min(100cqw, 100cqh) }
+.pan, .figur { position:absolute; inset:0 }
+.figur { display:none; overflow:hidden; background:#2a1a0e; cursor:pointer }
+.mit-figur .figur { display:block } .mit-figur .pan { display:none }
+.figur :is(img, video) { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover }
+.figur video { opacity:0 } .figur video.an { opacity:1 }
+.figur::after { content:""; position:absolute; inset:0; background:rgba(10,14,20,.56); opacity:0; transition:opacity .3s }
+.zaehlt .figur::after { opacity:1 }
 .pan::before { content:""; position:absolute; inset:0; border-radius:50%; border:1px solid var(--line) }
 .pan .foto { position:absolute; inset:9px; border-radius:50%; overflow:hidden; background:#151a22 }
 .pan .foto img { width:100%; height:100%; display:block; object-fit:cover; filter:brightness(.94) contrast(1.06) saturate(.84); transition:filter .5s }
@@ -265,8 +272,14 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
   </div>
 
   <div class="buehne" id="buehne">
+    <div class="schau">
+    <div class="figur" id="figur">
+      <img src="/100-rhythmen/bild/figur.jpg" width="720" height="720" alt="Eine Figur spielt Handpan, von oben gesehen" decoding="async">
+      <video muted playsinline preload="auto" disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+      <video muted playsinline preload="auto" disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+    </div>
     <div class="pan">
-      <div class="foto"><img src="/100-rhythmen/bild/handpan.jpg" width="1040" height="1040" alt="Handpan von oben, aus deiner Sicht beim Spielen" decoding="async"></div>
+      <div class="foto"><img src="/100-rhythmen/bild/handpan.jpg" width="1040" height="1040" alt="Handpan von oben, aus deiner Sicht beim Spielen" decoding="async" loading="lazy"></div>
       <svg class="zeig" viewBox="0 0 1520 1520" aria-hidden="true">
         <g class="karte">
           <ellipse class="grund" cx="814" cy="596" rx="140" ry="160"/><path class="grund" d="M594 721A254 254 0 0 0 1034 721" stroke-linecap="round"/>
@@ -293,7 +306,8 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
           <g class="m" id="m-T"><path d="M0-112L108 76L-108 76Z" fill="#D4A574" stroke="#D4A574" stroke-width="22" stroke-linejoin="round"/><path d="M0-50L50 37L-50 37Z" fill="none" stroke="#0A0E14" stroke-width="14" stroke-linejoin="round"/></g>
         </g>
       </svg>
-      <div class="einzahl" id="einzahl" aria-hidden="true"></div>
+    </div>
+    <div class="einzahl" id="einzahl" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -321,7 +335,7 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
     <h2 class="zwischen">Was die Zeichen bedeuten</h2>
     <p>Jeder Rhythmus hat acht Plätze. Das Zeichen auf einem Platz sagt dir, was du dort spielst.</p>
     <div class="zeichen" id="zeichen"></div>
-    <p>Du hörst hier eine Trommel, damit der Rhythmus klar wird. Auf deiner Handpan klingt er anders.</p>
+    <p>Die Figur spielt dir jeden Takt vor. Ihre Bewegungen und der Klang kommen aus meinem eigenen Spiel. In den Einstellungen kannst du stattdessen die Schlagorte auf der Handpan sehen oder eine Trommel hören.</p>
   </section>
 
   <section class="register" id="alle" aria-labelledby="reg-t">
@@ -343,6 +357,7 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
   <div class="dkopf"><h2 id="einst-t" tabindex="-1" autofocus>Einstellungen</h2><button class="kv" id="einst-zu">Fertig</button></div>
   <div class="reihe"><span class="kv">Handsatz</span><div class="wahl" id="hand" role="group" aria-label="Handsatz"></div></div>
   <p class="klein" id="hand-name" aria-live="polite"></p>
+  <div class="reihe"><span class="kv">Ansicht</span><div class="wahl" id="sicht" role="group" aria-label="Ansicht"></div></div>
   <div class="reihe"><span class="kv">Zählen</span><div class="wahl" id="zaehlen" role="group" aria-label="Zählen"></div></div>
   <div class="reihe"><span class="kv">Einzählen</span><div class="wahl" id="vor" role="group" aria-label="Einzählen"></div></div>
   <div class="reihe"><span class="kv">Zählklick</span><div class="wahl" id="klick" role="group" aria-label="Zählklick"></div></div>
@@ -352,11 +367,13 @@ h1 { font-family:Fraunces,Georgia,serif; font-size:clamp(2.1rem,5.4vw,3.3rem); l
 <script>
 const STUFEN = [{"nr":1,"titel":"Der Slap wandert","text":"Das Ding bleibt auf der 1. Der Slap geht nacheinander auf jeden anderen Platz. Rhythmus 4 kennst du schon.","gruppen":[{"titel":null,"rh":[[1,"DSgggggg","Slap auf 2"],[2,"DgSggggg","Slap auf 3"],[3,"DggSgggg","Slap auf 4"],[4,"DgggSggg","Slap auf 5"],[5,"DggggSgg","Slap auf 6"],[6,"DgggggSg","Slap auf 7"],[7,"DggggggS","Slap auf 8"]]}]},{"nr":2,"titel":"Das Ding wandert","text":"Der Slap bleibt auf der 5. Jetzt verschiebst du das Ding. Platz 1 wird dabei zur Ghost Note.","gruppen":[{"titel":null,"rh":[[8,"gDggSggg","Ding auf 2"],[9,"ggDgSggg","Ding auf 3"],[10,"gggDSggg","Ding auf 4"],[11,"ggggSDgg","Ding auf 6"],[12,"ggggSgDg","Ding auf 7"],[13,"ggggSggD","Ding auf 8"]]}]},{"nr":3,"titel":"Beide wandern","text":"Alle übrigen Takte mit einem Ding und einem Slap, sortiert nach dem Abstand vom Ding zum Slap. In einer Gruppe ist es derselbe Rhythmus, nur liegt die 1 woanders. Zähl laut mit, dann merkst du den Unterschied. Der Takt läuft im Kreis: Ein Slap am Ende der Zeile liegt vor dem Ding des nächsten Takts. Nimm dir aus jeder Gruppe einen und geh weiter, wenn du magst.","gruppen":[{"titel":"Slap 1 Platz nach dem Ding","rh":[[14,"gDSggggg","Ding 2 · Slap 3"],[15,"ggDSgggg","Ding 3 · Slap 4"],[16,"ggggDSgg","Ding 5 · Slap 6"],[17,"gggggDSg","Ding 6 · Slap 7"],[18,"ggggggDS","Ding 7 · Slap 8"],[19,"SggggggD","Ding 8 · Slap 1"]]},{"titel":"Slap 2 Plätze nach dem Ding","rh":[[20,"gDgSgggg","Ding 2 · Slap 4"],[21,"gggDgSgg","Ding 4 · Slap 6"],[22,"ggggDgSg","Ding 5 · Slap 7"],[23,"gggggDgS","Ding 6 · Slap 8"],[24,"SgggggDg","Ding 7 · Slap 1"],[25,"gSgggggD","Ding 8 · Slap 2"]]},{"titel":"Slap 3 Plätze nach dem Ding","rh":[[26,"ggDggSgg","Ding 3 · Slap 6"],[27,"gggDggSg","Ding 4 · Slap 7"],[28,"ggggDggS","Ding 5 · Slap 8"],[29,"SggggDgg","Ding 6 · Slap 1"],[30,"gSggggDg","Ding 7 · Slap 2"],[31,"ggSggggD","Ding 8 · Slap 3"]]},{"titel":"Slap 4 Plätze nach dem Ding","rh":[[32,"gDgggSgg","Ding 2 · Slap 6"],[33,"ggDgggSg","Ding 3 · Slap 7"],[34,"gggDgggS","Ding 4 · Slap 8"],[35,"SgggDggg","Ding 5 · Slap 1"],[36,"gSgggDgg","Ding 6 · Slap 2"],[37,"ggSgggDg","Ding 7 · Slap 3"],[38,"gggSgggD","Ding 8 · Slap 4"]]},{"titel":"Slap 3 Plätze vor dem Ding","rh":[[39,"gDggggSg","Ding 2 · Slap 7"],[40,"ggDggggS","Ding 3 · Slap 8"],[41,"SggDgggg","Ding 4 · Slap 1"],[42,"gSggDggg","Ding 5 · Slap 2"],[43,"ggSggDgg","Ding 6 · Slap 3"],[44,"gggSggDg","Ding 7 · Slap 4"]]},{"titel":"Slap 2 Plätze vor dem Ding","rh":[[45,"gDgggggS","Ding 2 · Slap 8"],[46,"SgDggggg","Ding 3 · Slap 1"],[47,"gSgDgggg","Ding 4 · Slap 2"],[48,"ggSgDggg","Ding 5 · Slap 3"],[49,"gggSgDgg","Ding 6 · Slap 4"],[50,"gggggSgD","Ding 8 · Slap 6"]]},{"titel":"Slap 1 Platz vor dem Ding","rh":[[51,"SDgggggg","Ding 2 · Slap 1"],[52,"gSDggggg","Ding 3 · Slap 2"],[53,"ggSDgggg","Ding 4 · Slap 3"],[54,"gggSDggg","Ding 5 · Slap 4"],[55,"gggggSDg","Ding 7 · Slap 6"],[56,"ggggggSD","Ding 8 · Slap 7"]]}]},{"nr":4,"titel":"Ein drittes Element","text":"Ding auf der 1, Slap auf der 5, dazu ein drittes Element, das Dreieck. Was es ist, entscheidest du: eine Bassnote, ein Ton der Melodie, ein Akkord oder noch ein perkussiver Schlag.","gruppen":[{"titel":null,"rh":[[57,"DTggSggg","Dreieck auf 2"],[58,"DgTgSggg","Dreieck auf 3"],[59,"DggTSggg","Dreieck auf 4"],[60,"DgggSTgg","Dreieck auf 6"],[61,"DgggSgTg","Dreieck auf 7"],[62,"DgggSggT","Dreieck auf 8"]]}]},{"nr":5,"titel":"Zwei Slaps","text":"Das Ding bleibt auf der 1. Dazu kommen zwei Slaps. Hier findest du alle Paare auf den Plätzen 2 bis 8.","gruppen":[{"titel":null,"rh":[[63,"DSSggggg","Slaps auf 2 und 3"],[64,"DSgSgggg","Slaps auf 2 und 4"],[65,"DSggSggg","Slaps auf 2 und 5"],[66,"DSgggSgg","Slaps auf 2 und 6"],[67,"DSggggSg","Slaps auf 2 und 7"],[68,"DSgggggS","Slaps auf 2 und 8"],[69,"DgSSgggg","Slaps auf 3 und 4"],[70,"DgSgSggg","Slaps auf 3 und 5"],[71,"DgSggSgg","Slaps auf 3 und 6"],[72,"DgSgggSg","Slaps auf 3 und 7"],[73,"DgSggggS","Slaps auf 3 und 8"],[74,"DggSSggg","Slaps auf 4 und 5"],[75,"DggSgSgg","Slaps auf 4 und 6"],[76,"DggSggSg","Slaps auf 4 und 7"],[77,"DggSgggS","Slaps auf 4 und 8"],[78,"DgggSSgg","Slaps auf 5 und 6"],[79,"DgggSgSg","Slaps auf 5 und 7"],[80,"DgggSggS","Slaps auf 5 und 8"],[81,"DggggSSg","Slaps auf 6 und 7"],[82,"DggggSgS","Slaps auf 6 und 8"],[83,"DgggggSS","Slaps auf 7 und 8"]]}]},{"nr":6,"titel":"Das Ding zweimal","text":"Ding auf der 1, Slap auf der 5, und ein zweiter Schlag aufs Ding wandert durch den Takt.","gruppen":[{"titel":null,"rh":[[84,"DDggSggg","Ding auch auf 2"],[85,"DgDgSggg","Ding auch auf 3"],[86,"DggDSggg","Ding auch auf 4"],[87,"DgggSDgg","Ding auch auf 6"],[88,"DgggSgDg","Ding auch auf 7"],[89,"DgggSggD","Ding auch auf 8"]]}]},{"nr":7,"titel":"Alles zusammen","text":"Jetzt kommt alles zusammen: mal mehrere Schläge aufs Ding, mal mehrere Slaps, ab Rhythmus 96 auch das Dreieck. Nimm dir einen und bleib eine Weile bei ihm.","gruppen":[{"titel":null,"rh":[[90,"DggDggSg","Drei, drei, zwei"],[91,"DgSgDgSg","Ding, Slap, Ding, Slap"],[92,"DggDSgDg","Dreimal Ding"],[93,"DgSgDgSS","Zwei Slaps am Ende"],[94,"DgSgDDSg","Das Ding verdoppelt"],[95,"DgSDgDSg","Ding um die Mitte"],[96,"DgSgTgSg","Dreieck in der Mitte"],[97,"DgTSgTSg","Dreieck vor dem Slap"],[98,"DgSTgDSg","Dreieck auf 4"],[99,"DTSgDTSg","Ding, dann Dreieck"],[100,"DgSTDgST","Slap, dann Dreieck"]]}]}];
 const HAND = [{"m":"RLRLRLRL","name":"Wechselschlag, rechts beginnend"},{"m":"LRLRLRLR","name":"Wechselschlag, links beginnend"},{"m":"RRLLRRLL","name":"Doppelschlag, rechts beginnend"},{"m":"LLRRLLRR","name":"Doppelschlag, links beginnend"},{"m":"RLRRLRLL","name":"Paradiddle"}];
+const FILME = [1]; /* Handsätze, zu denen es die Figur als Film gibt */
 const ZAEHL = { acht:{l:'1 bis 8',t:['1','2','3','4','5','6','7','8']}, und:{l:'1 und 2 und',t:['1','und','2','und','3','und','4','und']}, e:{l:'1 e und e',t:['1','e','und','e','2','e','und','e']} };
 const HWAHL = { aus:'aus', h1:'1', h2:'2', h3:'3', h4:'4', h5:'5' };
-const KITS = { darbuka:'Darbuka', cajon:'Cajón', rahmen:'Rahmentrommel' };
+const SICHT = { figur:'Figur', pan:'Schlagorte' };
+const KITS = { handpan:'Handpan', darbuka:'Darbuka', cajon:'Cajón', rahmen:'Rahmentrommel' };
 const ANAUS = { an:'an', aus:'aus' };
-const LAUT = { D:.9, S:.75, g:.22, T:.6 }, DATEI = { D:'D', S:'S', g:'G', T:'T' };
+const LAUT = { D:.9, S:.75, g:.22, T:.6 }, ZAHL = { D:3, S:3, g:4, T:3 }, DATEI = { D:'D', S:'S', g:'G', T:'T' };
 const WORT = { D:'Ding', S:'Slap', g:'Ghost Note', T:'Dreieck' };
 const FORM = {
   D:'<circle r="3.6" fill="none" stroke="#D4A574" stroke-width=".8"/><circle class="voll" r="1.2" fill="#E8E6E3"/>',
@@ -365,7 +382,7 @@ const FORM = {
   g:'<circle class="gh" r=".95" fill="#9a968e"/>' };
 const sym = c => '<svg viewBox="-5 -5 10 10" aria-hidden="true">' + FORM[c] + '</svg>';
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.5 4.8v14.4l11.3-7.2z"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 6.5h11v11h-11z"/></svg>';
-const st = { zaehl:'acht', hand:'aus', kit:'darbuka', klick:'aus', vor:'an', bpm:80, nr:1, laeuft:false };
+const st = { zaehl:'acht', hand:'aus', kit:'handpan', sicht:'figur', klick:'aus', vor:'an', bpm:80, nr:1, laeuft:false };
 const alle = {}; STUFEN.forEach(s => s.gruppen.forEach(g => g.rh.forEach(([nr,m,name]) => alle[nr] = { m, name, stufe:s })));
 const ANZ = Object.keys(alle).length;
 const $ = id => document.getElementById(id), sp = $('spieler');
@@ -380,7 +397,8 @@ function wahl(el, opts, key, nach) {
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.k; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); nach && nach(); };
 }
 const handsatz = () => st.hand === 'aus' ? null : HAND[+st.hand[1] - 1];
-function handName() { const h = handsatz(); $('hand-name').textContent = h ? 'Handsatz ' + st.hand[1] + ': ' + h.name + '. R ist rechts, L ist links.' : 'Wähl einen Handsatz, dann steht unter jedem Platz, welche Hand dran ist.'; }
+function handName() { const h = handsatz(); $('hand-name').textContent = h ? 'Handsatz ' + st.hand[1] + ': ' + h.name + '. R ist rechts, L ist links.' + (st.sicht === 'figur' && !figurAn() ? ' Zu diesem Handsatz siehst du vorerst die Schlagorte.' : '') : 'Wähl einen Handsatz, dann steht unter jedem Platz, welche Hand dran ist.'; }
+const satzNr = () => st.hand === 'aus' ? 1 : +st.hand[1], figurAn = () => st.sicht === 'figur' && FILME.includes(satzNr());
 
 let zellen = [];
 function takt() {
@@ -421,12 +439,47 @@ $('zeichen').innerHTML = [['D','Ding','Mitten auf dem Ding, auf der Kuppel.'],['
 /* ---------- Klang: Vorausplanung mit WebAudio ---------- */
 class Klang {
   constructor() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} /* iPhone: auch bei stummgeschaltetem Klingelton hörbar */
-    const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.m = this.ctx.createGain(); this.m.gain.value = .85; const c = this.ctx.createDynamicsCompressor(); this.m.connect(c); c.connect(this.ctx.destination); this.p = {}; this.l = {}; this.letzte = {}; }
-  lade(kit) { return this.l[kit] ??= (async () => { const z = {}; await Promise.all(['D','S','g','T'].flatMap(s => [1,2].map(async n => { try { const r = await fetch('/100-rhythmen/klang/'+kit+'-'+DATEI[s]+n+'.mp3'); if (!r.ok) return; (z[s] ??= []).push(await this.ctx.decodeAudioData(await r.arrayBuffer())); } catch {} }))); this.p[kit] = z; })(); }
+    const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.m = this.ctx.createGain(); this.m.gain.value = .85; const c = this.ctx.createDynamicsCompressor(); this.m.connect(c); c.connect(this.ctx.destination);
+    this.h = this.ctx.createGain(); this.h.gain.value = .95; const d = this.ctx.createDynamicsCompressor(); d.threshold.value = -5; d.knee.value = 5; d.ratio.value = 14; d.attack.value = .002; d.release.value = .12; this.h.connect(d); d.connect(this.ctx.destination); /* Handpan: klingt aus, nur Spitzen begrenzen */ this.p = {}; this.l = {}; this.letzte = {}; }
+  lade(kit) { return this.l[kit] ??= (async () => { const z = {}; await Promise.all(['D','S','g','T'].flatMap(s => Array.from({ length:kit === 'handpan' ? ZAHL[s] : 2 }, async (_, n) => { try { const r = await fetch('/100-rhythmen/klang/'+kit+'-'+DATEI[s]+(n+1)+'.mp3'); if (!r.ok) return; (z[s] ??= [])[n] = await this.ctx.decodeAudioData(await r.arrayBuffer()); } catch {} }))); for (const s in z) z[s] = z[s].filter(Boolean); this.p[kit] = z; })(); }
   async laeuft() { const t = this.ctx.currentTime; for (let i = 0; i < 40 && this.ctx.currentTime < t + .02; i++) await new Promise(r => setTimeout(r, 15)); } /* die Uhr steht nach dem Start kurz; sonst zeigt der Einzähler zu früh */
-  schlag(s, t) { const L = this.p[st.kit]?.[s]; if (!L?.length) return; let i = Math.floor(Math.random()*L.length); if (L.length>1 && i===this.letzte[s]) i=(i+1)%L.length; this.letzte[s]=i; const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = L[i]; g.gain.value = LAUT[s]; q.connect(g); g.connect(this.m); q.start(t); }
+  schlag(s, t, nte = 0) { const L = this.p[st.kit]?.[s], hp = st.kit === 'handpan'; if (!L?.length) return; let i = Math.floor(Math.random()*L.length); if (L.length>1 && i===this.letzte[s]) i=(i+1)%L.length; if (hp && s === 'T') i = nte % L.length; /* dieselben Töne wie die Figur */ this.letzte[s]=i; const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = L[i]; g.gain.value = hp ? 1 : LAUT[s]; q.connect(g); g.connect(hp ? this.h : this.m); q.start(hp ? Math.max(this.ctx.currentTime, t - .012) : t); }
   klick(t, stark) { const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.frequency.value = stark ? 1600 : 1100; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(stark?.25:.12,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+.05); o.connect(g); g.connect(this.m); o.start(t); o.stop(t+.08); }
 }
+/* ---------- Figur: je Rhythmus und Handsatz ein Takt als Film (80 Schläge je Minute, 6 s, dahinter 1 s vom Anfang noch einmal).
+   Zwei Videos wechseln sich Takt für Takt ab, damit die Schleife nie springt; beide folgen der Tonuhr. ---------- */
+const TAKT = 6, PLATZ = .75, VORLAUF = 5.44;
+class Figur {
+  constructor() { this.v = [...$('figur').querySelectorAll('video')]; this.v.forEach(x => { x.muted = true; }); this.lager = new Map(); this.uhr = []; this.k = 0; this.soll = ''; this.da = false; this.bereit = Promise.resolve(); this.laeuft = false; this.verzug = .06; }
+  hole(q) { if (this.lager.has(q)) return this.lager.get(q); const p = fetch('/100-rhythmen/film/' + q + '.mp4').then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type:'video/mp4' }))); this.lager.set(q, p); p.catch(() => this.lager.delete(q));
+    if (this.lager.size > 8) { const [alt, w] = this.lager.entries().next().value; this.lager.delete(alt); w.then(u => URL.revokeObjectURL(u)).catch(() => {}); } return p; }
+  stelle() { /* den passenden Film in beide Videos legen */
+    sp.classList.toggle('mit-figur', figurAn()); if (!figurAn()) { this.soll = ''; this.da = false; this.v.forEach(x => { x.pause(); x.classList.remove('an'); }); return; }
+    const q = 'h' + satzNr() + '/' + st.nr; if (q === this.soll) return; this.soll = q; this.da = false; this.v.forEach(x => x.pause());
+    this.bereit = this.hole(q).then(u => Promise.all(this.v.map(x => new Promise(ok => { x.addEventListener('loadeddata', ok, { once:true }); x.src = u; x.load(); if (st.laeuft) x.play().catch(() => {}); /* ohne Abspielen lädt das iPhone unterwegs nichts vor */ })))).then(() => { if (q !== this.soll) return; this.da = true; this.frisch = true; }).catch(() => { if (q === this.soll) { this.soll = ''; sp.classList.remove('mit-figur'); } }); }
+  entsperre() { if (figurAn()) this.v.forEach(x => x.play().then(() => { if (!this.laeuft || !this.da) x.pause(); }).catch(() => {})); } /* im Tipp selbst: so darf das iPhone später abspielen */
+  phase() { const a = klang.ctx, jetzt = a.currentTime - Math.min(.4, a.outputLatency || 0); let r = this.uhr[0]; if (!r) return null; for (const q of this.uhr) if (q.t <= jetzt) r = q; return r.s + Math.min(1, (jetzt - r.t) / r.dt); }
+  start() { this.laeuft = true; this.frisch = true; this.uhr = []; const f = () => { if (!this.laeuft) return; try { this.folge(); } catch {} requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  halt() { this.laeuft = false; this.uhr = []; this.v.forEach(x => { x.pause(); x.classList.remove('an'); }); }
+  setze(x, takt, s) { x.takt = takt; x.los = false; x.pause(); x.currentTime = Math.max(0, s); }
+  zeig(x) { this.v.forEach(y => y.classList.toggle('an', y === x)); }
+  spiel(x, tempo) { x.los = true; x.playbackRate = tempo; x.geaendert = performance.now(); x.play().catch(() => {}); }
+  folge() {
+    const p = this.phase(); if (!this.da || p === null) return; const dt = this.uhr[this.uhr.length - 1].dt, tempo = PLATZ / dt, ort = x => (p - 8 * x.takt) * PLATZ; let a = this.v[this.k], b = this.v[1 - this.k];
+    if (this.frisch || ort(a) < -.05 || ort(a) > TAKT + .95) { this.frisch = false; const n = Math.floor(p / 8); this.setze(a, n, Math.max(p < 0 ? VORLAUF : 0, (p - 8 * n) * PLATZ + (p < 0 ? 0 : .08 * tempo))); this.setze(b, n + 1, 0); this.zeig(a); }
+    for (const x of [a, b]) if (!x.los && !x.paused) x.pause();
+    if (!a.los && !a.seeking && ort(a) >= a.currentTime - .03) this.spiel(a, tempo);
+    /* der nächste Takt läuft kurz vor der Eins an; gewechselt wird, sobald er mitläuft */
+    if (!b.los && !b.seeking && ort(b) >= -this.verzug * tempo) { this.spiel(b, tempo); }
+    if (b.los && b.currentTime > .02 && ort(b) > 0) { const e = ort(b) - b.currentTime; if (Math.abs(e) < .08 * tempo || ort(a) > TAKT + .92) { this.verzug = Math.max(0, Math.min(.2, this.verzug + e / tempo * .5)); this.zeig(b); this.setze(a, b.takt + 1, 0); this.k = 1 - this.k; [a, b] = [b, a]; } }
+    /* Safari stockt bei jeder Änderung der Geschwindigkeit: deshalb nur setzen, wenn das Tempo verstellt wurde, und danach höchstens einmal nachrücken */
+    for (const x of [a, b]) { if (!x.los || x.seeking) continue; const seit = performance.now() - x.geaendert, e = (ort(x) - x.currentTime) / tempo;
+      if (Math.abs(tempo - x.playbackRate) > .001) { if (seit > 300) { x.playbackRate = tempo; x.geaendert = performance.now(); } }
+      else if (Math.abs(e) > .1 && seit > 600 && ort(x) < TAKT - .3) { x.currentTime = Math.max(0, ort(x) + .07 * tempo); x.geaendert = performance.now(); }
+      if (x.paused) x.play().catch(() => {}); }
+  }
+}
+const figur = new Figur();
 let klang = null, naechste = 0, schritt = 0, timer = null, lauf = 0, wach = null;
 
 function zeige(i) {
@@ -451,29 +504,30 @@ function plane() {
     const vor = schritt < 0, i = ((schritt % 8) + 8) % 8, L = lauf, nr = st.nr, wann = Math.max(0, (naechste - ctx.currentTime + Math.min(.4, ctx.outputLatency || 0)) * 1000);
     if (vor) { klang.klick(naechste, i === 4); setTimeout(() => { if (L === lauf) zaehleVor(i); }, wann); }
     else {
-      klang.schlag(alle[nr].m[i], naechste);
+      klang.schlag(alle[nr].m[i], naechste, [...alle[nr].m.slice(0, i)].filter(c => c === 'T').length);
       if (st.klick === 'an' && (st.zaehl === 'acht' || i % (st.zaehl === 'und' ? 2 : 4) === 0)) klang.klick(naechste, i === 0);
       setTimeout(() => { if (L !== lauf || nr !== st.nr) return; vorbei(); zeige(i); }, wann);
     }
+    figur.uhr.push({ t:naechste, s:schritt, dt }); if (figur.uhr.length > 12) figur.uhr.shift();
     naechste += dt; schritt++;
   }
 }
 async function wachHalten() { try { wach = await navigator.wakeLock?.request('screen'); if (!st.laeuft) { wach?.release(); wach = null; } } catch {} }
 async function start() {
   if (st.laeuft) return;
-  st.laeuft = true; const L = ++lauf; sp.classList.add('laeuft'); knopf(); wachHalten();
-  klang ??= new Klang(); klang.ctx.resume(); await klang.lade(st.kit); await klang.laeuft();
-  if (L !== lauf) return;
+  st.laeuft = true; const L = ++lauf; sp.classList.add('laeuft'); knopf(); wachHalten(); figur.entsperre();
+  klang ??= new Klang(); klang.ctx.resume(); await klang.lade(st.kit); await Promise.race([figur.bereit, new Promise(r => setTimeout(r, 2500))]); await klang.laeuft();
+  if (L !== lauf) return; figur.start();
   naechste = klang.ctx.currentTime + .08; schritt = st.vor === 'an' ? -4 : 0; timer = setInterval(plane, 25); plane();
 }
-function stop() { st.laeuft = false; lauf++; clearInterval(timer); sp.classList.remove('laeuft'); leer(); knopf(); wach?.release().catch(() => {}); wach = null; }
+function stop() { st.laeuft = false; lauf++; clearInterval(timer); figur.halt(); sp.classList.remove('laeuft'); leer(); knopf(); wach?.release().catch(() => {}); wach = null; }
 const umschalten = () => st.laeuft ? stop() : start();
 document.addEventListener('visibilitychange', () => { if (st.laeuft && document.visibilityState === 'visible') { klang?.ctx.resume(); wachHalten(); } });
 
 function waehle(nr) {
   if (!alle[nr]) return;
-  st.nr = nr; if (schritt >= 0) { leer(); schritt = 0; }
-  kopf(); takt(); register(); history.replaceState(null, '', '#nr-' + nr);
+  st.nr = nr; if (schritt >= 0) { leer(); schritt = 0; figur.uhr = []; }
+  figur.stelle(); figur.frisch = true; kopf(); takt(); register(); history.replaceState(null, '', '#nr-' + nr);
 }
 const hoehe = () => sp.getBoundingClientRect().top + scrollY, oben = () => window.scrollTo({ top:hoehe(), behavior:gleiten() }); /* Abspielansicht; darüber steht das Buch */
 $('zum-hoeren').onclick = e => { e.preventDefault(); oben(); $('play').focus({ preventScroll:true }); };
@@ -486,7 +540,8 @@ $('zu-alle').onclick = () => $('alle').scrollIntoView({ behavior:gleiten(), bloc
 $('zu-einst').onclick = () => $('einst').showModal(); $('einst-zu').onclick = () => $('einst').close();
 $('einst').onclick = e => { if (e.target === $('einst')) $('einst').close(); };
 wahl($('klick'), ANAUS, 'klick'); wahl($('vor'), ANAUS, 'vor'); wahl($('zaehlen'), ZAEHL, 'zaehl', takt);
-wahl($('hand'), HWAHL, 'hand', () => { handName(); takt(); }); handName();
+wahl($('hand'), HWAHL, 'hand', () => { figur.stelle(); handName(); takt(); }); handName();
+wahl($('sicht'), SICHT, 'sicht', () => { figur.stelle(); handName(); }); $('figur').onclick = umschalten;
 wahl($('klang'), KITS, 'kit', () => klang && klang.lade(st.kit));
 
 /* Blättern: Wischen auf der Handpan, Pfeiltasten, Leertaste */
@@ -510,7 +565,7 @@ function anker() {
   if (!alle[nr]) return; waehle(nr); const hin = () => window.scrollTo({ top:hoehe(), behavior:'instant' }); hin(); setTimeout(hin, 120); document.fonts.ready.then(() => { if (Math.abs(sp.getBoundingClientRect().top) < 300) hin(); });
 }
 history.scrollRestoration = 'manual'; window.addEventListener('hashchange', anker);
-setBpm(80); kopf(); takt(); register(); knopf(); anker();
+setBpm(80); figur.stelle(); kopf(); takt(); register(); knopf(); anker();
 </script>
 </body>
 </html>
