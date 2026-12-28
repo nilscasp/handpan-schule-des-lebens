@@ -659,3 +659,7 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
     #page-home .home-nils__raster { grid-template-columns: minmax(0, 1fr); }
     #page-home .home-nils__bild { max-width: 333px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 }
+
+/* Kurze Seite (Nils 28.12.2026): nach „Über Nils“ nur noch Stimmen (Grund) und Gespräch (Band), dann der Fuß */
+#page-home > section.stimmen-start { background: var(--home-grund); }
+#page-home > section.stimmen-start + section.section-light { background: var(--home-band); border-top: 1px solid rgba(255,255,255,0.035); }
