@@ -599,7 +599,7 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 #page-home .home-frei .home-kurs__bild--foto::after { content: none; }
 #page-home .home-frei .home-kurs__bild--foto img {
     position: relative; left: auto; bottom: auto; transform: none; z-index: 1;
-    width: 80%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; object-position: 55% 45%;
+    width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; object-position: 50% 50%;
     border: 0; box-shadow: 0 16px 34px rgba(0,0,0,0.55); transition: transform .5s ease;
 }
 #page-home .home-frei .home-kurs:hover .home-kurs__bild--foto img { transform: translateY(-4px); }
