@@ -535,3 +535,20 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 @media (max-width: 768px) {
     #page-home .home-neu__kasten { padding-top: 3.6rem; }
 }
+
+/* Bereich „Kostenlos für dein Spiel“ (Nils 28.12.2026) */
+.buch--blatt { border-radius: 1px; }
+.buch--blatt img { border-radius: 1px; }
+.buch--blatt::before { width: 3%; background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent); }
+.buch--blatt::after { width: 3px; right: -3px; }
+#page-home .home-kurs__bild--foto::after {
+    content: ""; position: absolute; left: 50%; bottom: 0; width: 86%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; overflow: hidden;
+}
+#page-home .home-kurs__bild--foto img {
+    position: absolute; left: 50%; bottom: 0; width: 86%; height: auto; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; object-fit: cover; object-position: 60% 40%; z-index: 1;
+    border: 1px solid rgba(212,165,116,0.35); box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+}
+#page-home .home-frei { padding-top: clamp(2rem, 4vw, 3.5rem); }
+#page-home .home-frei .home-kurse__intro { max-width: 44rem; }
