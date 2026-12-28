@@ -552,3 +552,110 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 }
 #page-home .home-frei { padding-top: clamp(2rem, 4vw, 3.5rem); }
 #page-home .home-frei .home-kurse__intro { max-width: 44rem; }
+
+/* ============ Blockfarben und Abfolge nach acquisition.com (Nils 28.12.2026) ============
+   Das Vorbild wechselt zwischen zwei Tönen: Grund (weiß) und Band (hellgrau).
+   Hier entsprechend: Grund = --color-bg, Band = eine Stufe heller.
+   Zahlen: Grund · Neu-Kasten: Band (Kasten im Grundton) · Kostenlos: Grund · Fragen: Band · Nils: Grund */
+#page-home { --home-grund: var(--color-bg); --home-band: #10151d; --home-kante: rgba(212,165,116,0.14); }
+#page-home .home-neu { background: var(--home-band); padding: clamp(1.75rem, 3vw, 2.25rem) 0; border-top: 1px solid rgba(255,255,255,0.035); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-neu__kasten { background: var(--home-grund); box-shadow: 0 10px 34px rgba(0,0,0,0.35); }
+#page-home .home-neu__kasten:hover { background: #0c1118; box-shadow: 0 10px 34px rgba(0,0,0,0.35), 0 0 30px rgba(212,165,116,0.10); }
+#page-home .social-proof-bar { background: var(--home-grund); padding-bottom: var(--spacing-lg); }
+
+/* Kostenlos: Marke, Titel, Zeile, Bild und Knopf stehen in allen Spalten auf derselben Höhe */
+#page-home .home-frei { background: var(--home-grund); padding: clamp(3.25rem, 5.5vw, 4.75rem) 0 clamp(3.5rem, 6vw, 5rem); }
+#page-home .home-frei .home-kurse__titel { font-size: clamp(2rem, 1.3rem + 2.1vw, 2.9rem); margin-bottom: 0.7rem; }
+#page-home .home-frei .home-kurse__intro { font-size: 1.15rem; max-width: 30rem; line-height: 1.45; }
+#page-home .home-frei .home-kurse__linie { width: min(705px, 80%); margin: clamp(1.9rem, 3vw, 2.6rem) auto clamp(2.6rem, 4.5vw, 3.9rem); }
+#page-home .home-frei .home-kurse__raster { grid-template-rows: repeat(5, auto); row-gap: 0; column-gap: clamp(1rem, 2.2vw, 2.25rem); max-width: 1160px; }
+#page-home .home-frei .home-kurs { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; gap: 0; }
+#page-home .home-frei .home-kurs .home-marke { justify-self: end; align-self: end; margin: 0 0 0.75rem; }
+#page-home .home-frei .home-kurs__titel { min-height: 0; align-self: center; justify-content: center; text-align: center; text-wrap: balance; }
+#page-home .home-frei .home-kurs__zeile { margin: 0.6rem 0 0; align-self: start; }
+#page-home .home-frei .home-kurs__bild { max-width: 270px; aspect-ratio: 1 / 1; margin: 1.5rem 0 1.75rem; align-items: center; }
+#page-home .home-frei .home-kurs__bild::before { bottom: auto; top: 50%; width: 82%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 35%, #1a202b, #0d1118 72%); border-color: var(--home-kante); }
+#page-home .home-frei .home-kurs__bild .buch--hoch { width: 58%; margin: 0 0 0 -3%; }
+#page-home .home-frei .home-kurs .home-knopf { margin-top: 0; align-self: start; }
+
+/* Marken als kleine Schilder mit Ecken wie im Vorbild (statt Pillen), passend zur Ecke am Neu-Kasten */
+#page-home .home-kurs .home-marke, #page-home .home-neu__marke { border-radius: 3px; font-size: 1rem; padding: 0.34rem 0.75rem 0.4rem; }
+#page-home .home-neu__marke { border-radius: 3px 0 0 3px; }
+
+/* Hefte im Stil der Kursbücher (Klangprofil, Chakren-Reise) */
+.buch--heft .buch__deckel {
+    display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 216 / 303; padding: 14% 12% 10%;
+    border-radius: 2px 5px 5px 2px; text-align: left;
+    background: radial-gradient(ellipse at 70% 75%, rgba(212,165,116,0.18), transparent 60%), linear-gradient(160deg, #15171f, #0b0d12);
+    border: 1px solid rgba(212,165,116,0.25);
+}
+.buch--chakren .buch__deckel { align-items: center; text-align: center; padding: 13% 9% 9%; background: radial-gradient(ellipse at 50% 62%, rgba(212,165,116,0.2), transparent 58%), linear-gradient(170deg, #171a23, #0b0d12); }
+.buch--chakren .buch__titel { margin-top: 7%; font-size: 1.12rem; }
+.buch__figur { width: 80%; height: auto; margin: auto auto 0; color: #d9b78a; overflow: visible; }
+.buch__herz { fill: #f3d9b4; filter: drop-shadow(0 0 3px rgba(243,217,180,0.9)); }
+.buch--chakren .buch__fuss { margin-top: 9%; }
+
+/* Jahresweg: Foto als Bild vor dem Kreis, wie das Workshop-Foto im Vorbild */
+#page-home .home-frei .home-kurs__bild--foto::after { content: none; }
+#page-home .home-frei .home-kurs__bild--foto img {
+    position: relative; left: auto; bottom: auto; transform: none; z-index: 1;
+    width: 80%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; object-position: 55% 45%;
+    border: 0; box-shadow: 0 16px 34px rgba(0,0,0,0.55); transition: transform .5s ease;
+}
+#page-home .home-frei .home-kurs:hover .home-kurs__bild--foto img { transform: translateY(-4px); }
+
+/* Fragen (Vorbild „FAQs“): Band, mittige Überschrift, breite Zeilen mit Pfeil rechts und gestrichelter Linie */
+#page-home .home-fragen { background: var(--home-band); padding: clamp(3.25rem, 6vw, 5.25rem) 0 clamp(3.5rem, 6vw, 5.5rem); border-top: 1px solid rgba(255,255,255,0.035); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-fragen__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem); color: var(--color-text); text-align: center; margin: 0 0 clamp(1rem, 2vw, 1.5rem); }
+#page-home .home-fragen__liste { max-width: 1090px; margin: 0 auto; }
+#page-home .home-frage { border-bottom: 1px dashed rgba(212,165,116,0.38); }
+#page-home .home-frage summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; cursor: pointer; list-style: none;
+    padding: 1.35rem 0.4rem 1.35rem 0; font-family: var(--font-serif); font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.25; color: var(--color-text);
+    transition: color .25s ease;
+}
+#page-home .home-frage summary::-webkit-details-marker { display: none; }
+#page-home .home-frage summary::after {
+    content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem;
+    border-right: 1.5px solid var(--color-accent); border-bottom: 1.5px solid var(--color-accent);
+    transform: rotate(45deg); transition: transform .3s ease, margin .3s ease;
+}
+#page-home .home-frage[open] summary::after { transform: rotate(-135deg); margin-top: 0.3rem; }
+#page-home .home-frage summary:hover, #page-home .home-frage[open] summary { color: #f1dcc0; }
+#page-home .home-frage summary:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 4px; }
+#page-home .home-frage p { font-family: var(--font-sans); font-size: 1.08rem; line-height: 1.65; color: var(--color-text-muted, rgba(232,226,214,0.78)); max-width: 46rem; margin: 0; padding: 0 0 1.6rem; }
+#page-home .home-frage p a { color: var(--color-accent); text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(212,165,116,0.35); }
+#page-home .home-frage p a:hover { border-bottom-color: var(--color-accent); }
+
+@media (max-width: 900px) {
+    #page-home .home-frei .home-kurse__raster { grid-template-rows: none; grid-auto-rows: auto; row-gap: 0; }
+    #page-home .home-frei .home-kurs { margin-bottom: 2.75rem; }
+    #page-home .home-frei .home-kurs:nth-last-child(-n+2) { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+    #page-home .home-frei .home-kurse__intro { font-size: 1.02rem; padding: 0 0.5rem; }
+    #page-home .home-frei .home-kurs .home-marke { justify-self: center; font-size: 0.85rem; padding: 0.28rem 0.6rem 0.34rem; margin-bottom: 0.6rem; }
+    #page-home .home-frei .home-kurs__titel { min-height: 0; font-size: 1.12rem; }
+    #page-home .home-frei .home-kurs__zeile { min-height: 0; margin-top: 0.45rem; }
+    #page-home .home-frei .home-kurs__bild { max-width: 168px; margin: 1rem 0 1.15rem; }
+    .buch--chakren .buch__titel { font-size: 0.78rem; }
+    #page-home .home-frage summary { padding: 1.1rem 0.25rem 1.1rem 0; }
+    #page-home .home-frage p { font-size: 1rem; }
+}
+
+/* Über Nils (Vorbild „About our founders“): teilt sich die Fläche mit den Fragen, deshalb oben keine Kante */
+#page-home .home-fragen { border-bottom: 0; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+#page-home .home-nils { background: var(--home-band); padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(4rem, 7vw, 6rem); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-nils__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem); color: var(--color-text); text-align: center; margin: 0 0 clamp(1.75rem, 3.5vw, 3rem); }
+#page-home .home-nils__raster { display: grid; grid-template-columns: 306px minmax(0, 686px); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center; justify-content: center; }
+#page-home .home-nils__bild { padding: 9px; border: 1px solid rgba(212,165,116,0.5); border-radius: 3px; background: var(--home-grund); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+#page-home .home-nils__bild img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 1px; }
+#page-home .home-nils__text p { font-family: var(--font-sans); font-size: 1.08rem; line-height: 1.6; color: var(--color-text-muted, rgba(232,226,214,0.82)); margin: 0 0 1rem; }
+#page-home .home-nils__text p:last-child { margin-bottom: 0; }
+#page-home .home-nils__text .home-nils__rolle { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.9rem; }
+#page-home .home-nils__text a { color: var(--color-accent); text-decoration: none; border-bottom: 1px solid rgba(212,165,116,0.35); }
+#page-home .home-nils__text a:hover { border-bottom-color: var(--color-accent); }
+@media (max-width: 820px) {
+    #page-home .home-nils__raster { grid-template-columns: minmax(0, 1fr); }
+    #page-home .home-nils__bild { max-width: 333px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+}
