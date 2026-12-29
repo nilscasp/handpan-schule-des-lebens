@@ -25,6 +25,13 @@ nav.sl-kopf .logo { cursor: default; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2'); }
 #main-content .sl h1.sl-titel { font-family: 'Cormorant Garamond', 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(2.3rem, 6.2vw, 4.1rem); line-height: 1.05; max-width: 15em; margin: 0 auto 1.6rem; text-wrap: balance; }
 #main-content .sl h1.sl-titel .sl-ruf { display: block; color: var(--color-accent); font-family: var(--font-serif); font-style: normal; font-weight: 600; font-size: 0.82em; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 0.12em; }
+/* Stufenvideo im Hero: Player aus style.css, Ecken wie die Kästen der Seite; auf dem Handy randlos */
+@media (min-width: 601px) { .sl .sl-video { border-radius: 14px; margin-bottom: 1.8rem; } }
+.sl .sl-video .hero-video-play { justify-content: flex-end; gap: 0.7rem; padding: 0 1rem 1.4rem; }
+.sl .sl-video .hero-video-btn { width: 68px; height: 68px; }
+@media (max-width: 600px) { .sl .sl-video .hero-video-play { gap: 0.5rem; padding-bottom: 0.7rem; }
+    .sl .sl-video .hero-video-btn { width: 52px; height: 52px; }
+    .sl .sl-video .hero-video-btn svg { width: 20px; height: 20px; margin-left: 4px; } }
 .sl.gravur .sl-film { margin: 0 auto 1.8rem; max-width: 600px; }
 .sl.gravur .sl-film .tf-bild { aspect-ratio: 16 / 9; border: 1px solid rgba(212,165,116,0.3); border-radius: 14px; -webkit-mask-image: none; mask-image: none; }
 .sl.gravur .sl-film .tf-ton { position: absolute; right: 0.8rem; bottom: 0.8rem; margin: 0; }

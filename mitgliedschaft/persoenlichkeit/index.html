@@ -58,7 +58,7 @@
     <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
-    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-23l">
+    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-29a">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -294,16 +294,23 @@
     <main id="main-content">
     <div id="page-stufe-1" class="page-content active gravur sl">
         <!-- Aufbau wie /von-anfang-an-handpan-spielen/ und /rhythmus-fundament/ (Nils, 23.12.2026) -->
-        <!-- 1 · Hero: Zielgruppe, Versprechen, Film, Knopf, Vertrauen. Sobald das eigene Stufen-Video gedreht ist, ersetzt es den Film. -->
+        <!-- 1 · Hero: Zielgruppe, Versprechen, Film, Knopf, Vertrauen. -->
         <section class="page-hero">
             <div class="hero-content container-narrow sl-hero">
                 <!-- Beide Sätze gleich groß, nur andere Farbe (Nils, 23.12.2026, Vorbild acquisition.com) -->
                 <h1 class="sl-titel"><span class="sl-ruf">Für Menschen, die <span class="sl-nw-mobil">bereit sind</span> zu&nbsp;investieren:</span> Bau dir die Praxis, die dich an dein Ziel&nbsp;führt.</h1>
-                <!-- Nils spielt zu Hause (Musikvideo „Mercury Pan 2“, 1:00–1:19), stumm in Schleife; „Klang an“ spielt die ganze Tonspur (4:06) in Schleife, unabhängig vom Bild -->
-                <div class="tf-buehne sl-film"><div class="tf-bild">
-            <video class="tf-film" muted loop playsinline preload="none" poster="/images/stufen-tiefe/stufe1-spiel-poster.webp" width="1600" height="900" aria-label="Nils Caspar spielt Handpan zu Hause"><source src="/video/stufe1-spiel.mp4" type="video/mp4"></video>
-            <audio class="tf-klang" loop preload="none" src="/video/stufe1-klang.m4a?v=2"></audio>
-        </div><button type="button" class="tf-ton" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.2"/></svg><span>Klang an</span></button></div>
+                <!-- Stufenvideo (Nils, 29.12.2026). Untertitel stehen fest im Bild, die Spur ist nur zuschaltbar. -->
+                <div class="hero-video sl-video" data-hero-video data-name="Stufe 1">
+                    <video playsinline preload="none" poster="/video/stufe-1-poster.jpg"
+                           data-src-720="/video/stufe-1-720.mp4" data-src-540="/video/stufe-1-540.mp4"
+                           aria-label="Nils Caspar stellt Stufe 1 vor, 5:31 Minuten, mit Untertiteln im Bild">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/stufe-1.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt Stufe 1 vor, 5:31 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils stellt Stufe 1 vor · 5:31 Min</span>
+                    </button>
+                </div>
                 <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                 <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
                 <ul class="sl-vertrauen">
