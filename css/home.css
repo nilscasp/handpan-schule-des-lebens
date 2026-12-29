@@ -586,7 +586,7 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 .buch__herz { fill: #f3d9b4; filter: drop-shadow(0 0 3px rgba(243,217,180,0.9)); }
 .buch--chakren .buch__fuss { margin-top: 9%; }
 
-/* Jahresweg: geschlossener Jahreskreis mit den sechs Themen, ersetzt den dunklen Kreis hinter den Büchern (Nils 28.12.2026) */
+/* Jahresweg: geschlossener Jahreskreis mit zwölf Monatspunkten, ersetzt den dunklen Kreis hinter den Büchern (Nils 28.12.2026) */
 #page-home .home-frei .home-kurs__bild--jahr::before { content: none; }
 #page-home .home-frei .home-kurs__bild--jahr img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.5)); transition: transform .5s ease; }
 #page-home .home-frei .home-kurs:hover .home-kurs__bild--jahr img { transform: translateY(-4px); }
