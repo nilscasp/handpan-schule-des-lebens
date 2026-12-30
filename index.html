@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <style>/* Seitenübergang: muss vor allen CSS-Dateien stehen, Rest in css/feinschliff.css */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}html:active-view-transition *,html:active-view-transition ::before,html:active-view-transition ::after{transition:none!important}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Facebook Pixel – nur nach Cookie-Consent (DSGVO) -->
@@ -131,10 +132,12 @@
           type="image/webp"
           fetchpriority="high">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
-    <link rel="stylesheet" href="/css/home.css?v=2026-12-28-jahreskreis">
+    <link rel="stylesheet" href="/css/home.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
+    <link rel="stylesheet" href="/css/feinschliff.css?v=2026-12-30-feinschliff">
+    <script src="/js/feinschliff.js?v=2026-12-30-feinschliff" defer></script>
 </head>
 <body>
 
@@ -256,11 +259,6 @@
                      fetchpriority="high"
                      decoding="async">
             </picture>
-            <!-- Mandala als Gravur auf dem Dom: vier Ebenen, die sich per Mischmodus mit dem Foto verrechnen (js/hero-mandala.js) -->
-            <div class="hero-mandala hero-mandala--rille" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--licht" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--gold" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--glanz" aria-hidden="true"></div>
             <div class="bg-overlay"></div>
             <img class="hero-nils" src="/images/optimized/nils-handpan-freigestellt.webp" width="1115" height="1409" alt="Nils Caspar mit seiner Handpan" decoding="async">
             <div class="hero-content container-narrow">
@@ -609,8 +607,6 @@
 
     <script src="/js/main.js?v=2026-12-20-angebote"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
-    <script src="/js/mandala.js?v=2026-10-16" defer></script>
-    <script src="/js/hero-mandala.js?v=2026-10-16b" defer></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>

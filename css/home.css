@@ -248,7 +248,6 @@
             var(--color-bg);
     }
     #page-home .hero-photo picture,
-    #page-home .hero-photo .hero-mandala,
     #page-home .hero-photo .bg-overlay { display: none; }
     #page-home .hero-nils {
         display: block;
@@ -360,7 +359,7 @@
     box-shadow: 0 0 28px rgba(212,165,116,0.18), inset 0 0 18px rgba(212,165,116,0.08);
     text-shadow: none;
     backdrop-filter: none;
-    transition: box-shadow .35s ease, color .35s ease;
+    transition: box-shadow .35s ease, color .35s ease, scale .35s ease;
 }
 #page-home .hero-photo .hero-cta-row a.cta--primary:hover,
 #page-home .hero-cta-row a.cta--primary:hover,
@@ -383,7 +382,7 @@
     border-radius: 18px; text-decoration: none; color: inherit;
     background: linear-gradient(160deg, rgba(212,165,116,0.07), rgba(255,255,255,0.015) 60%);
     border: 1px solid rgba(212,165,116,0.22);
-    transition: border-color .35s ease, box-shadow .35s ease;
+    transition: border-color .35s ease, box-shadow .35s ease, scale .35s ease;
 }
 #page-home .home-neu__kasten:hover { border-color: rgba(212,165,116,0.5); box-shadow: 0 0 40px rgba(212,165,116,0.12); }
 #page-home .home-neu__marke { position: absolute; top: -0.9rem; right: clamp(1rem, 3vw, 2rem); }
@@ -410,7 +409,7 @@
     padding: 0.65rem 1.7rem 0.75rem; border-radius: 999px; border: 1px solid transparent;
     background: linear-gradient(#11131a, #11131a) padding-box, linear-gradient(120deg, rgba(212,165,116,0.25), #e9c79d, rgba(212,165,116,0.25)) border-box;
     box-shadow: 0 0 22px rgba(212,165,116,0.14);
-    transition: box-shadow .35s ease, color .35s ease;
+    transition: box-shadow .35s ease, color .35s ease, scale .35s ease;
 }
 #page-home .home-knopf:hover, #page-home .home-neu__kasten:hover .home-knopf, #page-home .home-knopf:focus-visible {
     color: #fff3e2; box-shadow: 0 0 34px rgba(212,165,116,0.3);
@@ -565,7 +564,8 @@ a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-
 #page-home .home-frei .home-kurs__titel { min-height: 0; align-self: center; justify-content: center; text-align: center; text-wrap: balance; }
 #page-home .home-frei .home-kurs__zeile { margin: 0.6rem 0 0; align-self: start; }
 #page-home .home-frei .home-kurs__bild { max-width: 270px; aspect-ratio: 1 / 1; margin: 1.5rem 0 1.75rem; align-items: center; }
-#page-home .home-frei .home-kurs__bild::before { bottom: auto; top: 50%; width: 82%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 35%, #1a202b, #0d1118 72%); border-color: var(--home-kante); }
+#page-home .home-frei .home-kurs__bild::before { bottom: auto; top: 50%; width: 82%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 35%, #1a202b, #0d1118 72%); border-color: var(--home-kante); transition: border-color .5s ease; }
+#page-home .home-frei .home-kurs:hover .home-kurs__bild::before { border-color: rgba(212,165,116,0.45); }
 #page-home .home-frei .home-kurs__bild .buch--hoch { width: 58%; margin: 0 0 0 -3%; }
 #page-home .home-frei .home-kurs .home-knopf { margin-top: 0; align-self: start; }
 

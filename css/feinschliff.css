@@ -1,0 +1,41 @@
+/* Feinschliff (Nils, 30.12.2026): Seitenübergänge, weiche Fragen, Druck auf Knöpfe.
+   Gehört zu js/feinschliff.js. Bei „weniger Bewegung“ bleibt alles ruhig.
+   Herausnehmen: die Zeilen mit „feinschliff“ aus den Seiten löschen. */
+
+/* ---------- 1 · Seitenübergänge ----------
+   Eingeschaltet wird der Übergang ganz oben in jeder Seite (<style> nach dem charset): In einer CSS-Datei käme
+   die Regel manchmal zu spät. Beide Seiten müssen sie tragen. Browser ohne diese Technik wechseln wie gewohnt.
+   Kopfleiste und Sprachwahl sind eigene Ebenen und bleiben stehen, nur der Inhalt gleitet. */
+body > nav { view-transition-name: kopfleiste; }
+#lang-switcher { view-transition-name: sprachwahl; }
+
+::view-transition { background: #0A0E14; }
+::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(.22, .61, .36, 1); }
+::view-transition-old(*),
+::view-transition-new(*) { animation-duration: 0.42s; animation-timing-function: ease; }
+/* plus-lighter: alte und neue Seite ergeben zusammen immer volle Helligkeit, nichts sinkt ins Dunkel */
+::view-transition-old(root) { animation-name: seite-geht; animation-fill-mode: both; mix-blend-mode: plus-lighter; }
+::view-transition-new(root) { animation-name: seite-kommt; animation-fill-mode: both; mix-blend-mode: plus-lighter; }
+@keyframes seite-geht { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes seite-kommt { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- 2 · Einblenden (nur solange js/feinschliff.js ein Element zurückhält) ---------- */
+.fs-wartet { opacity: 0; }
+
+/* ---------- 3 · Fragen: Höhe und Text macht das Skript, hier nur die Zeichen ---------- */
+details.fs-laeuft { overflow: hidden; }
+#page-home .home-frage.fs-getippt summary:focus, .ms-faq.fs-getippt summary:focus { outline: none; }
+#page-home .home-frage.fs-schliesst summary::after { transform: rotate(45deg); margin-top: -0.3rem; }
+.ms-faq.fs-schliesst summary::after { content: '+'; }
+@media (hover: hover) {
+    #page-home .home-frage:not([open]) summary:hover::after { margin-top: 0; }
+}
+
+/* ---------- 4 · Druck auf Knöpfe ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    :is(.cta, .home-knopf, .btn, .rf-plan__knopf, .rf-kopf-cta, .vaa-kopf-cta, .nav-login, .cookie-btn, .lang-badge, .floating-cta, .newsletter-form button):active {
+        scale: 0.965;
+        transition-duration: 0.09s !important;
+    }
+    a.home-neu__kasten:active { scale: 0.99; transition-duration: 0.09s !important; }
+}
