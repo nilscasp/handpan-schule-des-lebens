@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <style>/* Seitenübergang: muss vor allen CSS-Dateien stehen, Rest in css/feinschliff.css */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}html:active-view-transition *,html:active-view-transition ::before,html:active-view-transition ::after{transition:none!important}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Facebook Pixel – nur nach Cookie-Consent (DSGVO) -->
@@ -62,7 +63,7 @@
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
     <link rel="stylesheet" href="/css/rf-tiefe.css?v=2026-12-17d">
@@ -1067,6 +1068,8 @@
     #page-rhythmus-fundament .rf-hero-text { color: var(--color-text-muted); font-size: 1.08rem; max-width: 36rem; margin: 1.8rem auto 0; }
     #page-rhythmus-fundament .rf-hero-spaeter { margin: 0.6rem auto 0; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; max-width: 34rem; }
     </style>
+    <link rel="stylesheet" href="/css/feinschliff.css?v=2026-12-30-feinschliff">
+    <script src="/js/feinschliff.js?v=2026-12-30-feinschliff" defer></script>
 </head>
 <body>
 
@@ -1343,6 +1346,19 @@
                             <figcaption>
                                 <p class="rf-karussell__name">Franzi</p>
                                 <p class="rf-karussell__art">Nachricht</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rf-karussell__folie">
+                            <div class="stimme-video">
+                                <video playsinline preload="none" poster="/video/stimmen/rf-stimme-sonja-poster.jpg" data-src="/video/stimmen/rf-stimme-sonja.mp4" aria-label="Sonja erzählt, 4:10 Minuten">
+                                    <track kind="captions" srclang="de" label="Deutsch" src="/video/stimmen/rf-stimme-sonja.vtt" default>
+                                </video>
+                                <button class="stimme-video__play" type="button" aria-label="Video abspielen: Sonja, 4:10"><span class="stimme-video__kreis" aria-hidden="true"></span><span class="stimme-video__dauer" aria-hidden="true">4:10</span></button>
+                            </div>
+                            <figcaption>
+                                <p class="rf-karussell__zitat">„Dieser Kurs beinhaltet Dinge, die hätte ich mir nicht träumen lassen.“</p>
+                                <p class="rf-karussell__name">Sonja</p>
+                                <p class="rf-karussell__art">Video · 4:10</p>
                             </figcaption>
                         </figure>
                         <figure class="rf-karussell__folie">
@@ -1945,8 +1961,8 @@
                         <a href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener noreferrer">WhatsApp schreiben &rarr;</a>
                     </p>
                     <address class="footer-address">
-                        Nederlinger Str. 97<br>
-                        80638 München
+                        Hermann-Schlittgen-Straße 16<br>
+                        83512 Wasserburg am Inn
                     </address>
                 </div>
             </div>

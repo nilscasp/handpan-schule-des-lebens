@@ -72,12 +72,6 @@
         .page-content { display: none; }
         .page-content.active {
             display: block;
-            animation: fadeInPage 0.4s ease-out;
-        }
-
-        @keyframes fadeInPage {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .container {
@@ -2968,10 +2962,6 @@
                 transform: none;
             }
 
-            .page-content.active {
-                animation: none;
-            }
-
             .hero-image-wrapper,
             nav .logo .logo-icon {
                 animation: none;
@@ -4551,6 +4541,7 @@ nav a.nav-link.active::after {
 }
 /* „Angebote“ ist ein Knopf (nur Aufklapper), sieht aber aus wie die anderen Menüpunkte */
 nav .nav-link.nav-dropdown-toggle {
+    display: inline-grid; grid-auto-flow: column;
     margin: 0; padding: 6px 10px; gap: 0.5em;
     line-height: inherit; text-align: left;
     color: rgba(232, 230, 227, 0.6);
@@ -4561,7 +4552,8 @@ nav .nav-link.nav-dropdown-toggle.active,
 nav .has-dropdown.open > .nav-link.nav-dropdown-toggle { color: var(--color-accent); }
 nav .nav-link.nav-dropdown-toggle.active::after {
     content: '';
-    position: absolute; left: 50%; bottom: -4px;
+    /* mittig unter dem Wort: ohne das Dreieck und ohne den Abstand nach dem letzten Buchstaben */
+    position: absolute; grid-column: 1 / 2; left: calc(50% - 0.1em); bottom: -4px;
     width: 3px; height: 3px; border-radius: 50%;
     transform: translateX(-50%);
     background: var(--color-accent);
@@ -4577,7 +4569,7 @@ nav .nav-link.nav-dropdown-toggle.active::after {
     .mobile-menu-toggle { right: 12px; border: 0; background: transparent; border-radius: 0; }
     .mobile-menu-toggle::before { width: 22px; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
     .mobile-menu-toggle:hover { background: transparent; }
-    nav .nav-link.nav-dropdown-toggle { justify-content: space-between; }
+    nav .nav-link.nav-dropdown-toggle { display: inline-flex; justify-content: space-between; }
     nav a.nav-link.active::after,
     nav .nav-link.nav-dropdown-toggle.active::after { display: none; } /* im aufgeklappten Menü reicht das Gold */
 }

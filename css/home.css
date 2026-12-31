@@ -248,7 +248,6 @@
             var(--color-bg);
     }
     #page-home .hero-photo picture,
-    #page-home .hero-photo .hero-mandala,
     #page-home .hero-photo .bg-overlay { display: none; }
     #page-home .hero-nils {
         display: block;
@@ -360,7 +359,7 @@
     box-shadow: 0 0 28px rgba(212,165,116,0.18), inset 0 0 18px rgba(212,165,116,0.08);
     text-shadow: none;
     backdrop-filter: none;
-    transition: box-shadow .35s ease, color .35s ease;
+    transition: box-shadow .35s ease, color .35s ease, scale .35s ease;
 }
 #page-home .hero-photo .hero-cta-row a.cta--primary:hover,
 #page-home .hero-cta-row a.cta--primary:hover,
@@ -374,3 +373,280 @@
 @media (max-width: 380px) {
     #page-home .hero-cta-row a.cta--primary { font-size: 1.2rem; padding: 0.8rem 1.5rem 0.9rem; }
 }
+
+/* ============ Neu-Kasten und Kurs-Raster (Vorbild acquisition.com, Nils 26.12.2026) ============ */
+#page-home .home-neu { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); background: var(--color-bg); }
+#page-home .home-neu__kasten {
+    position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+    max-width: 1040px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 18px; text-decoration: none; color: inherit;
+    background: linear-gradient(160deg, rgba(212,165,116,0.07), rgba(255,255,255,0.015) 60%);
+    border: 1px solid rgba(212,165,116,0.22);
+    transition: border-color .35s ease, box-shadow .35s ease, scale .35s ease;
+}
+#page-home .home-neu__kasten:hover { border-color: rgba(212,165,116,0.5); box-shadow: 0 0 40px rgba(212,165,116,0.12); }
+#page-home .home-neu__marke { position: absolute; top: -0.9rem; right: clamp(1rem, 3vw, 2rem); }
+#page-home .home-neu__bild { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+#page-home .home-neu__bild img { display: block; width: 100%; height: auto; }
+#page-home .home-neu__text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+#page-home .home-neu__zeile { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent); }
+#page-home .home-neu__titel { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); line-height: 1.1; color: var(--color-text); }
+#page-home .home-neu__satz { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.6; color: var(--color-text-muted, rgba(232,226,214,0.78)); margin-bottom: 0.6rem; }
+
+/* Marken (Neu, Kostenlos, …) */
+#page-home .home-marke {
+    display: inline-block; font-family: 'Cormorant Garamond', var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1;
+    padding: 0.4rem 0.95rem 0.45rem; border-radius: 999px; color: #f1dcc0;
+    background: rgba(212,165,116,0.12); border: 1px solid rgba(212,165,116,0.45);
+}
+#page-home .home-marke--neu { background: linear-gradient(110deg, #b98a57, #f0d3a8 50%, #c99866); color: #1a140d; border-color: transparent; }
+#page-home .home-marke--frei { border-color: rgba(241,220,192,0.8); }
+
+/* Knopf im Stil des Hero-Knopfs, etwas kleiner */
+#page-home .home-knopf {
+    display: inline-block; font-family: 'Cormorant Garamond', var(--font-serif); font-style: italic;
+    font-size: 1.25rem; line-height: 1.2; color: #f1dcc0; text-decoration: none; white-space: nowrap;
+    padding: 0.65rem 1.7rem 0.75rem; border-radius: 999px; border: 1px solid transparent;
+    background: linear-gradient(#11131a, #11131a) padding-box, linear-gradient(120deg, rgba(212,165,116,0.25), #e9c79d, rgba(212,165,116,0.25)) border-box;
+    box-shadow: 0 0 22px rgba(212,165,116,0.14);
+    transition: box-shadow .35s ease, color .35s ease, scale .35s ease;
+}
+#page-home .home-knopf:hover, #page-home .home-neu__kasten:hover .home-knopf, #page-home .home-knopf:focus-visible {
+    color: #fff3e2; box-shadow: 0 0 34px rgba(212,165,116,0.3);
+}
+
+/* Kurs-Raster */
+#page-home .home-kurse { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem); background: var(--color-bg); text-align: center; }
+#page-home .home-kurse__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); color: var(--color-text); margin: 0 0 0.6rem; }
+#page-home .home-kurse__titel span { color: var(--color-accent); }
+#page-home .home-kurse__intro { font-family: var(--font-sans); font-size: 1.1rem; color: var(--color-text-muted, rgba(232,226,214,0.78)); margin: 0 auto; max-width: 36rem; }
+#page-home .home-kurse__linie { width: min(720px, 80%); height: 1px; margin: clamp(1.75rem, 3vw, 2.5rem) auto clamp(2.25rem, 4vw, 3.25rem); background: linear-gradient(90deg, transparent, rgba(212,165,116,0.5), transparent); }
+#page-home .home-kurse__raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); max-width: 1180px; margin: 0 auto; }
+#page-home .home-kurs { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+#page-home .home-kurs .home-marke { align-self: flex-end; margin-bottom: 0.2rem; font-size: 0.95rem; }
+#page-home .home-kurs__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.55rem); line-height: 1.2; color: var(--color-text); margin: 0; min-height: 2.4em; display: flex; align-items: center; }
+#page-home .home-kurs__zeile { font-family: var(--font-nav); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 0.6rem; }
+#page-home .home-kurs__bild {
+    position: relative; display: flex; align-items: flex-end; justify-content: center;
+    width: 100%; max-width: 280px; aspect-ratio: 1 / 0.95; margin: 0.4rem 0 1.4rem;
+}
+/* dunkler Kreis hinter dem Buch, wie im Vorbild */
+#page-home .home-kurs__bild::before {
+    content: ""; position: absolute; left: 50%; bottom: 0; width: 86%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(212,165,116,0.16), rgba(20,22,30,0.95) 68%);
+    border: 1px solid rgba(212,165,116,0.22);
+}
+
+/* Buch-Mockup: Deckel leicht gedreht, Rücken links, Seitenschnitt rechts */
+.buch {
+    position: relative; display: block; z-index: 1;
+    transform: perspective(1100px) rotateY(-16deg) rotateX(2deg); transform-origin: 30% 50%;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 18px 22px 36px rgba(0,0,0,0.6), 2px 2px 6px rgba(0,0,0,0.4);
+    transition: transform .5s ease;
+}
+.buch img { display: block; width: 100%; height: auto; border-radius: 2px 5px 5px 2px; }
+.buch::before { /* Rücken und Falz */
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; z-index: 2; border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.12) 45%, rgba(0,0,0,0.25) 70%, transparent);
+}
+.buch::after { /* Seitenschnitt */
+    content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -9px; width: 9px; z-index: -1;
+    background: repeating-linear-gradient(90deg, #e9e2d4 0 1px, #cfc6b4 1px 2px);
+    transform: skewY(-18deg); transform-origin: left; border-radius: 0 2px 2px 0;
+}
+a:hover .buch, .home-kurs:hover .buch { transform: perspective(1100px) rotateY(-8deg) rotateX(1deg) translateY(-4px); }
+.home-kurs__bild .buch--quer { width: 86%; margin-bottom: 14%; }
+.home-kurs__bild .buch--hoch { width: 56%; margin-bottom: 6%; }
+#page-home .home-neu__bild .buch { width: 92%; margin: 4% auto; }
+
+/* Klangprofil: kleines Heft, gesetzt im Stil der Kursbücher */
+.buch--klangprofil .buch__deckel {
+    display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 216 / 303; padding: 14% 12% 10%;
+    border-radius: 2px 5px 5px 2px; text-align: left;
+    background: radial-gradient(ellipse at 70% 75%, rgba(212,165,116,0.18), transparent 60%), linear-gradient(160deg, #15171f, #0b0d12);
+    border: 1px solid rgba(212,165,116,0.25);
+}
+.buch__kicker { font-family: var(--font-nav); font-size: 0.42rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); }
+.buch__titel { font-family: 'Cormorant Garamond', var(--font-serif); font-size: 1.35rem; line-height: 1.05; color: #f1e8da; margin-top: 18%; letter-spacing: 0.04em; text-transform: uppercase; }
+.buch__titel em { font-style: italic; text-transform: none; color: var(--color-accent); letter-spacing: 0; }
+.buch--klangprofil .buch__deckel img { width: 46%; height: auto; margin: auto auto 0; opacity: 0.85; border-radius: 0; }
+.buch__fuss { font-family: var(--font-nav); font-size: 0.4rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(241,232,218,0.6); margin-top: 12%; align-self: center; }
+#page-home .home-kurs .home-knopf { margin-top: auto; }
+
+@media (max-width: 1024px) {
+    #page-home .home-kurse__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+}
+@media (max-width: 768px) {
+    #page-home .home-neu__kasten { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 1.75rem; }
+    #page-home .home-neu__text { align-items: center; text-align: center; }
+    #page-home .home-neu__marke { right: 1.25rem; }
+}
+@media (max-width: 560px) {
+    #page-home .home-kurse__raster { column-gap: 0.9rem; row-gap: 2.5rem; }
+    #page-home .home-kurs { gap: 0.4rem; }
+    #page-home .home-kurs .home-marke { align-self: center; font-size: 0.82rem; padding: 0.32rem 0.7rem 0.36rem; }
+    #page-home .home-kurs__titel { font-size: 1.1rem; min-height: 2.5em; justify-content: center; }
+    #page-home .home-kurs__zeile { font-size: 0.6rem; letter-spacing: 0.12em; min-height: 2.4em; }
+    #page-home .home-kurs__bild { max-width: 170px; margin-bottom: 0.9rem; }
+    .buch__titel { font-size: 0.95rem; }
+    .buch__kicker, .buch__fuss { font-size: 0.3rem; }
+    #page-home .home-kurs .home-knopf { font-size: 1.05rem; padding: 0.5rem 1.1rem 0.6rem; }
+}
+/* Neu-Kasten: „Storytelling-Kurs“ größer, ohne Beschreibung (Nils 26.12.2026) */
+#page-home .home-neu__zeile { font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem); letter-spacing: 0.2em; }
+#page-home .home-neu__text { gap: 0.8rem; }
+#page-home .home-neu__titel { margin-bottom: 0.8rem; }
+/* Neu-Kasten in den Maßen des Vorbilds (acquisition.com „Brand new“, ausgemessen 26.12.2026):
+   etwa 1000 × 255 px am Rechner, flach und breit, Bild links, Titel und Knopf mittig rechts,
+   Marke als Ecke oben rechts bündig an der Kante, kein Rahmen, nur leicht abgesetzter Grund. */
+#page-home .home-neu { padding: clamp(2rem, 4vw, 3.5rem) 0; }
+#page-home .home-neu__kasten {
+    grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; min-height: 255px;
+    padding: 1.6rem 2.5rem; border-radius: 6px; border: 0;
+    background: rgba(255,255,255,0.035);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+#page-home .home-neu__kasten:hover { border: 0; box-shadow: 0 0 30px rgba(212,165,116,0.10); background: rgba(255,255,255,0.045); }
+#page-home .home-neu__marke {
+    top: 1.25rem; right: 0; border-radius: 3px 0 0 3px; padding: 0.45rem 1.1rem 0.5rem;
+    font-size: 1.05rem;
+}
+#page-home .home-neu__bild { display: flex; justify-content: center; align-items: center; box-shadow: none; border-radius: 0; overflow: visible; }
+#page-home .home-neu__bild .buch { width: min(100%, 290px); margin: 0; }
+#page-home .home-neu__text { align-items: center; text-align: center; gap: 0.55rem; }
+#page-home .home-neu__zeile { font-size: 0.95rem; letter-spacing: 0.22em; }
+#page-home .home-neu__titel { font-size: clamp(1.8rem, 1.4rem + 1vw, 2.3rem); margin-bottom: 0.6rem; }
+@media (max-width: 768px) {
+    #page-home .home-neu__kasten { grid-template-columns: 1fr; min-height: 0; padding: 2.4rem 1.25rem 1.6rem; gap: 1.4rem; }
+    #page-home .home-neu__marke { top: 0.9rem; }
+    #page-home .home-neu__bild .buch { width: min(80%, 260px); }
+    #page-home .home-neu .home-knopf { white-space: normal; }
+}
+
+/* Neu-Kasten: Cover A „Aquarell auf Papier“ mit fünf Element-Karten (Nils 26.12.2026) */
+#page-home .home-neu__bild .home-neu__mockup { width: 100%; max-width: 520px; height: auto; }
+@media (min-width: 769px) {
+    #page-home .home-neu__kasten { grid-template-columns: 1.2fr 1fr; gap: 1.5rem; padding: 1.4rem 2.2rem 1.4rem 1.6rem; }
+    #page-home .home-neu__kasten .home-neu__mockup { transition: transform .5s ease; }
+    #page-home .home-neu__kasten:hover .home-neu__mockup { transform: translateY(-4px); }
+}
+@media (max-width: 768px) {
+    #page-home .home-neu__kasten { padding-top: 3.6rem; }
+}
+
+/* Bereich „Kostenlos für dein Spiel“ (Nils 28.12.2026) */
+.buch--blatt { border-radius: 1px; }
+.buch--blatt img { border-radius: 1px; }
+.buch--blatt::before { width: 3%; background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent); }
+.buch--blatt::after { width: 3px; right: -3px; }
+#page-home .home-frei { padding-top: clamp(2rem, 4vw, 3.5rem); }
+#page-home .home-frei .home-kurse__intro { max-width: 44rem; }
+
+/* ============ Blockfarben und Abfolge nach acquisition.com (Nils 28.12.2026) ============
+   Das Vorbild wechselt zwischen zwei Tönen: Grund (weiß) und Band (hellgrau).
+   Hier entsprechend: Grund = --color-bg, Band = eine Stufe heller.
+   Zahlen: Grund · Neu-Kasten: Band (Kasten im Grundton) · Kostenlos: Grund · Fragen: Band · Nils: Grund */
+#page-home { --home-grund: var(--color-bg); --home-band: #10151d; --home-kante: rgba(212,165,116,0.14); }
+#page-home .home-neu { background: var(--home-band); padding: clamp(1.75rem, 3vw, 2.25rem) 0; border-top: 1px solid rgba(255,255,255,0.035); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-neu__kasten { background: var(--home-grund); box-shadow: 0 10px 34px rgba(0,0,0,0.35); }
+#page-home .home-neu__kasten:hover { background: #0c1118; box-shadow: 0 10px 34px rgba(0,0,0,0.35), 0 0 30px rgba(212,165,116,0.10); }
+#page-home .social-proof-bar { background: var(--home-grund); padding-bottom: var(--spacing-lg); }
+
+/* Kostenlos: Marke, Titel, Zeile, Bild und Knopf stehen in allen Spalten auf derselben Höhe */
+#page-home .home-frei { background: var(--home-grund); padding: clamp(3.25rem, 5.5vw, 4.75rem) 0 clamp(3.5rem, 6vw, 5rem); }
+#page-home .home-frei .home-kurse__titel { font-size: clamp(2rem, 1.3rem + 2.1vw, 2.9rem); margin-bottom: 0.7rem; }
+#page-home .home-frei .home-kurse__intro { font-size: 1.15rem; max-width: 30rem; line-height: 1.45; }
+#page-home .home-frei .home-kurse__linie { width: min(705px, 80%); margin: clamp(1.9rem, 3vw, 2.6rem) auto clamp(2.6rem, 4.5vw, 3.9rem); }
+#page-home .home-frei .home-kurse__raster { grid-template-rows: repeat(5, auto); row-gap: 0; column-gap: clamp(1rem, 2.2vw, 2.25rem); max-width: 1160px; }
+#page-home .home-frei .home-kurs { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; gap: 0; }
+#page-home .home-frei .home-kurs .home-marke { justify-self: end; align-self: end; margin: 0 0 0.75rem; }
+#page-home .home-frei .home-kurs__titel { min-height: 0; align-self: center; justify-content: center; text-align: center; text-wrap: balance; }
+#page-home .home-frei .home-kurs__zeile { margin: 0.6rem 0 0; align-self: start; }
+#page-home .home-frei .home-kurs__bild { max-width: 270px; aspect-ratio: 1 / 1; margin: 1.5rem 0 1.75rem; align-items: center; }
+#page-home .home-frei .home-kurs__bild::before { bottom: auto; top: 50%; width: 82%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 35%, #1a202b, #0d1118 72%); border-color: var(--home-kante); transition: border-color .5s ease; }
+#page-home .home-frei .home-kurs:hover .home-kurs__bild::before { border-color: rgba(212,165,116,0.45); }
+#page-home .home-frei .home-kurs__bild .buch--hoch { width: 58%; margin: 0 0 0 -3%; }
+#page-home .home-frei .home-kurs .home-knopf { margin-top: 0; align-self: start; }
+
+/* Marken als kleine Schilder mit Ecken wie im Vorbild (statt Pillen), passend zur Ecke am Neu-Kasten */
+#page-home .home-kurs .home-marke, #page-home .home-neu__marke { border-radius: 3px; font-size: 1rem; padding: 0.34rem 0.75rem 0.4rem; }
+#page-home .home-neu__marke { border-radius: 3px 0 0 3px; }
+
+/* Hefte im Stil der Kursbücher (Klangprofil, Chakren-Reise) */
+.buch--heft .buch__deckel {
+    display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 216 / 303; padding: 14% 12% 10%;
+    border-radius: 2px 5px 5px 2px; text-align: left;
+    background: radial-gradient(ellipse at 70% 75%, rgba(212,165,116,0.18), transparent 60%), linear-gradient(160deg, #15171f, #0b0d12);
+    border: 1px solid rgba(212,165,116,0.25);
+}
+.buch--chakren .buch__deckel { align-items: center; text-align: center; padding: 13% 9% 9%; background: radial-gradient(ellipse at 50% 62%, rgba(212,165,116,0.2), transparent 58%), linear-gradient(170deg, #171a23, #0b0d12); }
+.buch--chakren .buch__titel { margin-top: 7%; font-size: 1.12rem; }
+.buch__figur { width: 80%; height: auto; margin: auto auto 0; color: #d9b78a; overflow: visible; }
+.buch__herz { fill: #f3d9b4; filter: drop-shadow(0 0 3px rgba(243,217,180,0.9)); }
+.buch--chakren .buch__fuss { margin-top: 9%; }
+
+/* Jahresweg: geschlossener Jahreskreis mit zwölf Monatspunkten, ersetzt den dunklen Kreis hinter den Büchern (Nils 28.12.2026) */
+#page-home .home-frei .home-kurs__bild--jahr::before { content: none; }
+#page-home .home-frei .home-kurs__bild--jahr img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.5)); transition: transform .5s ease; }
+#page-home .home-frei .home-kurs:hover .home-kurs__bild--jahr img { transform: translateY(-4px); }
+
+/* Fragen (Vorbild „FAQs“): Band, mittige Überschrift, breite Zeilen mit Pfeil rechts und gestrichelter Linie */
+#page-home .home-fragen { background: var(--home-band); padding: clamp(3.25rem, 6vw, 5.25rem) 0 clamp(3.5rem, 6vw, 5.5rem); border-top: 1px solid rgba(255,255,255,0.035); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-fragen__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem); color: var(--color-text); text-align: center; margin: 0 0 clamp(1rem, 2vw, 1.5rem); }
+#page-home .home-fragen__liste { max-width: 1090px; margin: 0 auto; }
+#page-home .home-frage { border-bottom: 1px dashed rgba(212,165,116,0.38); }
+#page-home .home-frage summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; cursor: pointer; list-style: none;
+    padding: 1.35rem 0.4rem 1.35rem 0; font-family: var(--font-serif); font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.25; color: var(--color-text);
+    transition: color .25s ease;
+}
+#page-home .home-frage summary::-webkit-details-marker { display: none; }
+#page-home .home-frage summary::after {
+    content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem;
+    border-right: 1.5px solid var(--color-accent); border-bottom: 1.5px solid var(--color-accent);
+    transform: rotate(45deg); transition: transform .3s ease, margin .3s ease;
+}
+#page-home .home-frage[open] summary::after { transform: rotate(-135deg); margin-top: 0.3rem; }
+#page-home .home-frage summary:hover, #page-home .home-frage[open] summary { color: #f1dcc0; }
+#page-home .home-frage summary:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 4px; }
+#page-home .home-frage p { font-family: var(--font-sans); font-size: 1.08rem; line-height: 1.65; color: var(--color-text-muted, rgba(232,226,214,0.78)); max-width: 46rem; margin: 0; padding: 0 0 1.6rem; }
+#page-home .home-frage p a { color: var(--color-accent); text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(212,165,116,0.35); }
+#page-home .home-frage p a:hover { border-bottom-color: var(--color-accent); }
+
+@media (max-width: 900px) {
+    #page-home .home-frei .home-kurse__raster { grid-template-rows: none; grid-auto-rows: auto; row-gap: 0; }
+    #page-home .home-frei .home-kurs { margin-bottom: 2.75rem; }
+    #page-home .home-frei .home-kurs:nth-last-child(-n+2) { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+    #page-home .home-frei .home-kurse__intro { font-size: 1.02rem; padding: 0 0.5rem; }
+    #page-home .home-frei .home-kurs .home-marke { justify-self: center; font-size: 0.85rem; padding: 0.28rem 0.6rem 0.34rem; margin-bottom: 0.6rem; }
+    #page-home .home-frei .home-kurs__titel { min-height: 0; font-size: 1.12rem; }
+    #page-home .home-frei .home-kurs__zeile { min-height: 0; margin-top: 0.45rem; }
+    #page-home .home-frei .home-kurs__bild { max-width: 168px; margin: 1rem 0 1.15rem; }
+    .buch--chakren .buch__titel { font-size: 0.78rem; }
+    #page-home .home-frage summary { padding: 1.1rem 0.25rem 1.1rem 0; }
+    #page-home .home-frage p { font-size: 1rem; }
+}
+
+/* Über Nils (Vorbild „About our founders“): teilt sich die Fläche mit den Fragen, deshalb oben keine Kante */
+#page-home .home-fragen { border-bottom: 0; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+#page-home .home-nils { background: var(--home-band); padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(4rem, 7vw, 6rem); border-bottom: 1px solid rgba(255,255,255,0.035); }
+#page-home .home-nils__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem); color: var(--color-text); text-align: center; margin: 0 0 clamp(1.75rem, 3.5vw, 3rem); }
+#page-home .home-nils__raster { display: grid; grid-template-columns: 306px minmax(0, 686px); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center; justify-content: center; }
+#page-home .home-nils__bild { padding: 9px; border: 1px solid rgba(212,165,116,0.5); border-radius: 3px; background: var(--home-grund); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+#page-home .home-nils__bild img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 1px; }
+#page-home .home-nils__text p { font-family: var(--font-sans); font-size: 1.08rem; line-height: 1.6; color: var(--color-text-muted, rgba(232,226,214,0.82)); margin: 0 0 1rem; }
+#page-home .home-nils__text p:last-child { margin-bottom: 0; }
+#page-home .home-nils__text .home-nils__rolle { font-family: var(--font-nav); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.9rem; }
+#page-home .home-nils__text a { color: var(--color-accent); text-decoration: none; border-bottom: 1px solid rgba(212,165,116,0.35); }
+#page-home .home-nils__text a:hover { border-bottom-color: var(--color-accent); }
+@media (max-width: 820px) {
+    #page-home .home-nils__raster { grid-template-columns: minmax(0, 1fr); }
+    #page-home .home-nils__bild { max-width: 333px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+}
+
+/* Kurze Seite (Nils 28.12.2026): nach „Über Nils“ nur noch Stimmen (Grund) und Gespräch (Band), dann der Fuß */
+#page-home > section.stimmen-start { background: var(--home-grund); }
+#page-home > section.stimmen-start + section.section-light { background: var(--home-band); border-top: 1px solid rgba(255,255,255,0.035); }

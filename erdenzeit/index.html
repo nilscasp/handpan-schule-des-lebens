@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de" data-ton="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erdenzeit · Ausstellung der Handpan Schule des Lebens</title>
+<meta name="description" content="Eine Online-Ausstellung zum Anfassen: sechs Bilder, eine Texttafel und ein handgemachtes Buch über die Zeit.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://handpan.schule/erdenzeit/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Handpan Schule des Lebens">
+<meta property="og:title" content="Erdenzeit · eine Online-Ausstellung">
+<meta property="og:description" content="Sechs Bilder, eine Texttafel und ein handgemachtes Buch über die Zeit. Zum Ansehen, Umblättern und Anhören.">
+<meta property="og:url" content="https://handpan.schule/erdenzeit/">
+<meta property="og:image" content="https://handpan.schule/erdenzeit/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0E14">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="stil.css?v=33">
+</head>
+<body data-szene="raum">
+<a class="sprung" href="#texte">Direkt zu den Texten</a>
+<header class="kopf">
+  <a class="marke" href="#raum">Erdenzeit</a>
+  <nav aria-label="Ausstellung">
+    <a href="#raum" data-nav="raum">Raum</a>
+    <a href="#buch" data-nav="buch">Buch</a>
+    <a href="#urknall" data-nav="bilder">Bilder</a>
+    <a href="#texte" data-nav="texte">Texte</a>
+    <button type="button" data-klang>Klang</button>
+  </nav>
+</header>
+<main>
+  <section class="szene raum" id="s-raum" aria-label="Der Ausstellungsraum">
+    <div class="raum-rolle"><div class="raum-bild" id="raum-bild">
+      <img src="bilder/raum-klein.webp" srcset="bilder/raum-klein.webp 2000w, bilder/raum-gross.webp 3200w" sizes="(orientation:portrait) 174vh, max(100vw, 134vh)" width="3200" height="2400" alt="Der Ausstellungsraum: sechs hochformatige Bilder und eine Texttafel an einer Fachwerkwand, davor ein Tisch mit dem Buch">
+    </div>
+      <div class="wandtext">
+        <h1>Erdenzeit</h1>
+        <p class="unter">Eine philosophische Reise durch die Zeit</p>
+        <p class="von">Bilder, Buch und Text: <span data-name>Sabine Drewes</span></p>
+        <p class="einladung">„Keine Angst, ich bin Kunst zum Anfassen. Es gibt viel zu entdecken.“</p>
+      </div>
+    </div>
+    <p class="wege raum-wege"><a class="knopf" href="#buch">Buch öffnen</a><a class="knopf leise" href="#urknall">Bilder<span class="lang"> ansehen</span></a></p>
+    <div class="raum-hilfe">
+      <button type="button" id="rundgang-start">Rundgang</button>
+      <button type="button" class="knopf leise" id="hoeren" data-klang><i class="z-spiel"></i><span><span class="lang">Geschichte anhören</span><span class="kurz">Anhören</span></span></button>
+    </div>
+  </section>
+  <section class="szene buch-szene" id="s-buch" aria-label="Das Buch" hidden>
+    <div class="buehne" id="buehne"><div class="kamera" id="kamera"></div></div>
+    <div class="leiste">
+      <button type="button" class="rund" id="b-zurueck" aria-label="Einen Griff zurück">←</button>
+      <button type="button" class="knopf griff" id="b-weiter"></button>
+      <button type="button" class="knopf leise" id="b-lesen">Lesen</button>
+      <div class="fortschritt" aria-hidden="true"><i id="fortschritt"></i></div>
+    </div>
+  </section>
+  <section class="szene bilder-szene" id="s-bilder" aria-label="Die Bilder" hidden><div class="gang" id="gang" tabindex="-1"></div></section>
+  <section class="szene texte-szene" id="s-texte" aria-label="Die Texte" hidden><div class="blatt-text" id="texte"></div></section>
+</main>
+<div class="nah" id="nah" tabindex="-1" role="dialog" aria-modal="true" aria-label="Bild von nahem" hidden></div>
+<div class="zettel" id="zettel" role="dialog" aria-modal="true" aria-labelledby="zettel-titel" hidden></div>
+<div class="ton" id="ton" role="group" aria-label="Die Geschichte" hidden></div>
+<div class="rundgang" id="rundgang" hidden></div>
+<noscript><p class="ohne">Diese Ausstellung braucht JavaScript.</p></noscript>
+<script src="ausstellung.js?v=33"></script>
+</body>
+</html>

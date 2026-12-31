@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <style>/* Seitenübergang: muss vor allen CSS-Dateien stehen, Rest in css/feinschliff.css */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}html:active-view-transition *,html:active-view-transition ::before,html:active-view-transition ::after{transition:none!important}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Facebook Pixel – nur nach Cookie-Consent (DSGVO) -->
@@ -55,10 +56,10 @@
 
     <!-- Performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
     <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
-    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-23l">
+    <link rel="stylesheet" href="/css/stufen-landing.css?v=2026-12-29a">
     <style>
         /* Community: Verteiler /mitgliedschaft/ und je Stufe eine Seite. Aufbau nach _VERKAUFSSEITE. */
         .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
@@ -230,6 +231,8 @@
             .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
         }
     </style>
+    <link rel="stylesheet" href="/css/feinschliff.css?v=2026-12-30-feinschliff">
+    <script src="/js/feinschliff.js?v=2026-12-30-feinschliff" defer></script>
 </head>
 <body>
 
@@ -294,17 +297,24 @@
     <main id="main-content">
     <div id="page-stufe-1" class="page-content active gravur sl">
         <!-- Aufbau wie /von-anfang-an-handpan-spielen/ und /rhythmus-fundament/ (Nils, 23.12.2026) -->
-        <!-- 1 · Hero: Zielgruppe, Versprechen, Film, Knopf, Vertrauen. Sobald das eigene Stufen-Video gedreht ist, ersetzt es den Film. -->
+        <!-- 1 · Hero: Zielgruppe, Versprechen, Film, Knopf, Vertrauen. -->
         <section class="page-hero">
             <div class="hero-content container-narrow sl-hero">
                 <!-- Beide Sätze gleich groß, nur andere Farbe (Nils, 23.12.2026, Vorbild acquisition.com) -->
                 <h1 class="sl-titel"><span class="sl-ruf">Für Menschen, die <span class="sl-nw-mobil">bereit sind</span> zu&nbsp;investieren:</span> Bau dir die Praxis, die dich an dein Ziel&nbsp;führt.</h1>
-                <!-- Nils spielt zu Hause (Musikvideo „Mercury Pan 2“, 1:00–1:19), stumm in Schleife; „Klang an“ spielt die ganze Tonspur (4:06) in Schleife, unabhängig vom Bild -->
-                <div class="tf-buehne sl-film"><div class="tf-bild">
-            <video class="tf-film" muted loop playsinline preload="none" poster="/images/stufen-tiefe/stufe1-spiel-poster.webp" width="1600" height="900" aria-label="Nils Caspar spielt Handpan zu Hause"><source src="/video/stufe1-spiel.mp4" type="video/mp4"></video>
-            <audio class="tf-klang" loop preload="none" src="/video/stufe1-klang.m4a?v=2"></audio>
-        </div><button type="button" class="tf-ton" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.2"/></svg><span>Klang an</span></button></div>
-                <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                <!-- Stufenvideo (Nils, 29.12.2026). Untertitel stehen fest im Bild, die Spur ist nur zuschaltbar. -->
+                <div class="hero-video sl-video" data-hero-video data-name="Stufe 1">
+                    <video playsinline preload="none" poster="/video/stufe-1-poster.jpg"
+                           data-src-720="/video/stufe-1-720.mp4" data-src-540="/video/stufe-1-540.mp4"
+                           aria-label="Nils Caspar stellt Stufe 1 vor, 5:31 Minuten, mit Untertiteln im Bild">
+                        <track kind="captions" srclang="de" label="Deutsch" src="/video/stufe-1.vtt">
+                    </video>
+                    <button class="hero-video-play" type="button" aria-label="Video abspielen: Nils stellt Stufe 1 vor, 5:31 Minuten">
+                        <span class="hero-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="hero-video-label">Nils stellt Stufe 1 vor · 5:31 Min</span>
+                    </button>
+                </div>
+                <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                 <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
                 <ul class="sl-vertrauen">
                     <!-- Google-Bewertung der Schule, geprüft am 18.12.2026: 4,9 bei 24 Rezensionen. Zahl wird nicht automatisch aktualisiert. -->
@@ -396,7 +406,7 @@
                     </article>
                 </div>
                 <div class="sl-weiter">
-                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                    <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                     <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
                 </div>
             </div>
@@ -599,7 +609,7 @@
                     <li>Du gestaltest deinen Weg selbst, <b>an der Handpan und darüber hinaus</b>.</li>
                 </ul>
                 <div class="sl-weiter">
-                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                    <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                     <p class="sl-klein">Im Gespräch mit mir, 15 Minuten.</p>
                 </div>
             </div>
@@ -632,9 +642,9 @@
                 <p class="ms-raten">Einmal zahlen, ein Jahr dabei. Es verlängert sich nicht von selbst.</p>
                 <p class="preisfrist" data-preisfrist style="margin: 0.9rem auto 1.2rem; max-width: 34rem; color: var(--color-accent); font-size: 0.95rem; line-height: 1.6; text-align: center;">Ab Januar muss ich Umsatzsteuer berechnen, deshalb steigen dann meine Preise. Bis 31.&nbsp;Dezember buchst du zu diesem Preis, auch wenn wir erst am 7.&nbsp;Januar beginnen.</p>
                 <div class="ms-tor-knoepfe">
-                    <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                    <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
                 </div>
-                <p class="ms-tor-hinweis">Wir beginnen am 7. Januar 2027. Wenn die Stufe zu dir passt, bekommst du nach unserem Gespräch den Link zur Buchung. Damit ist dein Platz sicher, und ab Neujahr ist deine Stufe auf der Lernplattform freigeschaltet. Lieber in 3 Raten per Überweisung? <a href="mailto:kontakt@handpan.schule?subject=Stufe%201%20Pers%C3%B6nlichkeit">Schreib mir kurz.</a></p>
+                <p class="ms-tor-hinweis">Wir beginnen am 7. Januar 2027. Wenn die Stufe zu dir passt, bekommst du nach unserem Gespräch den Link zur Buchung. Damit ist dein Platz sicher, und ab dem 7. Januar ist deine Stufe auf der Lernplattform freigeschaltet. Lieber in 3 Raten per Überweisung? <a href="mailto:kontakt@handpan.schule?subject=Stufe%201%20Pers%C3%B6nlichkeit">Schreib mir kurz.</a></p>
             </div>
         </section>
         <!-- 9 · Fragen -->
@@ -663,7 +673,7 @@
                 </details>
                 <details class="ms-faq">
                     <summary>Gibt es eine Testphase?</summary>
-                    <p>Nein. Wenn du unsicher bist, ob es passt, <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener">lass uns kurz sprechen</a>.</p>
+                    <p>Nein. Wenn du unsicher bist, ob es passt, <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener">lass uns kurz sprechen</a>.</p>
                 </details>
                 <details class="ms-faq">
                     <summary>Ich habe schon einen Kurs bei dir gemacht.</summary>
@@ -690,7 +700,7 @@
             <div class="container-narrow" style="text-align: center;">
                 <h2 class="section-title">Passt du in diese Gruppe?</h2>
                 <p class="sl-vorsatz">15 Minuten, du und ich. Du erzählst mir von dir und deinem Spiel, und ich sage dir ehrlich, ob du reinpasst oder ob etwas anderes besser für dich ist.</p>
-                <a href="https://cal.com/handpanschule/15-minuten-kennenlernen" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
+                <a href="https://cal.com/handpanschule/kennenlernen-stufe-1" target="_blank" rel="noopener" class="cta cta-primary sl-gold">Schau, ob du reinpasst</a>
             </div>
         </section>
         <!-- 10 · Die andere Stufe -->

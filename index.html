@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <style>/* Seitenübergang: muss vor allen CSS-Dateien stehen, Rest in css/feinschliff.css */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}html:active-view-transition *,html:active-view-transition ::before,html:active-view-transition ::after{transition:none!important}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Facebook Pixel – nur nach Cookie-Consent (DSGVO) -->
@@ -73,16 +74,11 @@
         "email": "kontakt@handpan.schule",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Nederlinger Str. 97",
-            "addressLocality": "München",
-            "postalCode": "80638",
+            "streetAddress": "Hermann-Schlittgen-Straße 16",
+            "addressLocality": "Wasserburg am Inn",
+            "postalCode": "83512",
             "addressRegion": "Bayern",
             "addressCountry": "DE"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 48.1708,
-            "longitude": 11.5266
         },
         "founder": {
             "@type": "Person",
@@ -136,10 +132,12 @@
           type="image/webp"
           fetchpriority="high">
 
-    <link rel="stylesheet" href="/css/style.css?v=2026-12-20-rundungen">
+    <link rel="stylesheet" href="/css/style.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
-    <link rel="stylesheet" href="/css/home.css?v=2026-12-22-knopf">
+    <link rel="stylesheet" href="/css/home.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/css/stimmen.css?v=2026-10-16a">
+    <link rel="stylesheet" href="/css/feinschliff.css?v=2026-12-30-feinschliff">
+    <script src="/js/feinschliff.js?v=2026-12-30-feinschliff" defer></script>
 </head>
 <body>
 
@@ -261,11 +259,6 @@
                      fetchpriority="high"
                      decoding="async">
             </picture>
-            <!-- Mandala als Gravur auf dem Dom: vier Ebenen, die sich per Mischmodus mit dem Foto verrechnen (js/hero-mandala.js) -->
-            <div class="hero-mandala hero-mandala--rille" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--licht" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--gold" aria-hidden="true"></div>
-            <div class="hero-mandala hero-mandala--glanz" aria-hidden="true"></div>
             <div class="bg-overlay"></div>
             <img class="hero-nils" src="/images/optimized/nils-handpan-freigestellt.webp" width="1115" height="1409" alt="Nils Caspar mit seiner Handpan" decoding="async">
             <div class="hero-content container-narrow">
@@ -302,187 +295,102 @@
         </section>
 
         <!-- KREATIVITÄT VOR TECHNIK (Grundidee der Schule, Nils 21.12.2026) -->
-        <section class="section-dark home-grundidee">
+        <!-- NEU: Klang der Elemente (Vorbild acquisition.com „Brand new“, Nils 26.12.2026) -->
+        <section class="home-neu" aria-label="Neu in der Schule">
             <div class="container">
-                <h2 class="section-title moment-title">Kreativität vor Technik</h2>
-                <p class="home-grundidee-intro">Meistens lernt man Handpan andersherum: erst Übungen und Wissen einstudieren, und irgendwann später darf man frei spielen. Bei mir ist es umgekehrt.</p>
-                <div class="feature-grid home-pains">
-                    <div class="feature">
-                        <h4>Du spielst vom ersten Tag an</h4>
-                        <p>Mit dem, was du schon kannst, kannst du bereits spielen. Oft braucht es nur einen anderen Blick auf das, was längst in dir da ist.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Die Technik wächst an dein Spiel</h4>
-                        <p>Stück für Stück binden wir die Technik an das, was aus dir kommt. So verbindet sich jede Übung mit deinem eigenen Klang, und du wirst schneller eine bessere Spielerin, ein besserer Spieler.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Die Freude trägt dich</h4>
-                        <p>Wer nur Übungen abarbeitet, verliert irgendwann die Lust. Wenn dein Spiel von Anfang an dir gehört, hast du die Kraft, dranzubleiben.</p>
-                    </div>
-                </div>
-                <p class="moment-promise home-pains-close">
-                    Die meisten Menschen suchen etwas anderes als Technik: sich selbst zu spüren und einen echten Ausdruck zu finden. <em>Technik macht diesen Ausdruck feiner und reicher. Darum kommt sie bei mir an zweiter Stelle, nicht an erster.</em>
-                </p>
+                <a class="home-neu__kasten" href="/klang-der-elemente/?utm_source=website&amp;utm_content=startseite-neu">
+                    <span class="home-marke home-marke--neu home-neu__marke">Neu</span>
+                    <span class="home-neu__bild"><img class="home-neu__mockup" src="/images/optimized/mockup-klang-der-elemente.webp" width="1440" height="840" alt="Kursbuch Klang der Elemente mit fünf Karten: Luft, Feuer, Wasser, Erde und Äther" loading="lazy" decoding="async"></span>
+                    <span class="home-neu__text">
+                        <span class="home-neu__zeile">Storytelling-Kurs</span>
+                        <span class="home-neu__titel">Klang der Elemente</span>
+                        <span class="home-knopf">Ich möchte Geschichten erzählen</span>
+                    </span>
+                </a>
             </div>
         </section>
 
-        <!-- WIEDERERKENNEN -->
-        <section class="section-dark">
+        <!-- KOSTENLOS (Vorbild acquisition.com „Free advanced training“, Nils 28.12.2026) -->
+        <section class="home-kurse home-frei" aria-labelledby="home-frei-titel">
             <div class="container">
-                <h2 class="section-title moment-title">Vielleicht kennst du das</h2>
-                <div class="feature-grid home-pains">
-                    <div class="feature">
-                        <h4>Der innere Kritiker</h4>
-                        <p>Du sitzt an der Handpan und möchtest dich freier bewegen beim Spielen, möchtest freier spielen. Aber eine Stimme fragt dich ständig: Ist das richtig so?</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Die fremde Richtung</h4>
-                        <p>Du folgst YouTube-Videos, Kursplänen und Stücken, die andere ausgesucht haben. Wer du selber bist und was du lernen willst, hat dich noch niemand gefragt. Und das Üben fühlt sich an wie eine Aufgabe, die du abhaken musst.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Nur für dich allein</h4>
-                        <p>Du tendierst dazu, dich nicht zeigen zu wollen mit dem, wer und wie du bist. Denn das würde bedeuten, dich mit deinen Fehlern zu zeigen.</p>
-                    </div>
-                </div>
-                <p class="moment-promise home-pains-close">
-                    Das liegt nicht an deinen Fähigkeiten oder mangelnder Absicht. Wir alle haben gelernt, zu folgen und zu funktionieren: in der Schule, im Beruf und in unseren Rollen. <em>Darum bewerten wir uns, wenn wir anfangen zu fühlen und nicht dem vorgegebenen Weg zu folgen.</em>
-                </p>
-            </div>
-        </section>
-
-        <!-- DIE EIGENTLICHE FRAGE -->
-        <section class="section-light">
-            <div class="container-narrow home-question">
-                <p class="home-question__not">Die Frage ist nicht: Wie spiele ich besser?</p>
-                <h2 class="home-question__main">Die Frage ist: Darf ich mit meiner ganzen Größe hier sein?</h2>
-                <p>Vielleicht hast du früh gelernt, dass es sicherer ist, zu folgen. Nicht aufzufallen, nicht aus der Reihe zu tanzen, dich an den Plan zu halten. Das hat dich lange geschützt.</p>
-                <p>An der Handpan meldet sich diese alte Vorsicht wieder. Ein Ton kommt wirklich aus dir und berührt dich, und sofort sagt eine Stimme: „Übertreib nicht.“ Jemand bittet dich, etwas vorzuspielen, und dir wird heiß. Du entschuldigst dich schon vor dem ersten Anschlag: „Ich bin da noch nicht so weit.“</p>
-                <p class="home-question__fear">Darunter liegt eine leise Angst: Wenn ich meinem eigenen Weg folge, stelle ich mich gegen das, was von mir erwartet wird.</p>
-                <p>Diese Angst hat einen Ursprung. Vor allem in der Schule ging es darum, in das Muster und die Schablone zu passen, die andere vorgegeben haben. Eine eigene Stimme war nicht vorgesehen. Jeder eigene Impuls, jedes eigene Interesse hätte bedeutet, sich eigenständig zu machen und nicht dem Plan zu folgen. Wer es trotzdem tat, wurde abgestraft: offen, oder still über schlechte Noten.</p>
-                <p>Darum hältst du dich zurück. Nicht weil dir das Können fehlt, sondern weil jeder Ton, der von dir selbst durchdrungen ist, deine Größe zeigt: deine Eigenständigkeit und deine Unabhängigkeit von dem, was andere über dich denken oder wie du ihrer Meinung nach sein solltest.</p>
-                <p>Die Handpan ist ein guter Ort, um genau das zum ersten Mal zu wagen: geschützt, in deinem Tempo, mit Menschen, denen es ähnlich geht. Hier lernst du, deinen Klang zuzulassen, und baust Schritt für Schritt das Können auf, das dich dabei trägt.</p>
-            </div>
-        </section>
-
-        <!-- WOHIN DEIN WEG FÜHRT -->
-        <section class="section-dark">
-            <div class="container">
-                <h2 class="section-title">Wohin der Weg führt</h2>
-                <div class="feature-grid home-payoffs">
-                    <div class="feature">
-                        <h4>Freies Spiel</h4>
-                        <p>Du sitzt an deiner Handpan und hörst deiner eigenen Musik zu. Üben gibt dir Energie, statt sie zu nehmen.</p>
-                        <p class="home-without">Ohne zu warten, bis du „gut genug“ bist.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Eigene Richtung</h4>
-                        <p>Du weißt, was du lernen willst, und hast eine Struktur, die zu dir passt und dich wirklich weiterbringt.</p>
-                        <p class="home-without">Ohne von Kurs zu Kurs zu springen und ohne auf echtes Können zu verzichten.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>Dich zeigen</h4>
-                        <p>Du spielst vor anderen, auch mit deiner Verletzlichkeit. Deine kreative, kindliche Seite ist wieder da.</p>
-                        <p class="home-without">Ohne dich vor dem ersten Anschlag schon zu entschuldigen.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WO DU EINSTEIGEN KANNST -->
-        <section class="section-light">
-            <div class="container">
-                <h2 class="section-title">Wo du einsteigen kannst</h2>
-                <!-- KLANGPROFIL (Zusatztexte T5) -->
-                <article class="card home-klangprofil" style="max-width:640px;margin:0 auto var(--spacing-md);text-align:center;">
-                    <h3 class="card-title">Dein Klangprofil</h3>
-                    <p>Wo stehst du gerade mit der Handpan? Nach ein paar Fragen siehst du, was dich schon trägt und wohin es dich gerade zieht. Ohne Note.</p>
-                    <a class="cta cta--primary" href="/klangprofil/?utm_source=website&amp;utm_content=startseite">Zu meinem Klangprofil</a>
-                    <p class="card-subtitle" style="margin-top:var(--spacing-sm);margin-bottom:0;">Höchstens 17 Fragen · etwa fünf Minuten · kostenlos</p>
-                </article>
-                <div class="card-grid home-wege">
-                    <article class="card">
-                        <h3 class="card-title">Kurse</h3>
-                        <p class="card-subtitle">Für Anfänger und Fortgeschrittene</p>
-                        <p>Vom Start bei null bis zum sicheren Rhythmus für Fortgeschrittene. Das Rhythmus Fundament 1.0 kannst du jederzeit buchen.</p>
-                        <ul class="home-wege__links">
-                            <li><a href="/von-anfang-an-handpan-spielen/" class="home-weg-link"><span class="home-weg-link__titel">→ Von Anfang an spielen</span><span class="home-weg-link__zeile">10 Wochen live · Anfänger</span></a></li>
-                            <li><a href="/rhythmus-fundament/" class="home-weg-link"><span class="home-weg-link__titel">→ Rhythmus Fundament 1.0</span><span class="home-weg-link__zeile">Videokurs · jederzeit</span></a></li>
-                            <li><a href="/klang-der-elemente/" class="home-weg-link"><span class="home-weg-link__titel">→ Klang der Elemente</span><span class="home-weg-link__zeile">Storytelling-Kurs · jederzeit</span></a></li>
-                        </ul>
+                <h2 class="home-kurse__titel" id="home-frei-titel"><span>Kostenlos</span> für dein Spiel</h2>
+                <p class="home-kurse__intro">Rhythmen, Arbeitsblätter, Videos und mehr, damit du gleich loslegen kannst:</p>
+                <div class="home-kurse__linie" aria-hidden="true"></div>
+                <div class="home-kurse__raster">
+                    <article class="home-kurs">
+                        <span class="home-marke home-marke--neu">Neu · Kostenlos</span>
+                        <h3 class="home-kurs__titel">100 Rhythmen zum Anfangen</h3>
+                        <p class="home-kurs__zeile">Buch zum Mitspielen</p>
+                        <span class="home-kurs__bild"><span class="buch buch--hoch"><img src="/images/optimized/buch-100-rhythmen.webp" width="640" height="906" alt="" loading="lazy" decoding="async"></span></span>
+                        <a class="home-knopf" href="/100-rhythmen/?utm_source=website&amp;utm_content=startseite-kostenlos">Rhythmen üben</a>
                     </article>
-                    <article class="card">
-                        <h3 class="card-title">Der Jahresweg</h3>
-                        <p class="card-subtitle">Zwei Stufen · ein Jahr mit mir</p>
-                        <p>Hier bleibst du dran: ein Jahresweg per Video, Challenges und Live-Calls mit mir. Stufe 1 für dein Fundament, Stufe 2 für deinen eigenen Ausdruck.</p>
-                        <ul class="home-wege__links">
-                            <li><a href="/mitgliedschaft/" class="home-weg-link"><span class="home-weg-link__titel">→ Der Jahresweg</span><span class="home-weg-link__zeile">Persönlichkeit · Seele</span></a></li>
-                        </ul>
+                    <article class="home-kurs">
+                        <span class="home-marke home-marke--frei">Kostenlos</span>
+                        <h3 class="home-kurs__titel">Die Chakren-Reise an der Handpan</h3>
+                        <p class="home-kurs__zeile">Video und Arbeitsblatt</p>
+                        <span class="home-kurs__bild"><span class="buch buch--hoch buch--heft buch--chakren"><span class="buch__deckel"><span class="buch__kicker">Video und Arbeitsblatt</span><span class="buch__titel">Die<br><em>Chakren-Reise</em></span><svg class="buch__figur" viewBox="0 0 100 116" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="50" cy="20" r="10.5"/><path d="M39 35C31 42 27 66 23 88C13 90 6 94 8 100C10 107 30 108 50 108C70 108 90 107 92 100C94 94 87 90 77 88C73 66 69 42 61 35"/><path d="M30 88C40 92 60 92 70 88" opacity=".5"/></g><g fill="currentColor"><circle cx="50" cy="9.5" r="2"/><circle cx="50" cy="20" r="2"/><circle cx="50" cy="33" r="2"/><circle class="buch__herz" cx="50" cy="50" r="3.2"/><circle cx="50" cy="65" r="2"/><circle cx="50" cy="79" r="2"/><circle cx="50" cy="94" r="2"/></g></svg><span class="buch__fuss">Handpan Schule des Lebens</span></span></span></span>
+                        <a class="home-knopf" href="/geschenk/?utm_source=website&amp;utm_content=startseite-kostenlos">Kostenlos holen</a>
                     </article>
-                    <article class="card">
-                        <h3 class="card-title">Einzeln begleitet</h3>
-                        <p class="card-subtitle">Kaufberatung</p>
-                        <ul class="home-wege__links">
-                            <li><a href="/kaufberatung/" class="home-weg-link"><span class="home-weg-link__titel">→ Kaufberatung</span><span class="home-weg-link__zeile">vor dem Instrumentenkauf</span></a></li>
-                        </ul>
+                    <article class="home-kurs">
+                        <span class="home-marke home-marke--frei">Kostenlos</span>
+                        <h3 class="home-kurs__titel">Dein Klangprofil</h3>
+                        <p class="home-kurs__zeile">Etwa fünf Minuten</p>
+                        <span class="home-kurs__bild"><span class="buch buch--hoch buch--heft buch--klangprofil"><span class="buch__deckel"><span class="buch__kicker">Handpan Schule des Lebens</span><span class="buch__titel">Dein<br><em>Klangprofil</em></span><img src="/images/logo-mandala-konstruiert.svg" alt="" loading="lazy" decoding="async"><span class="buch__fuss">Kostenlos · 5 Minuten</span></span></span></span>
+                        <a class="home-knopf" href="/klangprofil/?utm_source=website&amp;utm_content=startseite-kostenlos">Klangprofil erstellen</a>
+                    </article>
+                    <article class="home-kurs">
+                        <span class="home-marke">Live mit Nils</span>
+                        <h3 class="home-kurs__titel">Der Jahresweg</h3>
+                        <p class="home-kurs__zeile">Ein Jahr · zwei Stufen</p>
+                        <span class="home-kurs__bild home-kurs__bild--jahr"><img src="/images/optimized/jahresweg-kreis.webp" width="810" height="810" alt="Nils mit der Handpan vor einer Backsteinmauer, umgeben von einem goldenen Jahreskreis mit zwölf Punkten" loading="lazy" decoding="async"></span>
+                        <a class="home-knopf" href="/mitgliedschaft/?utm_source=website&amp;utm_content=startseite-kostenlos">Zum Jahresweg</a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- EKSTATISCHES LERNEN -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <p class="journey-phase home-eyebrow">So arbeite ich</p>
-                <h2 class="section-title">Ekstatisches Lernen</h2>
-                <p class="home-method-intro">Ekstatisch klingt groß. Gemeint ist etwas sehr Natürliches: der Zustand, in dem du lernst, weil dein eigener Wille dich führt. Du forschst, erkennst, was dich reizt, und siehst die Früchte unter deinen eigenen Händen. Diese Freude kennt jedes Kind, und die meisten verlieren sie in der Schule. Ekstatisches Lernen holt sie zurück.</p>
-                <ol class="home-method">
-                    <li><h4>Verorten</h4><p>Wir schauen gemeinsam hin, wo du gerade stehst. Ohne Bewertung.</p></li>
-                    <li><h4>Ersehnen</h4><p>Was wünschst du dir wirklich, wenn alle Grenzen im Kopf wegfallen?</p></li>
-                    <li><h4>Freilegen</h4><p>Wir machen sichtbar, was dich bremst: Kontrolle, Zweifel, den inneren Kritiker.</p></li>
-                    <li><h4>Gezielt lernen</h4><p>Aus der Lücke zwischen Jetzt und Sehnsucht entsteht dein eigener Lernweg. Mit Rhythmus, Harmonielehre und Technik, die an deine Interessen gebunden sind.</p></li>
-                    <li><h4>Erklingen lassen</h4><p>Du bringst dein Innerstes über die Musik nach außen und zeigst es, in der Community und vor anderen.</p></li>
-                </ol>
-                <p class="home-method-outro">Klassische Rhythmus- und Harmonielehre, künstlerische Wege zur eigenen Stimme, Coaching, Meditation und Körperarbeit, verbunden zu einem Weg.</p>
-                <p class="text-center"><a href="/ekstatisches-lernen/" class="journey-link home-card-link">→ Mehr über Ekstatisches Lernen</a></p>
-            </div>
-        </section>
-
-        <!-- Über mich -->
-        <section class="section-light">
-            <div class="container-narrow">
-                <div class="about-grid">
-                    <div>
-                        <img src="/images/optimized/spielszene-see-profil.webp"
-                             alt="Nils Caspar mit Handpan am See"
-                             width="600" height="750"
-                             style="width: 100%; border-radius: 2px; aspect-ratio: 4/5; object-fit: cover;"
-                             loading="lazy" decoding="async">
-                    </div>
-                    <div>
-                        <p class="journey-phase" style="margin-bottom: 0.5rem;">Dein Begleiter</p>
-                        <h2 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-text); margin-bottom: var(--spacing-sm); font-weight: 400;">Nils Caspar</h2>
-                        <p class="home-about-role">Musiker, Sänger, BA Expressive Arts</p>
-                        <p class="home-about-text">
-                            Als Jugendlicher habe ich mich selbst abgelehnt. Ich habe Schlagzeug, Gitarre und Klavier gelernt, später elektronische Musik produziert und aufgelegt. Ich war ständig mit Musik beschäftigt und doch nie zufrieden. In mir war der Wunsch, mich zu zeigen und zu teilen, was ich in mir trage, und die Sehnsucht, herauszufinden, wer ich wirklich bin.
-                        </p>
-                        <p class="home-about-text">
-                            Diese Suche hat mir die wichtigsten Einsichten meines Lebens geschenkt. Über das Studium der Expressive Arts kam ich zum Unterrichten. Vier Jahre lang habe ich bei Duncan Lorien gelernt, einem außergewöhnlichen Musiker und Musiktheoretiker. Sein Verständnis von Musik ist heute die Grundlage meiner Harmonielehre: Theorie, die nicht abschreckt, sondern direkt verstehen lässt, wie Musik funktioniert.
-                        </p>
-                        <p class="home-about-text">
-                            Heute begleite ich Menschen dabei, ihren eigenen Klang zu finden, an der Handpan und mit der Stimme.
-                        </p>
-                        <a href="/nils-caspar/" class="journey-link" style="display: inline-block; margin-top: var(--spacing-sm);">→ Mehr über mich</a>
-                    </div>
+        <!-- FRAGEN (Vorbild acquisition.com „FAQs“, Nils 28.12.2026). Antworten aus den Stufenseiten. -->
+        <section class="home-fragen" aria-labelledby="home-fragen-titel">
+            <div class="container">
+                <h2 class="home-fragen__titel" id="home-fragen-titel">Häufige Fragen</h2>
+                <div class="home-fragen__liste">
+                    <details class="home-frage">
+                        <summary>Was ist der Jahresweg?</summary>
+                        <p>Ein Jahr, in dem ich dich an der Handpan begleite: per Video, mit Aufgaben und in Live-Calls mit mir. Es gibt zwei Stufen. Stufe&nbsp;1 ist dein Fundament, Stufe&nbsp;2 dein eigener Ausdruck. <a href="/mitgliedschaft/?utm_source=website&amp;utm_content=startseite-fragen">Zum Jahresweg →</a></p>
+                    </details>
+                    <details class="home-frage">
+                        <summary>Wie melde ich mich an?</summary>
+                        <p>Wir sprechen zuerst 15&nbsp;Minuten miteinander. Du erzählst mir von dir und deinem Spiel, und ich sage dir ehrlich, ob du reinpasst oder ob etwas anderes besser für dich ist. Wenn es passt, bekommst du danach den Link zur Buchung. <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">Gespräch vereinbaren →</a></p>
+                    </details>
+                    <details class="home-frage">
+                        <summary>Für wen ist der Jahresweg das Richtige?</summary>
+                        <p>Wenn dir eine feste Praxis noch fehlt, beginne mit Stufe&nbsp;1. Wenn du schon vieles verinnerlicht hast und spürst, dass dein eigener Ausdruck noch fehlt, ist Stufe&nbsp;2 dein Weg. Stehst du ganz am Anfang, ist <a href="/von-anfang-an-handpan-spielen/?utm_source=website&amp;utm_content=startseite-fragen">Von Anfang an spielen</a> dein Einstieg.</p>
+                    </details>
+                    <details class="home-frage">
+                        <summary>Wer begleitet mich?</summary>
+                        <p>Ich, Nils Caspar. Ich bin Schlagzeuger und Percussionist seit über 20&nbsp;Jahren und Bachelor of Arts in Expressive Arts. Ich habe die Handpan Schule des Lebens gegründet, damit du hier sein darfst, wie du bist, und deinen eigenen Ausdruck findest.</p>
+                    </details>
                 </div>
             </div>
         </section>
 
-        <!-- Poetische Pause: Ausklang der persönlichen Worte, vor den Stimmen der Community -->
-        <div class="section-divider section-divider--on-light" aria-hidden="true">
-            <span class="section-divider__line"></span>
-            <img src="/images/logo-mandala.svg" class="section-divider__ornament" alt="" loading="lazy" decoding="async" width="120" height="120">
-            <span class="section-divider__line"></span>
-        </div>
+        <!-- ÜBER NILS (Vorbild acquisition.com „About our founders“, Nils 28.12.2026): gleiche Fläche wie die Fragen,
+             quadratisches Foto links, Text rechts, kein Knopf. Text unverändert aus dem bisherigen Abschnitt „Dein Begleiter“. -->
+        <section class="home-nils" aria-labelledby="home-nils-titel">
+            <div class="container">
+                <h2 class="home-nils__titel" id="home-nils-titel">Über Nils Caspar</h2>
+                <div class="home-nils__raster">
+                    <div class="home-nils__bild"><img src="/images/optimized/portrait-duene.webp" width="1200" height="800" alt="Nils Caspar in den Dünen" loading="lazy" decoding="async"></div>
+                    <div class="home-nils__text">
+                        <p class="home-nils__rolle">Musiker, Sänger, BA Expressive Arts</p>
+                        <p>Als Jugendlicher habe ich mich selbst abgelehnt. Ich habe Schlagzeug, Gitarre und Klavier gelernt, später elektronische Musik produziert und aufgelegt. Ich war ständig mit Musik beschäftigt und doch nie zufrieden. In mir war der Wunsch, mich zu zeigen und zu teilen, was ich in mir trage, und die Sehnsucht, herauszufinden, wer ich wirklich bin.</p>
+                        <p>Diese Suche hat mir die wichtigsten Einsichten meines Lebens geschenkt. Über das Studium der Expressive Arts kam ich zum Unterrichten. Vier Jahre lang habe ich bei Duncan Lorien gelernt, einem außergewöhnlichen Musiker und Musiktheoretiker. Sein Verständnis von Musik ist heute die Grundlage meiner Harmonielehre: Theorie, die nicht abschreckt, sondern direkt verstehen lässt, wie Musik funktioniert.</p>
+                        <p>Heute begleite ich Menschen dabei, ihren eigenen Klang zu finden, an der Handpan und mit der Stimme.</p>
+                        <p><a href="/nils-caspar/">Mehr über mich →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Stimmen: Video-Reihe + Stimmenwand, alle Stimmen auf /stimmen/ (erzeugt aus stimmen-daten.ts) -->
         <section class="section-dark stimmen-start">
@@ -664,8 +572,8 @@
                         <a href="https://wa.me/message/4CR7IBJCMH7BP1" target="_blank" rel="noopener noreferrer">WhatsApp schreiben &rarr;</a>
                     </p>
                     <address class="footer-address">
-                        Nederlinger Str. 97<br>
-                        80638 München
+                        Hermann-Schlittgen-Straße 16<br>
+                        83512 Wasserburg am Inn
                     </address>
                 </div>
             </div>
@@ -699,8 +607,6 @@
 
     <script src="/js/main.js?v=2026-12-20-angebote"></script>
     <script src="/js/stimmen.js?v=2026-10-16a" defer></script>
-    <script src="/js/mandala.js?v=2026-10-16" defer></script>
-    <script src="/js/hero-mandala.js?v=2026-10-16b" defer></script>
 
     <!-- Newsletter: Inline-Submit via fetch -->
     <script>
