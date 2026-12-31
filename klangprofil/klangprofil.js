@@ -722,6 +722,7 @@
       KP_STAND: kontext.stand,
       KP_TRAEGT: nummer(e.traegt),
       KP_ZIEHT: e.vertiefen ? KP_ZIEHT_VERTIEFEN : nummer(e.zieht),
+      KP_PROFIL: profilCode(kontext.profil),
       KP_ID: kontext.id
     };
   }
@@ -823,6 +824,7 @@
       ["KP_STAND", attr.KP_STAND],
       ["KP_TRAEGT", String(attr.KP_TRAEGT)],
       ["KP_ZIEHT", String(attr.KP_ZIEHT)],
+      ["KP_PROFIL", attr.KP_PROFIL],
       ["email_address_check", person.hp],
       ["locale", "de"]
     ];
@@ -1081,7 +1083,7 @@
         } catch {
           id = null;
         }
-        const attr = brevoAttribute(e, { stand: stand2, id: id ?? KP_ID_ERSATZ });
+        const attr = brevoAttribute(e, { stand: stand2, id: id ?? KP_ID_ERSATZ, profil: p });
         const ok = await brevoSenden(konfig, f, brevoFelder({ mail, vorname, hp }, attr), mitMail);
         if (mitMail)
           hinweis = ok ? "gesendet" : "nicht-gesendet";
