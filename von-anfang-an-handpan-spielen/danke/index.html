@@ -36,7 +36,7 @@ try {
   if (!sid) return;
   var key = 'hps_purchase_' + sid;
   try { if (localStorage.getItem(key)) return; } catch(e) {}
-  fbq('track', 'Purchase', {value: 505.00, currency: 'EUR', content_name: 'Von Anfang an spielen'}, {eventID: sid});
+  fbq('track', 'Purchase', {value: 636.00, currency: 'EUR', content_name: 'Von Anfang an spielen'}, {eventID: sid});
   try { localStorage.setItem(key, '1'); } catch(e) {}
 })();
 </script>
