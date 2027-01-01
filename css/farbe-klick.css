@@ -1,7 +1,7 @@
 /* Farbe auf Klickbares (Nils, 01.01.2027): Gold zeigt, was man anklicken kann.
    Hauptknöpfe sind golden gefüllt, Texte ohne Klick stehen in Creme. Nebenknöpfe behalten den feinen Rahmen.
-   Golden bleiben: Logo, Fotos, Buchdeckel, feine Linien, Menü und Fußzeile (die gelten für alle Seiten).
-   Gilt nur für Startseite und Jahresweg. Herausnehmen: die Zeile mit „farbe-klick“ in beiden Seiten löschen. */
+   Golden bleiben: Logo, Fotos, Buchdeckel, Google-Sterne, feine Linien, Menü und Fußzeile (die gelten für alle Seiten).
+   Abschnitt 1 bis 4: Startseite und Jahresweg, Abschnitt 5: alle Seiten. Herausnehmen: die Zeilen mit „farbe-klick“ löschen. */
 /* css/home.css lädt von dieser Schrift nur den Schnitt 400; die Datei selbst trägt 300 bis 700 */
 @font-face {
     font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap;
@@ -102,4 +102,53 @@
 #page-home .stimmen-wand .stimme { margin: 0; }
 @media (max-width: 768px) {
     #page-home .stimmen-wand { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ---------- 5 · Alle Seiten (Nils, 01.01.2027: „für alle Seiten“) ----------
+   Dieselbe Regel für jede Seite der Website. Neue goldene Texte ohne Klick hier eintragen, nicht in den Seiten.
+   !important, weil viele der alten Farben direkt im HTML stehen. Links und Knöpfe sind immer ausgenommen. */
+:root { --ruhig: #E8E6E3; --ruhig-leise: rgba(232, 230, 227, 0.72); --ruhig-hell: #FFFCF5; }
+
+/* Überschriften, Zitate, Zahlen, Preise: Creme */
+.page-content :is(.container-narrow > h3, .feature-card > h3, .feature > h4, .timeline-item > h4, .el-stage__title, li > h4, .kde-schritte h3, .level-card__number, .journey-number, [style*="color: var(--color-accent)"], [style*="color:var(--color-accent)"],
+    .mirror-wish, .home-eyebrow + h2, .card-title, .ia-title,
+    .rf-stat-num, .rf-stat-num small, .rf-plan__betrag, .rf-plan__betrag span, .rf-plan__wert, .rf-pfeil,
+    .vaa-price-main, .vaa-wert, .vaa-ueberleitung, .rf-hero-ruf, .vaa-hero-ruf, .vaa-hero-ruf .vaa-nw,
+    .sl-ruf, .sl-ruf span, .sl-ueberleitung, .sl-wahl, .ms-zu-satz, .ms-gold, .ms-slogan, .ms-stimme-zitat,
+    .ms-von-titel em, .ms-jk-mitte-name, .ms-jk-thema-name, .wk-key-quote, .wk-stat-item:not(.wk-stat-item--off) .wk-stat-num, .wk-key-field span):not(a, a *, button, button *, summary, summary *),
+.error-code, .lead .accent, .confirm-pill ~ h1 em, main > h1 em, .modules span, .ziffer, .signup .success,
+main h2 b, main h3 b, main span > b { color: var(--ruhig) !important; }
+
+/* Kleine Zeilen über und unter Überschriften, Etiketten, Namen: Creme, leiser */
+.page-content :is(.hero-subtitle:not(.page-hero-photo__content *), .detail-meta-label, .detail-meta-item > strong, .journey-phase, .home-eyebrow, .inst-etikett, .way-label,
+    .level-card__subtitle, .ia-kicker, aside > p:first-child, th, .kde-begriff,
+    .rf-hero-facts, .rf-hero-facts span, .rf-kern__label, .rf-kauf__eyebrow, .rf-plan__liste-titel, .rf-karussell__name, .rf-stat-arrow,
+    .rf-badge, .rf-wege__links > span, .wa-name, .vaa-fact dt, .vaa-kern__label, .vaa-voice figcaption, .vaa-bonus-label,
+    .sl-fakt dt, .sl-kern__label, .ms-kicker, .ms-label, .ms-kopf-zusatz, .ms-fazit-kopf,
+    .orb-caption, .wk-compare-col--on .wk-compare-head, .wk-key-title > span):not(a, a *, button, button *, summary, summary *),
+main > .pill, .kicker, .confirm-pill, .chapters span, div > span.kv { color: var(--ruhig-leise) !important; }
+
+/* Betonte Wörter im Fließtext: das hellste Creme, damit sie sich auch neben cremefarbenem Text abheben */
+.page-content :is(strong, b, li > strong, .ms-nicht strong):not(a, a *, button, button *, summary, summary *, .detail-meta-item > strong, [class*="num"]) { color: var(--ruhig-hell) !important; }
+
+/* Zeichnungen: Beschriftung in Creme, Linien und Kreise bleiben golden */
+.page-content svg :is(.el-num, .el-hero, .el-step, .tf-ziel, text[fill="#D4A574"], text[fill="#e8c97a"], text[fill="#c9a84c"], text[fill="#d4b86a"], text[fill="var(--color-accent)"]) { fill: var(--ruhig) !important; }
+
+/* Hauptknöpfe golden gefüllt. Die Kursseiten haben ihre goldenen Knöpfe schon (sl-gold, vaa-gold, rf-…) */
+.page-content.gravur :is(a, button).cta:is(.cta--primary, .cta-primary, .kp-start):not(.sl-gold, .vaa-gold, .rf-hero-cta),
+.page-content:not(.gravur) a.cta:is(.cta--primary, .cta-primary, .cta-erster),
+html:not([lang^="de"]) .page-content :is(a, button).cta:not([style*="transparent"], .cta + .cta),
+.btn.btn-primary:not(p:has(.btn-primary) ~ .community .btn), .signup form button.btn, main a.btn:not(.btn-ghost, .btn-primary, .btn--leise), .home-link {
+    background: var(--color-accent, #D4A574);
+    border-color: var(--color-accent, #D4A574);
+    color: #0A0E14;
+}
+.page-content.gravur :is(a, button).cta:is(.cta--primary, .cta-primary, .kp-start):not(.sl-gold, .vaa-gold, .rf-hero-cta):is(:hover, :focus-visible),
+.page-content:not(.gravur) a.cta:is(.cta--primary, .cta-primary, .cta-erster):is(:hover, :focus-visible),
+html:not([lang^="de"]) .page-content :is(a, button).cta:not([style*="transparent"], .cta + .cta):is(:hover, :focus-visible),
+.btn.btn-primary:is(:hover, :focus-visible), .signup form button.btn:is(:hover, :focus-visible), main a.btn:not(.btn-ghost, .btn--leise):is(:hover, :focus-visible), .home-link:is(:hover, :focus-visible) {
+    background: #E2B887;
+    border-color: #E2B887;
+    color: #0A0E14;
+    box-shadow: 0 0 34px rgba(212, 165, 116, 0.32);
 }

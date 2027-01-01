@@ -7,7 +7,8 @@
     var offen = function () { return menue.classList.contains('active'); };
     var melden = function () {
         knopf.setAttribute('aria-expanded', offen() ? 'true' : 'false');
-        knopf.setAttribute('aria-label', offen() ? 'Menü schließen' : 'Menü öffnen');
+        /* Auf den Sprachseiten bleibt die übersetzte Beschriftung stehen */
+        if (document.documentElement.lang.indexOf('de') === 0) knopf.setAttribute('aria-label', offen() ? 'Menü schließen' : 'Menü öffnen');
     };
     knopf.setAttribute('aria-controls', 'nav-menu');
     melden();
