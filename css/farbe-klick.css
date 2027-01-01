@@ -92,3 +92,14 @@
 #page-home .home-knopf:not(.home-knopf--haupt):not(:hover):not(:focus-visible) { box-shadow: none; }
 #page-home .stimmen-videos { margin-bottom: 0; }
 #page-home .stimmen-station { justify-content: center; margin: clamp(2.5rem, 5vw, 4rem) 0; }
+/* Weniger Text, mehr Raum (Nils, 01.01.2027): drei kurze Zitate statt sechs langer Stimmen, alle ganz auf /stimmen/ */
+#page-home .stimmen-wand {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+    max-width: 960px;
+}
+#page-home .stimmen-wand .stimme { margin: 0; }
+@media (max-width: 768px) {
+    #page-home .stimmen-wand { grid-template-columns: 1fr; gap: 2.5rem; }
+}
