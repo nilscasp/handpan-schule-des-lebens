@@ -1,0 +1,71 @@
+/* Farbe auf Klickbares (Entwurf, Nils 01.01.2027): Gold zeigt, was man anklicken kann.
+   Hauptknöpfe sind golden gefüllt, Texte ohne Klick stehen in Creme. Nebenknöpfe behalten den feinen Rahmen.
+   Golden bleiben: Logo, Fotos, Buchdeckel, feine Linien, Menü und Fußzeile (die gelten für alle Seiten).
+   Gilt nur für Startseite und Jahresweg. Herausnehmen: die Zeile mit „farbe-klick“ in beiden Seiten löschen. */
+/* css/home.css lädt von dieser Schrift nur den Schnitt 400; die Datei selbst trägt 300 bis 700 */
+@font-face {
+    font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap;
+    src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');
+}
+#page-home, #page-mitgliedschaft { --ruhig: var(--color-text); --ruhig-leise: rgba(232, 230, 227, 0.72); }
+
+/* ---------- 1 · Hauptknöpfe golden ---------- */
+#page-home .hero-photo .hero-cta-row a.cta--primary,
+#page-home .hero-cta-row a.cta--primary,
+#page-mitgliedschaft a.cta.cta--primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #0A0E14;
+    font-weight: 400; /* Spectral gibt es hier nur bis 400, mehr wäre künstlich fett */
+}
+#page-home .hero-photo .hero-cta-row a.cta--primary,
+#page-home .hero-cta-row a.cta--primary { font-weight: 600; box-shadow: 0 0 28px rgba(212, 165, 116, 0.2); }
+#page-home .hero-photo .hero-cta-row a.cta--primary:hover,
+#page-home .hero-photo .hero-cta-row a.cta--primary:focus-visible,
+#page-home .hero-cta-row a.cta--primary:hover,
+#page-home .hero-cta-row a.cta--primary:focus-visible,
+#page-mitgliedschaft a.cta.cta--primary:hover,
+#page-mitgliedschaft a.cta.cta--primary:focus-visible {
+    background: #E2B887;
+    border-color: #E2B887;
+    color: #0A0E14;
+    box-shadow: 0 0 34px rgba(212, 165, 116, 0.32);
+}
+
+/* ---------- 2 · Startseite: Texte in Creme ---------- */
+#page-home .social-proof-num,
+#page-home .home-kurse__titel span,
+#page-home .stimme__zitat { color: var(--ruhig); }
+#page-home .home-neu__zeile,
+#page-home .home-kurs__zeile,
+#page-home .home-nils__text .home-nils__rolle { color: var(--ruhig-leise); }
+/* Etiketten (Neu, Kostenlos …) sehen nicht mehr aus wie Knöpfe */
+#page-home .home-marke {
+    color: var(--ruhig);
+    background: rgba(232, 230, 227, 0.06);
+    border-color: rgba(232, 230, 227, 0.3);
+}
+/* liegt auf der Kante des Kastens: dichter Grund, damit die Linie nicht durchscheint */
+#page-home .home-neu__marke { background: #1B2029; }
+
+/* ---------- 3 · Jahresweg: Texte in Creme ---------- */
+#page-mitgliedschaft .ms-gold,
+#page-mitgliedschaft .ms-slogan,
+#page-mitgliedschaft .ms-stufe-slogan,
+#page-mitgliedschaft .ms-stufe-von em,
+#page-mitgliedschaft .ms-vg-kopf > span,
+#page-mitgliedschaft .ms-weg-grund em,
+#page-mitgliedschaft .ms-nicht strong,
+#page-mitgliedschaft .ms-jahr-liste li::before,
+#page-mitgliedschaft .ms-fazit-schluss .ms-fazit-klang,
+#page-mitgliedschaft .ms-stimme .ms-stimme-zitat,
+#page-mitgliedschaft .ms-schluss { color: var(--ruhig); }
+#page-mitgliedschaft .ms-kreis .k-mitte { fill: var(--ruhig); }
+#page-mitgliedschaft .ms-kicker,
+#page-mitgliedschaft .ms-label,
+#page-mitgliedschaft .ms-tab,
+#page-mitgliedschaft .ms-stufe-enthalten,
+#page-mitgliedschaft .ms-runde-zeit,
+#page-mitgliedschaft .ms-fazit-kopf,
+#page-mitgliedschaft .ms-fazit-schluss footer,
+#page-mitgliedschaft .ms-stimme footer { color: var(--ruhig-leise); }
