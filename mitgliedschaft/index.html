@@ -59,165 +59,53 @@
     <link rel="dns-prefetch" href="https://f66d0849.sibforms.com">
     <link rel="stylesheet" href="/css/style.css?v=2026-12-30-feinschliff">
     <link rel="stylesheet" href="/fonts/fonts.css?v=2026-07-05b">
-    <link rel="stylesheet" href="/css/stufen-tiefe.css?v=2026-12-17a">
     <style>
-        /* Übersicht der Stufen: der Jahresweg. Gleiche Bausteine wie die Stufenseiten (ms-*). */
-        .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.8rem; }
-        .ms-gold { color: var(--color-accent); font-style: italic; }
-        .ms-label { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; font-weight: 500; color: var(--color-accent); margin: 0 0 0.6rem; }
-        .gravur .page-hero h1, .ms-sub, .ms-schluss, .hero-subtitle, .ms-stufe-von, .ms-stufe-zu { text-wrap-style: balance; }
-        .ms-fakten { color: var(--color-text-muted); font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; margin: 0.6rem 0 var(--spacing-md); }
-        .ms-fakten span { white-space: nowrap; }
-        .ms-slogan { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.3rem; color: var(--color-accent); margin: 0 0 var(--spacing-sm); }
-        .ms-sub { text-align: center; color: var(--color-text-muted); line-height: 1.7; max-width: 600px; margin: -0.6rem auto var(--spacing-lg); font-size: 1.05rem; }
-        .ms-mehr { text-align: center; margin-top: var(--spacing-md); }
-        .ms-mehr a, .ms-mehr-link, .ms-nicht a, .ms-wahl-hinweis a, .ms-faq a, .ms-tor-hinweis a, .ms-weg-grund a, .ms-runden-hinweis a { color: var(--color-accent); }
-        /* 1 · Kopf mit Foto (übergangsweise, bis ein eigenes Video da ist), wie auf den Stufenseiten */
-        #main-content .gravur .page-hero-photo.ms-kopf { min-height: min(88vh, 780px); padding: 150px 0 var(--spacing-xl); overflow: hidden; }
-        .ms-kopf .page-hero-photo__img { object-position: center 45%; }
-        .ms-kopf .bg-overlay { background: linear-gradient(to bottom, rgba(10,14,20,0.66) 0%, rgba(10,14,20,0.46) 38%, rgba(10,14,20,0.6) 72%, #0A0E14 100%); }
-        .ms-kopf .page-hero-photo__content { padding: 0 var(--spacing-md); }
-        .ms-kopf h1 { color: var(--color-text); margin-bottom: var(--spacing-sm); text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
-        .ms-kopf .ms-kicker, .ms-kopf .ms-slogan { text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
-        .ms-kopf .ms-slogan { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: var(--spacing-md); }
-        .ms-kopf .hero-subtitle { color: var(--color-text); font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.55; max-width: 32em; margin: 0 auto var(--spacing-md); text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
-        .ms-kopf .ms-fakten { color: rgba(232,230,227,0.82); text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
-        /* 2 · Wo stehst du gerade? Zwei Stufen als Treppe: Stufe 1 unten links, Stufe 2 oben rechts */
-        .ms-weg-section .container { max-width: 1080px; }
-        .ms-weg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6rem; align-items: start; }
-        .ms-stufe { position: relative; display: flex; flex-direction: column; padding: 2rem 1.9rem 1.8rem; border: 1px solid rgba(212, 165, 116, 0.22); border-top: 2px solid var(--color-accent); background: linear-gradient(180deg, #111722, #0E131B); text-decoration: none; color: inherit; transition: border-color 0.25s ease, background 0.25s ease; }
-        .ms-stufe--1 { margin-top: 5.5rem; }
-        .ms-stufe--2 { background: linear-gradient(180deg, rgba(212, 165, 116, 0.07), #0E131B 60%); }
-        .ms-stufe:hover, .ms-stufe:focus-visible { border-color: var(--color-accent); background: rgba(212, 165, 116, 0.08); }
-        /* Die Stufenkante: Trittkante von Stufe 1, Steigung, Trittkante von Stufe 2 */
-        .ms-stufe--1::after { content: ''; position: absolute; top: -2px; right: calc(-0.8rem - 1px); width: 0.8rem; height: 2px; background: var(--color-accent); }
-        .ms-stufe--2::before { content: ''; position: absolute; top: -2px; left: calc(-0.8rem - 1px); width: 1px; height: calc(5.5rem + 2px); background: var(--color-accent); }
-        .ms-stufe--2::after { content: ''; position: absolute; top: -2px; left: calc(-0.8rem - 1px); width: 0.8rem; height: 2px; background: var(--color-accent); }
-        .ms-tab { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.26em; font-size: 0.72rem; font-weight: 500; color: var(--color-accent); margin: 0; }
-        .ms-tab span { color: var(--color-text-muted); font-weight: 400; letter-spacing: 0.14em; }
-        .ms-stufe h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 2.3rem; margin: 0.35rem 0 0.2rem; color: var(--color-text); }
-        .ms-stufe-slogan { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.15rem; color: var(--color-accent); margin: 0 0 0.4rem; }
-        .ms-mini { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.64rem; color: var(--color-text-muted); margin: 1.3rem 0 0.4rem; }
-        .ms-stufe-von { font-family: var(--font-serif); font-weight: 300; font-size: 1.25rem; line-height: 1.35; color: var(--color-text); margin: 0 0 0.5rem; }
-        .ms-stufe-von em { color: var(--color-accent); }
+        /* Jahresweg (Nils, 01.01.2027): eine Frage, zwei Wege. Alles Weitere steht auf den Seiten der Stufen. */
+        #main-content .gravur .ms-wahl { position: relative; overflow: hidden; padding: 124px 0 var(--spacing-xl); }
+        .ms-wahl-foto { position: absolute; inset: 0 0 auto; height: min(78vh, 680px); }
+        .ms-wahl-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+        .ms-wahl-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,14,20,0.72) 0%, rgba(10,14,20,0.62) 45%, #0A0E14 100%); }
+        .ms-wahl .container { position: relative; max-width: 1080px; }
+        .ms-wahl-kopf { text-align: center; }
+        .ms-kicker { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.75rem; color: var(--color-text-muted); margin: 0 0 0.6rem; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+        .gravur .ms-wahl h1 { color: var(--color-text); margin: 0 0 0.6rem; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.12; text-shadow: 0 2px 18px rgba(0,0,0,0.55); text-wrap-style: balance; }
+        .ms-sub { color: var(--color-text); line-height: 1.6; font-size: 1.1rem; max-width: 34em; margin: 0 auto; text-shadow: 0 1px 12px rgba(0,0,0,0.8); text-wrap-style: balance; }
+        /* Zwei Stufen als Treppe: Stufe 1 unten links, Stufe 2 oben rechts */
+        .ms-weg { --tritt: 2.6rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6rem; margin-top: 1.8rem; }
+        .ms-stufe { position: relative; display: flex; flex-direction: column; padding: 1.7rem 1.9rem 1.8rem; border: 1px solid rgba(212, 165, 116, 0.22); border-top: 2px solid var(--color-accent); background: #0E131B; text-decoration: none; color: inherit; transition: border-color 0.25s ease, background 0.25s ease; }
+        .ms-stufe--1 { margin-top: var(--tritt); }
+        .ms-stufe--2 { margin-bottom: var(--tritt); }
+        .ms-stufe:hover, .ms-stufe:focus-visible { border-color: var(--color-accent); background: #151a22; }
+        .ms-stufe--1::after, .ms-stufe--2::before, .ms-stufe--2::after { content: ''; position: absolute; top: -2px; background: var(--color-accent); }
+        .ms-stufe--1::after { right: calc(-0.8rem - 1px); width: 0.8rem; height: 2px; }
+        .ms-stufe--2::before { left: calc(-0.8rem - 1px); width: 1px; height: calc(var(--tritt) + 2px); }
+        .ms-stufe--2::after { left: calc(-0.8rem - 1px); width: 0.8rem; height: 2px; }
+        .ms-tab { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75rem; font-weight: 500; color: var(--color-text-muted); margin: 0; }
+        .gravur .ms-stufe h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 2.2rem; line-height: 1.2; text-align: left; margin: 0.3rem 0 0.9rem; color: var(--color-text); }
+        .ms-stufe-von { font-family: var(--font-serif); font-weight: 300; font-size: 1.3rem; line-height: 1.35; color: var(--color-text); margin: 0 0 0.5rem; text-wrap-style: balance; }
         .ms-stufe-satz { color: #D8D3CB; line-height: 1.6; margin: 0; }
-        .ms-stufe-themen { color: var(--color-text); margin: 0; line-height: 1.6; }
-        .ms-stufe-zu { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.2rem; color: var(--color-text); margin: 0; }
-        /* „Stufe 1 ist enthalten.“ direkt unter dem Slogan, als Etikett in Gold */
-        .ms-stufe-enthalten { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; font-weight: 500; color: var(--color-accent); margin: 0.1rem 0 0.2rem; padding-top: 0.55rem; border-top: 1px solid rgba(212, 165, 116, 0.35); align-self: flex-start; }
-        /* Gegenüberstellung der Stufen: Gravur, nur feine Linien, keine Kästen */
-        .ms-vergleich { max-width: 860px; margin: var(--spacing-lg) auto 0; border-top: 1px solid rgba(212, 165, 116, 0.45); }
-        .ms-vg-zeile { display: grid; grid-template-columns: 11rem 1fr 1fr; column-gap: 1.6rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.18); align-items: baseline; }
-        .ms-vg-zeile > span { color: var(--color-text); line-height: 1.45; }
-        .ms-vg-name, .ms-vg-kopf > span { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; color: var(--color-text-muted); }
-        .ms-vg-kopf > span { color: var(--color-accent); font-weight: 500; }
-        .ms-vg-preis { font-family: var(--font-serif); font-weight: 300; font-size: 1.25rem; }
-        .ms-stufe-preis { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid rgba(212, 165, 116, 0.25); font-family: var(--font-serif); font-weight: 300; font-size: 1.5rem; color: var(--color-text); }
-        .ms-stufe-preis small { font-family: var(--font-sans); font-style: italic; font-size: 0.95rem; color: var(--color-text-muted); }
-        .ms-stufe-luft { margin-top: 1.4rem; }
-        .ms-stufe-weiter { color: var(--color-accent); font-family: var(--font-nav); letter-spacing: 0.08em; font-size: 0.9rem; margin: 0.8rem 0 0; }
-        .ms-weg-grund { text-align: center; color: var(--color-text-muted); line-height: 1.7; max-width: 620px; margin: var(--spacing-lg) auto var(--spacing-md); }
-        .ms-weg-grund em { color: var(--color-accent); }
-        .ms-nicht { color: var(--color-text-muted); line-height: 1.7; max-width: 620px; margin: 0 auto; text-align: center; }
-        .ms-nicht strong { color: var(--color-accent); font-weight: 400; }
-        .ms-wahl-hinweis { text-align: center; color: var(--color-text-muted); margin-top: var(--spacing-md); }
-        /* 3 · Dein Jahr ist ein Kreis (für beide Stufen; die Module je Runde stehen auf der Stufenseite) */
-        .ms-jahr { display: grid; grid-template-columns: minmax(300px, 430px) 1fr; gap: 2.4rem; align-items: center; max-width: 900px; margin: 0 auto; }
-        .ms-kreis svg { width: 100%; height: auto; display: block; overflow: visible; }
-        .ms-kreis-legende { text-align: center; color: var(--color-text-muted); font-size: 0.86rem; margin: 0.6rem 0 0; }
-        .ms-runden { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.2rem; }
-        .ms-runden li { padding-left: 1.4rem; border-left: 1px solid rgba(212, 165, 116, 0.35); }
-        .ms-runde-zeit { display: block; font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; color: var(--color-accent); margin-bottom: 0.3rem; }
-        .ms-runde-zeit span { color: var(--color-text-muted); letter-spacing: 0.12em; }
-        .ms-runden p { margin: 0; color: #D8D3CB; line-height: 1.55; }
-        .ms-runden-hinweis { color: var(--color-text-muted); font-size: 0.92rem; line-height: 1.6; margin: 1.4rem 0 0; }
-        /* 4 · Was dich trägt */
-        .ms-jahr-liste { list-style: none; margin: 0 auto var(--spacing-md); padding: 0; max-width: 640px; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; counter-reset: jahr; }
-        .ms-jahr-liste li { position: relative; padding-left: 2rem; line-height: 1.5; color: #D8D3CB; counter-increment: jahr; }
-        .ms-jahr-liste li b { font-weight: 400; color: var(--color-text); }
-        .ms-jahr-liste li::before { content: counter(jahr); position: absolute; left: 0; top: -0.1em; font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; color: var(--color-accent); }
-        .ms-verantwortung { text-align: center; color: var(--color-text); margin: 0 auto; max-width: 560px; font-style: italic; text-wrap-style: balance; }
-        /* 5 · Stimmen */
-        .ms-stimmen-section .container { max-width: 1080px; }
-        .ms-stimmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
-        .ms-stimme { margin: 0; padding: 1.7rem 1.6rem; border: 1px solid rgba(212, 165, 116, 0.28); background: linear-gradient(180deg, #111722, #0E131B); display: flex; flex-direction: column; gap: 0.9rem; }
-        .ms-stimme .ms-stimme-zitat { font-family: var(--font-serif); font-weight: 300; font-size: 1.3rem; line-height: 1.3; color: var(--color-accent); margin: 0; text-wrap-style: balance; }
-        .ms-stimme p { margin: 0; line-height: 1.65; color: #D8D3CB; font-size: 0.98rem; }
-@media (max-width: 768px) { .ms-stimme p { font-size: 1rem; } }
-        .ms-stimme footer { margin-top: auto; padding: 0.6rem 0 0; text-align: left; font-family: var(--font-nav); font-size: 0.82rem; color: var(--color-accent); letter-spacing: 0.04em; }
-        .ms-stimme footer a { color: var(--color-text-muted); }
-        .ms-stimme footer span { display: block; color: var(--color-text-muted); font-size: 0.74rem; margin-top: 0.2rem; }
-        .ms-stimme footer::before { display: none; }
-        /* Sonjas Fazit nach sechs Monaten: ihre Ich-Sätze links, ihr Schluss rechts */
-        .ms-fazit { margin: 0 0 1.2rem; padding: 2.4rem 2.4rem 2.2rem; border: 1px solid rgba(212, 165, 116, 0.34); border-top: 2px solid var(--color-accent); background: linear-gradient(180deg, #111722, #0E131B); display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 3rem; }
-        .ms-fazit-kopf { grid-column: 1 / -1; margin: 0 0 0.6rem; font-family: var(--font-nav); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent); }
-        .ms-fazit-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.62rem; }
-        .ms-fazit-liste li { position: relative; padding-left: 1.3rem; line-height: 1.55; color: #D8D3CB; font-size: 1rem; }
-        .ms-fazit-liste li::before { content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 6px; height: 6px; background: var(--color-accent); transform: rotate(45deg); }
-        .ms-fazit-schluss { margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; border-left: 1px solid rgba(212, 165, 116, 0.22); padding-left: 2.4rem; }
-        .ms-fazit-schluss p { margin: 0; color: #D8D3CB; line-height: 1.65; }
-        .ms-fazit-schluss .ms-fazit-klang { font-family: var(--font-serif); font-weight: 300; font-size: 1.75rem; line-height: 1.28; color: var(--color-accent); text-wrap-style: balance; }
-        .ms-fazit-schluss footer { position: relative; padding: 0; margin-top: 0.3rem; text-align: left; font-family: var(--font-nav); font-size: 0.82rem; color: var(--color-accent); letter-spacing: 0.04em; }
-        .ms-fazit-schluss footer::before { display: none; }
-        .ms-fazit-schluss footer span { display: block; color: var(--color-text-muted); font-size: 0.74rem; margin-top: 0.2rem; }
-        /* 6 · Wer dich begleitet */
-        .ms-guide { display: grid; grid-template-columns: 220px 1fr; gap: 1.8rem; align-items: center; }
-        .ms-guide img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(212, 165, 116, 0.3); }
-        .ms-guide p { color: var(--color-text-muted); line-height: 1.7; margin: 0 0 0.8rem; }
-        .ms-guide .ms-guide-lead { color: var(--color-text); }
-        /* 7 · Das Tor */
-        .ms-tor { text-align: center; }
-        .ms-schluss { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.9rem; color: var(--color-accent); margin: 0 0 0.4rem; }
-        .ms-tor-start { color: var(--color-text); margin: 0 0 var(--spacing-md); }
-        .ms-tor-knoepfe { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .ms-hero-direkt { margin: 0.9rem 0 0; color: var(--color-text-muted); font-size: 0.95rem; }
-        .ms-hero-direkt a { color: var(--color-accent); }
-        .ms-tor-hinweis { color: var(--color-text-muted); margin: var(--spacing-md) auto 0; max-width: 520px; line-height: 1.7; text-wrap-style: balance; }
-        /* 8 · Fragen */
-        .ms-faq { border-bottom: 1px solid rgba(212, 165, 116, 0.15); padding: 1rem 0; }
-        .ms-faq summary { cursor: pointer; color: var(--color-text); font-size: 1.05rem; list-style: none; position: relative; padding-right: 2rem; }
-        .ms-faq summary::-webkit-details-marker { display: none; }
-        .ms-faq summary::after { content: '+'; position: absolute; right: 0.2rem; top: 0; color: var(--color-accent); font-size: 1.3rem; line-height: 1; }
-        .ms-faq[open] summary::after { content: '–'; }
-        .ms-faq p { color: var(--color-text-muted); line-height: 1.7; margin: 0.8rem 0 0; }
-        @media (max-width: 860px) {
-            .ms-jahr { grid-template-columns: 1fr; gap: 1.6rem; }
-            .ms-kreis { max-width: 340px; margin: 0 auto; width: 100%; }
-        }
+        .ms-mini { font-family: var(--font-nav); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: var(--color-text-muted); margin: 1.2rem 0 0.3rem; }
+        .ms-stufe-zu { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.2rem; line-height: 1.4; color: var(--color-text); margin: 0 0 1.3rem; }
+        .ms-stufe-fakten { margin: auto 0 1.1rem; padding-top: 0.9rem; border-top: 1px solid rgba(212, 165, 116, 0.25); color: var(--color-text-muted); font-size: 0.98rem; line-height: 1.5; }
+        .ms-stufe-fakten b { font-family: var(--font-serif); font-weight: 300; font-size: 1.4rem; color: var(--color-text); }
+        /* Die ganze Karte ist der Link, die goldene Fläche zeigt es */
+        .ms-stufe-knopf { display: block; text-align: center; padding: 0.85rem 1rem; background: var(--color-accent); color: #0A0E14; font-family: var(--font-nav); letter-spacing: 0.06em; font-size: 1.05rem; font-weight: 400; transition: background 0.25s ease; }
+        .ms-stufe:hover .ms-stufe-knopf, .ms-stufe:focus-visible .ms-stufe-knopf { background: #E2B887; }
+        .ms-sonst { text-align: center; color: var(--color-text-muted); line-height: 1.7; margin: 2rem auto 0; max-width: 40em; }
+        .ms-sonst p { margin: 0 0 0.4rem; }
+        .ms-sonst a { color: var(--color-accent); }
         @media (max-width: 768px) {
-            #main-content .gravur .page-hero-photo.ms-kopf { min-height: 92vh; padding: 120px 0 var(--spacing-lg); }
-            .ms-kopf .page-hero-photo__img { object-position: center 50%; }
-            /* Auf dem Handy steht die Treppe senkrecht: Stufe 1, dann Stufe 2, verbunden durch eine Linie */
-            .ms-weg { grid-template-columns: 1fr; row-gap: 2.4rem; }
-            .ms-stufe--1 { margin-top: 0; }
-            .ms-stufe { padding: 1.7rem 1.35rem 1.5rem; }
-            .ms-stufe--1::after { display: none; }
-            .ms-stufe--2::after { display: none; }
-            .ms-stufe--2::before { top: calc(-2.4rem - 2px); left: 50%; width: 1px; height: 2.4rem; }
-            .ms-jahr-liste { grid-template-columns: 1fr; }
-            .ms-fazit { grid-template-columns: 1fr; padding: 1.8rem 1.35rem 1.6rem; gap: 1.6rem; }
-            .ms-fazit-kopf { margin-bottom: -0.4rem; }
-            .ms-fazit-schluss { border-left: 0; padding-left: 0; border-top: 1px solid rgba(212, 165, 116, 0.22); padding-top: 1.6rem; }
-            .ms-fazit-schluss .ms-fazit-klang { font-size: 1.5rem; }
-            .ms-guide { grid-template-columns: 1fr; }
-            .ms-guide img { max-width: 220px; margin: 0 auto; }
-            .ms-schluss { font-size: 1.6rem; }
-            /* Gegenüberstellung am Handy: Name als Zeile darüber, darunter die zwei Stufen nebeneinander */
-            .ms-vg-zeile { grid-template-columns: 1fr 1fr; column-gap: 1rem; row-gap: 0.3rem; }
-            .ms-vg-zeile .ms-vg-name { grid-column: 1 / -1; }
-            .ms-vg-kopf .ms-vg-name { display: none; }
-            .ms-mehr a, a.ms-mehr-link { display: inline-flex; align-items: center; min-height: 44px; }
-            .ms-faq summary { padding-top: 0.6rem; padding-bottom: 0.6rem; margin: -0.6rem 0; }
-        }
-        /* Etiketten nicht unter 12 px */
-        .ms-kicker, .ms-label, .ms-fakten, .ms-tab, .ms-mini, .ms-runde-zeit, .ms-stimme footer span, .ms-fazit-schluss footer span { font-size: 0.75rem; }
-        /* Sprungziel des Knopfs „Wo stehst du gerade?“: Überschrift landet unter der festen Menüleiste, nicht dahinter */
-        #stufen { scroll-margin-top: 2rem; }
-        /* Handy: Kopf etwas enger, damit der Knopf auch auf kleinen Geräten über Sprachwahl und „Termine“ endet */
-        @media (max-width: 480px) {
-            #main-content .gravur .page-hero-photo.ms-kopf { padding-top: 104px; }
-            /* Faktenzeile: bei 12 px Schrift etwas enger gesperrt, damit sie ab 390 px Breite wie bisher in einer Zeile steht */
-            .ms-kopf .ms-fakten { margin-bottom: 1.25rem; letter-spacing: 0.12em; }
+            #main-content .gravur .ms-wahl { padding: 96px 0 var(--spacing-lg); }
+            .ms-sub { font-size: 1.05rem; }
+            /* Am Handy senkrecht: Stufe 1, dann Stufe 2, verbunden durch eine Linie */
+            .ms-weg { --tritt: 0rem; grid-template-columns: 1fr; row-gap: 1.6rem; margin-top: 1.4rem; }
+            .ms-stufe { padding: 1.3rem 1.25rem 1.25rem; }
+            .gravur .ms-stufe h2 { font-size: 1.9rem; margin-bottom: 0.6rem; }
+            .ms-stufe--1::after, .ms-stufe--2::after { display: none; }
+            .ms-stufe--2::before { top: calc(-1.6rem - 2px); left: 50%; height: 1.6rem; }
+            /* Die Sprachwahl läge sonst auf dem Knopf von Stufe 1: hier steht sie unter der Fußzeile */
+            body .lang-switcher { position: relative; inset: auto; width: max-content; margin: 0 auto 1.5rem; }
+            .ms-sonst a { display: block; padding: 0.4rem 0 0.7rem; }
         }
     </style>
     <link rel="stylesheet" href="/css/feinschliff.css?v=2026-12-30-feinschliff">
@@ -327,259 +215,44 @@
          ============================================ -->
     <main id="main-content">
     <div id="page-mitgliedschaft" class="page-content active gravur">
-        <!-- 1 · Kopf mit Foto (übergangsweise, bis ein eigenes Video da ist): Jahresweg, Satz der Schule, ein Knopf -->
-        <section class="page-hero-photo ms-kopf">
-            <picture>
+        <!-- Eine Frage, zwei Wege: Stufe 1 oder Stufe 2. Einzelheiten, Stimmen, Jahreskreis und Fragen stehen auf den Stufenseiten. -->
+        <section id="stufen" class="ms-wahl">
+            <picture class="ms-wahl-foto">
                 <source type="image/webp" srcset="/images/optimized/hero-handpan-2-768.webp 768w, /images/optimized/hero-handpan-2-1280.webp 1280w, /images/optimized/hero-handpan-2-1920.webp 1920w" sizes="100vw">
-                <img src="/images/optimized/hero-handpan-2-1280.jpg" srcset="/images/optimized/hero-handpan-2-768.jpg 768w, /images/optimized/hero-handpan-2-1280.jpg 1280w, /images/optimized/hero-handpan-2-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" class="page-hero-photo__img" alt="Zwei Hände über einer Handpan, Licht auf dem Metall" fetchpriority="high" decoding="async">
+                <img src="/images/optimized/hero-handpan-2-1280.jpg" srcset="/images/optimized/hero-handpan-2-768.jpg 768w, /images/optimized/hero-handpan-2-1280.jpg 1280w, /images/optimized/hero-handpan-2-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="Zwei Hände über einer Handpan, Licht auf dem Metall" fetchpriority="high" decoding="async">
             </picture>
-            <div class="bg-overlay"></div>
-            <div class="page-hero-photo__content container-narrow">
-                <p class="ms-kicker">Ein Jahr · zwei Stufen</p>
-                <h1>Der <em class="ms-gold">Jahresweg</em></h1>
-                <p class="hero-subtitle">Ein Jahr, in dem du mit der Handpan zu dir findest. In zwei Stufen: erst das Fundament, dann die Entfaltung.</p>
-                <p class="ms-fakten"><span>Online</span> · <span>ein Jahr lang begleitet</span> · <span>ab 995&nbsp;€</span></p>
-                <a class="cta cta--primary" href="#stufen">Wo stehst du gerade?</a>
-                <p class="ms-hero-direkt">Lieber gleich persönlich? <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">15 Minuten mit mir sprechen</a></p>
-            </div>
-        </section>
-        <!-- 2 · Wo stehst du gerade? Die zwei Stufen als Treppe, je mit VON, Themen, ZU und Preis -->
-        <section id="stufen" class="section-dark ms-weg-section">
             <div class="container">
-                <h2 class="section-title">Wo stehst du gerade?</h2>
-                <p class="ms-sub">Erst das Fundament, dann die Entfaltung. Keine Stufe ist spiritueller als die andere: Beide gehen tief und holen dich an verschiedenen Punkten ab.</p>
+                <div class="ms-wahl-kopf">
+                    <p class="ms-kicker">Der Jahresweg · zwei Stufen</p>
+                    <h1>Wo stehst du gerade?</h1>
+                    <p class="ms-sub">Ein Jahr, in dem du mit der Handpan zu dir findest. Wähle die Stufe, in der du dich erkennst.</p>
+                </div>
                 <div class="ms-weg">
                     <a href="/mitgliedschaft/persoenlichkeit/" class="ms-stufe ms-stufe--1">
-                        <p class="ms-tab">Stufe 1 <span>· das Fundament</span></p>
-                        <h3>Persönlichkeit</h3>
-                        <p class="ms-stufe-slogan">Klingen, wie du bist.</p>
-                        <p class="ms-mini">Wo du stehst</p>
-                        <p class="ms-stufe-von">Du weißt nicht, <em>was du tust</em></p>
+                        <p class="ms-tab">Stufe 1 · das Fundament</p>
+                        <h2>Persönlichkeit</h2>
+                        <p class="ms-stufe-von">Du weißt nicht, was du tust</p>
                         <p class="ms-stufe-satz">Du übst wahllos und hast noch keine Struktur für dein Üben entwickelt. Dir fehlt eine Anleitung, wie du dich systematisch weiterentwickeln kannst.</p>
-                        <p class="ms-mini">Deine drei Themen</p>
-                        <p class="ms-stufe-themen">Regelmäßigkeit · Ausrichtung · Lebendigkeit</p>
                         <p class="ms-mini">Am Ende des Jahres</p>
                         <p class="ms-stufe-zu">Du gestaltest deinen Fortschritt selbstständig.</p>
-                        <div class="ms-stufe-luft"></div>
-                        <p class="ms-stufe-preis">995&nbsp;€ <small>ein Jahr lang begleitet</small></p>
-                        <p class="ms-stufe-weiter">Zur Stufe 1 →</p>
+                        <p class="ms-stufe-fakten"><b>995&nbsp;€</b> im Jahr · ein Live-Call im Monat</p>
+                        <span class="ms-stufe-knopf">Das bin ich: zur Stufe 1</span>
                     </a>
                     <a href="/mitgliedschaft/seele/" class="ms-stufe ms-stufe--2">
-                        <p class="ms-tab">Stufe 2 <span>· die Entfaltung</span></p>
-                        <h3>Seele</h3>
-                        <p class="ms-stufe-slogan">In meinem Klang zuhause.</p>
-                        <p class="ms-stufe-enthalten">Stufe 1 ist enthalten.</p>
-                        <p class="ms-mini">Wo du stehst</p>
-                        <p class="ms-stufe-von">Du möchtest noch mehr Feingefühl <em>in deinen Ausdruck bringen</em></p>
+                        <p class="ms-tab">Stufe 2 · die Entfaltung</p>
+                        <h2>Seele</h2>
+                        <p class="ms-stufe-von">Du möchtest noch mehr Feingefühl in deinen Ausdruck bringen</p>
                         <p class="ms-stufe-satz">Du spürst, wie viel Kraft und Kreativität in dir steckt. Aber du kommst an die Grenzen deiner Ausdrucksmöglichkeiten.</p>
-                        <p class="ms-mini">Deine drei Themen</p>
-                        <p class="ms-stufe-themen">Emotionen · Freiheit · Wahrhaftigkeit</p>
                         <p class="ms-mini">Am Ende des Jahres</p>
                         <p class="ms-stufe-zu">Du berührst bewusst die Magie deiner Seele.</p>
-                        <div class="ms-stufe-luft"></div>
-                        <p class="ms-stufe-preis">1.995&nbsp;€ <small>ein Jahr lang begleitet</small></p>
-                        <p class="ms-stufe-weiter">Zur Stufe 2 →</p>
+                        <p class="ms-stufe-fakten"><b>1.995&nbsp;€</b> im Jahr · zwei Live-Calls im Monat<br>Stufe 1 ist enthalten.</p>
+                        <span class="ms-stufe-knopf">Das bin ich: zur Stufe 2</span>
                     </a>
                 </div>
-                <!-- Gegenüberstellung der Stufen: jede Angabe wörtlich von dieser Seite und den Stufenseiten -->
-                <div class="ms-vergleich" role="table" aria-label="Stufe 1 und Stufe 2 im Vergleich">
-                    <div class="ms-vg-zeile ms-vg-kopf" role="row">
-                        <span class="ms-vg-name" role="columnheader"></span>
-                        <span role="columnheader">Stufe 1 · Persönlichkeit</span>
-                        <span role="columnheader">Stufe 2 · Seele</span>
-                    </div>
-                    <div class="ms-vg-zeile" role="row">
-                        <span class="ms-vg-name" role="rowheader">Live-Calls im Monat</span>
-                        <span role="cell">einer</span>
-                        <span role="cell">zwei</span>
-                    </div>
-                    <div class="ms-vg-zeile" role="row">
-                        <span class="ms-vg-name" role="rowheader">Themen</span>
-                        <span role="cell">Regelmäßigkeit · Ausrichtung · Lebendigkeit</span>
-                        <span role="cell">Emotionen · Freiheit · Wahrhaftigkeit</span>
-                    </div>
-                    <div class="ms-vg-zeile" role="row">
-                        <span class="ms-vg-name" role="rowheader">Stufe 1 enthalten</span>
-                        <span role="cell" aria-label="nein">–</span>
-                        <span role="cell">ja</span>
-                    </div>
-                    <div class="ms-vg-zeile" role="row">
-                        <span class="ms-vg-name" role="rowheader">Preis für ein Jahr</span>
-                        <span role="cell" class="ms-vg-preis">995&nbsp;€</span>
-                        <span role="cell" class="ms-vg-preis">1.995&nbsp;€</span>
-                    </div>
+                <div class="ms-sonst">
+                    <p>Unsicher, welche Stufe passt? <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">15 Minuten mit mir sprechen</a></p>
+                    <p>Du stehst ganz am Anfang? <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a></p>
                 </div>
-                <p class="ms-weg-grund">Beide Stufen trägt das <em>ekstatische Lernen</em>, allem voran das Forschen: So wird aus Wissen Erfahrung. <a href="/images/community/themenbaum-gross.jpg?v=2026-12-23" target="_blank" rel="noopener">Den Themenbaum ansehen →</a></p>
-                <p class="ms-nicht"><strong>Nicht der richtige Weg</strong> sind die Stufen, wenn du schnelle Tricks suchst oder Technik ohne Ausdruck üben willst. Und wenn du ganz am Anfang stehst, ist <a href="/von-anfang-an-handpan-spielen/">Von Anfang an spielen</a> dein Einstieg.</p>
-                <p class="ms-wahl-hinweis">Unsicher, welche Stufe passt? <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
-            </div>
-        </section>
-        <!-- 3 · Dein Jahr ist ein Kreis: vier Runden, in jeder alle drei Themen (Spirale, Nils 06.11.2026), ohne Sternzeichen -->
-        <section class="section-dark">
-            <div class="container">
-                <h2 class="section-title">Dein Jahr ist ein Kreis</h2>
-                <p class="ms-sub">In beiden Stufen gehst du viermal im Jahr durch deine drei Themen, jedes Mal tiefer. An jedem Wendepunkt des Jahres kannst du einsteigen.</p>
-                <div class="ms-jahr tf-jahr" data-tiefe>
-                    <figure class="ms-kreis" style="margin: 0;">
-                        <svg viewBox="-60 8 520 384" role="img" aria-labelledby="ms-kreis-titel">
-                            <title id="ms-kreis-titel">Das Jahr als Kreis: vier Runden ab 7. Januar, 20. März, 21. Juni und 23. September, in jeder Runde die drei Themen</title>
-                            <style>
-                                .k-ring { fill: none; stroke: rgba(212,165,116,0.4); stroke-width: 1; }
-                                .k-feld { fill: #0E131B; stroke: #D4A574; stroke-width: 1; }
-                                .k-ziffer { fill: #D4A574; font-family: var(--font-serif), Georgia, serif; font-size: 17px; text-anchor: middle; font-variant-numeric: lining-nums; }
-                                .k-wende { fill: #D4A574; }
-                                .k-zeit { fill: #A0A0A0; font-family: var(--font-nav), sans-serif; font-size: 12.5px; letter-spacing: 2.4px; text-anchor: middle; }
-                                .k-datum { fill: #E8E6E3; font-family: var(--font-nav), sans-serif; font-size: 14px; letter-spacing: 1.8px; }
-                                .k-mitte { fill: #D4A574; font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 300; font-size: 32px; text-anchor: middle; }
-                                .k-mitte-klein { fill: #A0A0A0; font-family: var(--font-nav), sans-serif; font-size: 12px; letter-spacing: 2.4px; text-anchor: middle; }
-                            </style>
-                            <circle cx="200" cy="200" r="140" class="k-ring" pathLength="1" transform="rotate(-90 200 200)"/>
-                            <rect x="195" y="55" width="10" height="10" transform="rotate(45 200 60)" class="k-wende"/>
-                            <rect x="335" y="195" width="10" height="10" transform="rotate(45 340 200)" class="k-wende"/>
-                            <rect x="195" y="335" width="10" height="10" transform="rotate(45 200 340)" class="k-wende"/>
-                            <rect x="55" y="195" width="10" height="10" transform="rotate(45 60 200)" class="k-wende"/>
-                            <g><circle cx="236.2" cy="64.8" r="17" class="k-feld"/><text x="236.2" y="70.6" class="k-ziffer">1</text></g>
-                            <g><circle cx="299" cy="101" r="17" class="k-feld"/><text x="299" y="106.8" class="k-ziffer">2</text></g>
-                            <g><circle cx="335.2" cy="163.8" r="17" class="k-feld"/><text x="335.2" y="169.60000000000002" class="k-ziffer">3</text></g>
-                            <g><circle cx="335.2" cy="236.2" r="17" class="k-feld"/><text x="335.2" y="242" class="k-ziffer">1</text></g>
-                            <g><circle cx="299" cy="299" r="17" class="k-feld"/><text x="299" y="304.8" class="k-ziffer">2</text></g>
-                            <g><circle cx="236.2" cy="335.2" r="17" class="k-feld"/><text x="236.2" y="341" class="k-ziffer">3</text></g>
-                            <g><circle cx="163.8" cy="335.2" r="17" class="k-feld"/><text x="163.8" y="341" class="k-ziffer">1</text></g>
-                            <g><circle cx="101" cy="299" r="17" class="k-feld"/><text x="101" y="304.8" class="k-ziffer">2</text></g>
-                            <g><circle cx="64.8" cy="236.2" r="17" class="k-feld"/><text x="64.8" y="242" class="k-ziffer">3</text></g>
-                            <g><circle cx="64.8" cy="163.8" r="17" class="k-feld"/><text x="64.8" y="169.60000000000002" class="k-ziffer">1</text></g>
-                            <g><circle cx="101" cy="101" r="17" class="k-feld"/><text x="101" y="106.8" class="k-ziffer">2</text></g>
-                            <g><circle cx="163.8" cy="64.8" r="17" class="k-feld"/><text x="163.8" y="70.6" class="k-ziffer">3</text></g>
-                            <text x="262.2" y="141.8" class="k-zeit">WINTER</text>
-                            <text x="262.2" y="266.2" class="k-zeit">FRÜHLING</text>
-                            <text x="137.8" y="266.2" class="k-zeit">SOMMER</text>
-                            <text x="137.8" y="141.8" class="k-zeit">HERBST</text>
-                            <text x="200" y="40" text-anchor="middle" class="k-datum">7. JAN</text>
-                            <text x="358" y="204" text-anchor="start" class="k-datum">20. MÄRZ</text>
-                            <text x="200" y="375" text-anchor="middle" class="k-datum">21. JUNI</text>
-                            <text x="42" y="204" text-anchor="end" class="k-datum">23. SEPT</text>
-                            <text x="200" y="204" class="k-mitte">ein Jahr</text>
-                            <text x="200" y="228" class="k-mitte-klein">VIER RUNDEN</text>
-                        </svg>
-                        <figcaption class="ms-kreis-legende">1 · 2 · 3 sind deine drei Themen, keine Monate.</figcaption>
-                    </figure>
-                    <div>
-                        <ol class="ms-runden">
-                            <li><span class="ms-runde-zeit">Winter <span>· ab 7. Januar 2027</span></span><p>Du gehst zum ersten Mal durch deine drei Themen.</p></li>
-                            <li><span class="ms-runde-zeit">Frühling <span>· ab 20. März 2027</span></span><p>Zweite Runde. Du kommst an dieselben Themen zurück und gehst tiefer.</p></li>
-                            <li><span class="ms-runde-zeit">Sommer <span>· ab 21. Juni 2027</span></span><p>Dritte Runde. Du gehst noch einmal tiefer.</p></li>
-                            <li><span class="ms-runde-zeit">Herbst <span>· ab 23. September 2027</span></span><p>Vierte Runde. Du sammelst, was in diesem Jahr gewachsen ist.</p></li>
-                        </ol>
-                        <p class="ms-runden-hinweis">Was in jeder Runde dran ist, siehst du auf der Seite deiner Stufe: <a href="/mitgliedschaft/persoenlichkeit/">Stufe 1</a> · <a href="/mitgliedschaft/seele/">Stufe 2</a>.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- 4 · Was dich das ganze Jahr trägt (beide Stufen) -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Was dich das ganze Jahr trägt</h2>
-                <ol class="ms-jahr-liste">
-                    <li><b>Live-Calls mit mir</b>, einer im Monat in Stufe 1, zwei in Stufe 2, mit Aufnahmen.</li>
-                    <li><b>Videos</b>, Schritt für Schritt durch deine Themen.</li>
-                    <li><b>Gruppenaufgaben und Challenges</b> mit den anderen.</li>
-                    <li><b>Eigene Forschungsaufgaben</b>, oft über mehrere Wochen.</li>
-                </ol>
-                <p class="ms-verantwortung">Du übernimmst Verantwortung für dein Üben und teilst dir deine Zeit selbst ein. Live wachsen wir gemeinsam.</p>
-            </div>
-        </section>
-        <!-- 5 · Stimmen (wörtlich von den Stufenseiten) -->
-        <section class="section-dark ms-stimmen-section">
-            <div class="container">
-                <h2 class="section-title">Stimmen</h2>
-                <!-- Sonjas Fazit nach ca. 6 Monaten, wörtlich aus ihrer Nachricht in der Community; die Sätze zum Elementekurs sind ausgelassen, weil er nicht zu den Stufen gehört -->
-                <figure class="ms-fazit">
-                    <p class="ms-fazit-kopf">Ein persönliches Fazit nach ca. 6 Monaten</p>
-                    <ul class="ms-fazit-liste">
-                        <li>Ich sage nie mehr, ich kann noch nicht an die Öffentlichkeit mit der Handpan, sondern tu es.</li>
-                        <li>Ich werte mich und mein Spiel nicht ab.</li>
-                        <li>Ich drehe den Wasserhahn beim Zähneputzen zu.</li>
-                        <li>Ich habe eine innige Gemeinschaft mit neuen, tollen Menschen mit gleichem Ziel gefunden, dazu eine neue Freundin, mit der ich gemeinsam spielen kann, sogar aus meinem Wohnort.</li>
-                        <li>Ich habe bereits mehrere wunderschöne Meditationen erfühlen dürfen.</li>
-                        <li>Ich spiele täglich, meist nicht nur einmal, voller Freude und ideenreich Handpan.</li>
-                        <li>Ich habe den Eindruck von deutlich spürbarem Fortschritt.</li>
-                        <li>Ich erzähle heute, ca. 150 Tage nach meinem Beginn hier, meine ersten Märchen und Geschichten, während ich dazu Handpan spiele.</li>
-                        <li>Ich schreibe nach über 25 Jahren wieder: Gedichte, Liedtexte, Musik.</li>
-                        <li>Ich bin noch ausgeglichener und dankbarer wie vorher.</li>
-                    </ul>
-                    <blockquote class="ms-fazit-schluss">
-                        <p>Vielleicht auch deshalb: Keine Handpan an der Wand erinnert mich mehr schmerzhaft täglich daran, dass ich sie gekauft habe, um meine Gefühle auszudrücken, ans Universum abzugeben und zu spielen.</p>
-                        <p class="ms-fazit-klang">Denn heute spiele ich mein unerschöpfliches Inneres nach außen und bringe es zum Klingen.</p>
-                        <footer>Sonja A. <span>nach ca. 6 Monaten in der Schule · Nachricht in der Community</span></footer>
-                    </blockquote>
-                </figure>
-                <div class="ms-stimmen">
-
-                    <article class="ms-stimme">
-                        <p class="ms-stimme-zitat">„Es gibt keinen Druck und keinen Zwang.“</p>
-                        <p>Nils macht Angebote, motiviert und begleitet jeden in seinem eigenen Tempo. Dadurch entsteht eine entspannte Atmosphäre, in der Lernen wirklich Freude macht. Jedes Mal, wenn ein neues Video erscheint, freue ich mich darauf. Es fühlt sich ein wenig wie Ankommen an. Für mich ist das Lernen hier eine Reise weit über die Musik hinaus. Ich habe nicht nur den Beginn vom Handpan spielen gelernt, sondern auch viel über mich selbst und für mein Leben mitgenommen.</p>
-                        <footer>Anja S. <span>Rhythmus Fundament · Google</span></footer>
-                    </article>
-                    <article class="ms-stimme">
-                        <p class="ms-stimme-zitat">„Es ist ein Erinnern. An Freude. An Vertrauen. An den eigenen inneren Klang.“</p>
-                        <p>Meine Handpan stand fast zwei Jahre still bei mir. Nicht, weil sie nichts in mir berührt hätte, sondern weil ein alter, leiser Glaubenssatz zwischen uns stand: „Ich bin nicht musikalisch.“ Schon in den ersten drei Sitzungen mit Nils begann sich genau dieser Satz aufzulösen. Nicht durch Druck, nicht durch Technik, nicht durch „Üben“, sondern durch seine feine, ruhige und zutiefst menschliche Art.</p>
-                        <footer>Petra B. <span>Handpan Path · Stadtbranchenbuch München</span></footer>
-                    </article>
-                </div>
-                <p class="ms-mehr"><a href="/stimmen/">Alle Stimmen →</a></p>
-            </div>
-        </section>
-        <!-- 6 · Wer dich begleitet -->
-        <section class="section-dark">
-            <div class="container-narrow">
-                <h2 class="section-title">Wer dich begleitet</h2>
-                <div class="ms-guide">
-                    <img src="/images/optimized/portrait-frontal.webp" alt="Nils Caspar" loading="lazy" decoding="async" width="480" height="320">
-                    <div>
-                        <p class="ms-guide-lead">Ich bin Nils Caspar, Schlagzeuger und Percussionist seit über 20&nbsp;Jahren und Bachelor of Arts in Expressive Arts.</p>
-                        <p>Ich habe die Handpan Schule des Lebens gegründet, damit du hier sein darfst, wie du bist, und deinen eigenen Ausdruck findest.</p>
-                        <p><a href="/nils-caspar/" class="ms-mehr-link">Mehr über mich →</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- 7 · Das Tor -->
-        <section class="section-dark ms-tor">
-            <div class="container-narrow">
-                <h2 class="section-title">Das Tor</h2>
-                <p class="ms-schluss">Ein Ort, an dem du ankommen darfst.</p>
-                <p class="ms-tor-start">Wir beginnen am 7. Januar 2027.</p>
-                <div class="ms-tor-knoepfe">
-                    <a href="/mitgliedschaft/persoenlichkeit/" class="cta cta--primary">Stufe 1 · Persönlichkeit</a>
-                    <a href="/mitgliedschaft/seele/" class="cta cta--primary">Stufe 2 · Seele</a>
-                </div>
-                <p class="ms-tor-hinweis">Lieber erst persönlich sprechen? <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">15 Minuten mit mir.</a></p>
-            </div>
-        </section>
-        <!-- 8 · Fragen (Antworten wie auf den Stufenseiten) -->
-        <section class="section-dark ms-faq-section">
-            <div class="container-narrow">
-                <h2 class="section-title">Fragen</h2>
-                <details class="ms-faq">
-                    <summary>Welche Stufe passt zu mir?</summary>
-                    <p>Wenn dir eine feste Praxis noch fehlt, beginne mit Stufe 1. Wenn du schon vieles verinnerlicht hast, Patterns, Rhythmen, vielleicht spielst du schon meditativ, und spürst, dass dein eigener Ausdruck noch fehlt, ist Stufe 2 dein Weg. Stufe 2 beinhaltet Stufe 1. Unsicher? <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">Lass uns kurz sprechen.</a></p>
-                </details>
-                <details class="ms-faq">
-                    <summary>Wann geht es los?</summary>
-                    <p>Am 7. Januar 2027. Du kannst jetzt schon buchen, dein Platz ist dann sicher. Steigst du später ein, hast du sofort Zugang, und dein Jahr läuft ab dem Kauf.</p>
-                </details>
-                <details class="ms-faq">
-                    <summary>Wo findet alles statt?</summary>
-                    <p>Kurse, Live-Calls und Aufnahmen findest du auf der Lernplattform der Schule, lernen.handpan.schule. Der Austausch untereinander läuft in einer WhatsApp-Community.</p>
-                </details>
-                <details class="ms-faq">
-                    <summary>Was, wenn ich einen Live-Call verpasse?</summary>
-                    <p>Alle Live-Calls werden aufgezeichnet. In Stufe 1 siehst du auch die Aufnahmen der Calls aus Stufe 2.</p>
-                </details>
-                <details class="ms-faq">
-                    <summary>Gibt es eine Testphase?</summary>
-                    <p>Nein. Wenn du unsicher bist, ob es passt, <a href="https://cal.com/handpanschule/kennenlernen-jahresweg" target="_blank" rel="noopener">lass uns kurz sprechen</a>.</p>
-                </details>
             </div>
         </section>
     </div>
@@ -760,7 +433,5 @@
         });
     })();
     </script>
-    <script>/* Preisfrist: Hinweise mit data-preisfrist verschwinden ab 1.1.2027, 0 Uhr deutscher Zeit */if(Date.now()>=Date.UTC(2026,11,31,23)){document.querySelectorAll("[data-preisfrist]").forEach(function(e){e.remove();});}</script>
-    <script src="/js/stufen-tiefe.js?v=2026-12-17a" defer></script>
 </body>
 </html>
