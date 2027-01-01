@@ -69,3 +69,26 @@
 #page-mitgliedschaft .ms-fazit-kopf,
 #page-mitgliedschaft .ms-fazit-schluss footer,
 #page-mitgliedschaft .ms-stimme footer { color: var(--ruhig-leise); }
+
+/* ---------- 4 · Startseite: Blickführung beim Scrollen (Nils, 01.01.2027) ----------
+   Drei Stufen: goldene Fläche = der eine wichtige Schritt, Goldrahmen = Auswahl, goldener Text = weiterlesen.
+   Goldene Flächen gibt es nur an vier Stationen: Kopf, Jahresweg im Raster, nach den Video-Stimmen, Gespräch.
+   Je Bildschirm höchstens eine, sonst lenkt keine mehr. */
+#page-home .home-knopf--haupt {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #0A0E14;
+    font-weight: 600;
+    box-shadow: 0 0 28px rgba(212, 165, 116, 0.2);
+}
+#page-home .home-knopf--haupt:hover,
+#page-home .home-knopf--haupt:focus-visible {
+    background: #E2B887;
+    border-color: #E2B887;
+    color: #0A0E14;
+    box-shadow: 0 0 34px rgba(212, 165, 116, 0.32);
+}
+/* Nebenknöpfe leuchten nicht mehr mit */
+#page-home .home-knopf:not(.home-knopf--haupt):not(:hover):not(:focus-visible) { box-shadow: none; }
+#page-home .stimmen-videos { margin-bottom: 0; }
+#page-home .stimmen-station { justify-content: center; margin: clamp(2.5rem, 5vw, 4rem) 0; }
